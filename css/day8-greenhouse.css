@@ -4,3 +4,6 @@
 
 /* Preserve each trunk anchor during the final growth, including the translated layer. */
 .gh-tree{translate:-50% -90%;transform:none;transform-origin:50% 90%}.greenhouse[data-stage="3"] .gh-tree{transform:scale(1.07)}
+
+/* Equipment alignment: centers of handwheels coincide with the fixed brass hubs. */
+.gh-heat-control,.gh-water-control{width:5.8%;translate:-50% -50%;transform-origin:50% 50%}.gh-heat-control{left:18.2%;top:50.4%}.gh-water-control{left:89%;top:53.2%}.gh-fire{object-fit:contain;clip-path:inset(0 round 5%);transform-origin:50% 90%}

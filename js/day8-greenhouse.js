@@ -24,7 +24,7 @@ const art=(name,cls,style)=>{const a=document.createElement("img");a.src=path+na
 const effect=(cls)=>{const a=document.createElement("div");a.className=cls;root.append(a);return a};
 art("frost","gh-frost");
 effect("gh-heat");effect("gh-light");effect("gh-water");
-art("fire","gh-fire","left:12%;top:61%;width:11%");
+art("fire","gh-fire","left:8%;top:51%;width:8%");
 // Soil anchors calibrated from the supplied in-game screenshot; rear pots render first.
 const trees=[[41,55,14,"fir"],[60,55,14,"pine"],[31,63,19,"fir"],[71,61,19,"pine"],[50,68,24,"fir"]].map(([x,y,w,type])=>({type,el:art(type+"_0","gh-tree","left:"+x+"%;top:"+y+"%;width:"+w+"%")}));
 for(const type of ["fir","pine"])for(let i=0;i<3;i++){const a=new Image();a.src=path+type+"_"+i+".webp"}
