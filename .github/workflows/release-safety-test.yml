@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check 7 scenes, static image links and release manifest
+      - name: Check 9 scenes, static image links and release manifest
         run: python scripts/check_chronburg_static.py
   dry-run-only:
     runs-on: ubuntu-latest
@@ -72,7 +72,7 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
           today = datetime.now(ZoneInfo("Europe/Moscow")).date()
-          for day in range(2, 8):
+          for day in range(2, 10):
               release_date = date(2026, 12, day)
               output = Path(f"data/day{day:02d}.json")
               if today < release_date:

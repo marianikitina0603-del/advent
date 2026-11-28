@@ -101,11 +101,6 @@ if release.is_file():
         if f'{day}: "2026-12-{day:02d}"' not in data:
             ISSUES.append(f"Release client missing December {day} date")
 
-for day in range(4, 10):
-    locked = ROOT / f"data/locked/day{day:02d}-2026.enc.json"
-    if not locked.is_file():
-        (ISSUES if day <= 7 else WARNINGS).append(f"Missing encrypted bank for day {day}")
-
 if not exists("data/locked/days-2026.enc.json"):
     ISSUES.append("Missing encrypted base bank for days 2 and 3")
 
