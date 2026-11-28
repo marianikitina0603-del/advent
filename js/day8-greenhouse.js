@@ -27,7 +27,7 @@ effect("gh-heat");effect("gh-light");effect("gh-water");
 art("fire","gh-fire","left:12%;top:61%;width:11%");
 const trees=[[31,66,23,"fir"],[68,65,21,"pine"],[22,88,30,"fir"],[79,88,29,"pine"],[50,94,34,"fir"]].map(([x,y,w,type])=>({type,el:art(type+"_0","gh-tree","left:"+x+"%;top:"+y+"%;width:"+w+"%")}));
 for(const type of ["fir","pine"])for(let i=0;i<3;i++){const a=new Image();a.src=path+type+"_"+i+".webp"}
-const controls=["heat","water","lamp"].map((kind,i)=>{const b=document.createElement("button");b.type="button";b.className="gh-control gh-"+kind+"-control";b.setAttribute("aria-label",stages[i]);if(i<2){const a=document.createElement("img");a.src=path+kind+"_valve.webp";a.alt="";b.append(a)}else b.textContent="☀";b.onclick=()=>activate(i);root.append(b);return b});
+const controls=["heat","water","lamp"].map((kind,i)=>{const b=document.createElement("button");b.type="button";b.className="gh-control gh-"+kind+"-control";b.setAttribute("aria-label",stages[i]);if(i<2){const a=document.createElement("img");a.src=path+kind+"_valve.webp";a.alt="";b.append(a)}else b.title="Включить светильник";b.onclick=()=>activate(i);root.append(b);return b});
 function activate(i){if(i!==stage()||finished()||demo||!tasks())return;armed=true;render()}
 function applyLights(){const s=stage();$("lightScene").dataset.stage=s;$("lightScene").classList.toggle("armed",armed);for(const t of trees){const src=path+t.type+"_"+Math.min(s,2)+".webp";if(!t.el.src.endsWith(src))t.el.src=src}controls.forEach((b,i)=>{b.disabled=finished()||i!==s||demo||!tasks();b.classList.toggle("done",i<s);b.classList.toggle("current",i===s&&!finished());b.classList.toggle("armed",i===s&&armed)})}
 function stopAnimation(){busy=false;armed=false}
