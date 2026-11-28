@@ -41,13 +41,15 @@ function numeric(raw){
  const v=s.split("/");if(v.length===2&&Number(v[1])===0)return NaN;
  return v.length===2?Number(v[0])/Number(v[1]):Number(v[0]);
 }
+function symbolic(raw){return String(raw??"").toLowerCase().replace(/\s/g,"").replace(/²/g,"^2").replace(/\*\*/g,"^").replace(/[·×*]/g,"").replace(/\{(\d+)\}/g,"$1").replace(/^\((.*)\)$/,"$1")}
+function validKey(t){return t.answer_type==="expression"?["t^2","8t"].includes(symbolic(t.answer)):Number.isFinite(numeric(t.answer))}
 function validateBank(x){
  if(x?.kind!=="chronburg-private-day8"||x.day!==8||!x.exams)throw Error("Это не комплект дня 8");
  for(const e of ["oge","ege"]){
   if(!Array.isArray(x.exams[e])||x.exams[e].length!==(e==="ege"?4:3))throw Error(e+": неверное число заданий");
   for(const [i,t] of x.exams[e].entries()){
    if(!t?.text||!t.reserve?.text||t.answer===undefined||t.reserve.answer===undefined)throw Error(e+" №"+(i+1)+": нет основного задания или резерва");
-   if(!Number.isFinite(numeric(t.answer))||!Number.isFinite(numeric(t.reserve.answer)))throw Error(e+" №"+(i+1)+": неверный числовой ключ");
+   if(!validKey(t)||!validKey(t.reserve))throw Error(e+" №"+(i+1)+": неверный числовой ключ");
   }
  }
  return x;
@@ -68,7 +70,7 @@ function showTask(){
   for(const row of t.table.rows){const tr=document.createElement("tr");for(const v of row){const td=document.createElement("td");td.textContent=String(v);tr.append(td)}table.append(tr)}
   $("taskFigure").append(table);
  }
- $("answer").value="";
+ $("answer").value="";$("answer").inputMode=t.answer_type==="expression"?"text":"decimal";$("answer").placeholder=t.answer_type==="expression"?"Выражение через t":"Ответ";$("answer").setAttribute("aria-label",t.answer_type==="expression"?"Выражение через t":"Числовой ответ");
  const attempted=progress.errors.some(x=>x.task===activeTask+1);
  $("reserve").classList.toggle("hidden",review||reserve||!attempted);
  reply(review?"Повторение не изменяет прогресс.":"Реши задачу и восстанови систему.");
@@ -86,10 +88,10 @@ function closeTask(){
 function check(){
  if(busy||$("dialog").classList.contains("hidden"))return;
  const t=currentTask();if(!t)return;
- const got=numeric($("answer").value),want=numeric(t.answer);
- if(!Number.isFinite(got)){reply("Введи числовой ответ (для дроби можно использовать /).");return}
- if(!Number.isFinite(want)){reply("Не удалось проверить ключ задания. Сообщи преподавателю.");return}
- if(Math.abs(got-want)>1e-8){
+ const expr=t.answer_type==="expression";const got=expr?symbolic($("answer").value):numeric($("answer").value),want=expr?symbolic(t.answer):numeric(t.answer);
+ if(expr?!got:!Number.isFinite(got)){reply(expr?"Введи выражение через t.":"Введи числовой ответ (для дроби можно использовать /).");return}
+ if(!validKey(t)){reply("Не удалось проверить ключ задания. Сообщи преподавателю.");return}
+ if(expr?!(got===want||(want==="t^2"&&got==="tt")||(want==="8t"&&got==="t8")):Math.abs(got-want)>1e-8){
   if(review){reply("Проверь вычисления и попробуй снова.");return}
   progress.errors.push({task:activeTask+1,reserve,time:new Date().toISOString()});save();fault();
   $("errorCount").textContent="Ошибки: "+errors();
@@ -135,7 +137,7 @@ $("importTasks").onchange=async e=>{
  catch(err){$("importStatus").textContent="Ошибка: "+err.message}
  e.target.value="";
 };
-for(const value of ["1","2","3","4","5","6","7","8","9","0","/","−",",","⌫"]){
+for(const value of ["1","2","3","4","5","6","7","8","9","0","/","−",",","t","^","*","⌫"]){
  const button=document.createElement("button");button.type="button";button.textContent=value;
  button.onclick=()=>{const input=$("answer");input.value=value==="⌫"?input.value.slice(0,-1):input.value+(value==="−"?"-":value);input.focus()};
  $("keys").append(button);
