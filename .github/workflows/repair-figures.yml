@@ -1,0 +1,37 @@
+name: Repair and verify Chronburg figures
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/repair_chronburg_figures.py"
+permissions:
+  contents: write
+concurrency:
+  group: chronburg-bank-update
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install cryptography
+      - name: Repair and audit encrypted bank
+        env:
+          CHRONBURG_RELEASE_KEY: ${{ secrets.CHRONBURG_RELEASE_KEY }}
+        run: |
+          set -euo pipefail
+          python scripts/repair_chronburg_figures.py
+          python scripts/audit_task_figures.py
+          python scripts/release_chronburg.py --dry-run --as-of 2026-12-09
+      - name: Commit encrypted bank only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/locked/days-2026.enc.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Repair three mathematical figure bindings"
+          git push
