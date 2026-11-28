@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html"] + [f"day{n:02d}.html" for n in range(2, 8)]
+PAGES = ["index.html"] + [f"day{n:02d}.html" for n in range(2, 10)]
 EXTRA_JS = ["js/chronburg-release-client.js", "js/chronburg-collection.js",
             "js/chronburg-math.js"]
 PUBLIC_ASSET = re.compile(
@@ -97,7 +97,7 @@ for path in EXTRA_JS:
 release = ROOT / "js/chronburg-release-client.js"
 if release.is_file():
     data = release.read_text(encoding="utf-8")
-    for day in range(2, 8):
+    for day in range(2, 10):
         if f'{day}: "2026-12-{day:02d}"' not in data:
             ISSUES.append(f"Release client missing December {day} date")
 
@@ -112,7 +112,7 @@ if not exists("data/locked/days-2026.enc.json"):
 # Screen-filling 3D assets may load slowly on tablets; this is a warning, not a build failure.
 locations = ROOT / "assets/locations"
 if locations.is_dir():
-    for day in range(1, 8):
+    for day in range(1, 10):
         files = list(locations.glob(f"day{day:02d}_*"))
         total = sum(p.stat().st_size for p in files if p.is_file())
         if total > 12 * 1024 * 1024:
