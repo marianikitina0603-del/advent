@@ -7,16 +7,16 @@ let exam=query.get("exam")==="ege"?"ege":"oge";
 const collection=window.ChronburgCollection.mount($("chronburgCollection"),exam);
 const stages=["Тепло","Вода","Свет"];
 let bank=null,progress=null,demo=false,demoData={solved:0,errors:0},activeTask=-1,reserve=false,review=false,busy=false,prevFocus=null,sound=false,audio=null,armed=false;
-const steps=()=>tasks()?.length||3;
+const steps=()=>exam==="ege"?4:3;
 const key=()=> "chronburg:2026:day08:"+exam+":v1";
 const initial=()=>({solved:[],errors:[],hints:0,complete:false});
-function load(){try{const x=JSON.parse(localStorage.getItem(key()));if(x&&Array.isArray(x.solved))return {solved:[...new Set(x.solved.filter(n=>Number.isInteger(n)&&n>=0))].sort((a,b)=>a-b),errors:Array.isArray(x.errors)?x.errors:[],hints:0,complete:x.complete===true}}catch(e){}return initial()}
+function load(){try{const x=JSON.parse(localStorage.getItem(key()));if(x&&Array.isArray(x.solved))return {solved:[...new Set(x.solved.filter(n=>Number.isInteger(n)&&n>=0&&n<steps()))].sort((a,b)=>a-b),errors:Array.isArray(x.errors)?x.errors:[],hints:0,complete:x.complete===true}}catch(e){}return initial()}
 function save(){try{localStorage.setItem(key(),JSON.stringify(progress))}catch(e){$("status").textContent="Не удалось сохранить прогресс."}}
 const count=()=>demo?demoData.solved:progress.solved.length;
 const errors=()=>demo?demoData.errors:progress.errors.length;
-const finished=()=>demo?count()>=3:progress.complete;
+const finished=()=>count()===steps();
 const tasks=()=>bank?.exams?.[exam];
-const stage=()=>finished()?3:Math.min(2,Math.floor(count()*3/(demo?3:steps())));
+const stage=()=>finished()?3:Math.min(2,Math.min(count(),2));
 function soundNote(freq=590){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.17);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.18)}catch(e){}}
 const path="assets/locations/day08_";
 const root=$("garlandSVG");
@@ -44,7 +44,7 @@ function numeric(raw){
 function validateBank(x){
  if(x?.kind!=="chronburg-private-day8"||x.day!==8||!x.exams)throw Error("Это не комплект дня 8");
  for(const e of ["oge","ege"]){
-  if(!Array.isArray(x.exams[e])||x.exams[e].length<3)throw Error(e+": неверное число заданий");
+  if(!Array.isArray(x.exams[e])||x.exams[e].length!==(e==="ege"?4:3))throw Error(e+": неверное число заданий");
   for(const [i,t] of x.exams[e].entries()){
    if(!t?.text||!t.reserve?.text||t.answer===undefined||t.reserve.answer===undefined)throw Error(e+" №"+(i+1)+": нет основного задания или резерва");
    if(!Number.isFinite(numeric(t.answer))||!Number.isFinite(numeric(t.reserve.answer)))throw Error(e+" №"+(i+1)+": неверный числовой ключ");
@@ -74,7 +74,7 @@ function showTask(){
  reply(review?"Повторение не изменяет прогресс.":"Реши задачу и восстанови систему.");
 }
 function openTask(i,asReview=false){
- if(demo||busy||!tasks()||i<0||i>=steps()||(!asReview&&i!==count()))return;
+ if(demo||busy||!tasks()||i<0||i>=steps()||(!asReview&&(!armed||i!==count())))return;
  activeTask=i;reserve=false;review=asReview;showTask();prevFocus=document.activeElement;
  $("dialog").classList.remove("hidden");document.body.style.overflow="hidden";$("closeTask").focus();
 }
@@ -84,7 +84,7 @@ function closeTask(){
  if(prevFocus?.isConnected)prevFocus.focus();prevFocus=null;
 }
 function check(){
- if(busy)return;
+ if(busy||$("dialog").classList.contains("hidden"))return;
  const t=currentTask();if(!t)return;
  const got=numeric($("answer").value),want=numeric(t.answer);
  if(!Number.isFinite(got)){reply("Введи числовой ответ (для дроби можно использовать /).");return}

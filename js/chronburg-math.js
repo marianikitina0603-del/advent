@@ -58,5 +58,8 @@ window.ChronburgMath=(function(){
    const p=el("div","math-question-line");inline(p,line);target.append(p);
   }
  }
- return {render,clean,inline};
+ function figure(target,path){if(typeof path!=="string"||!/^assets\/pic\/[a-z0-9_./-]+$/i.test(path)||path.includes(".."))return;const img=el("img","chronburg-task-image");img.alt="Рисунок к заданию";img.src=path;target.append(img)}
+ // Capture failures from dynamically created images on all existing day pages.
+ document.addEventListener("error",event=>{const img=event.target;if(!(img instanceof HTMLImageElement))return;let url;try{url=new URL(img.src,location.href)}catch(e){return}if(!url.pathname.includes("/assets/pic/")||img.dataset.failedFigure)return;img.dataset.failedFigure="1";img.hidden=true;const note=el("p","chronburg-figure-error","Рисунок не загрузился. Повтори загрузку или сообщи преподавателю.");note.setAttribute("role","alert");const retry=el("button","math-option","Загрузить рисунок снова");retry.type="button";retry.onclick=()=>{delete img.dataset.failedFigure;img.hidden=false;note.remove();retry.remove();url.searchParams.set("retry",String(Date.now()));img.src=url.href};img.after(note,retry)},true);
+ return {render,clean,inline,figure};
 })();
