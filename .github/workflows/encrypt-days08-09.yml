@@ -15,15 +15,20 @@ jobs:
       - name: Encrypt private task banks
         env:
           CHRONBURG_RELEASE_KEY: ${{ secrets.CHRONBURG_RELEASE_KEY }}
-          DAY08_PRIVATE: ${{ secrets.CHRONBURG_DAY08_PRIVATE }}
-          DAY09_PRIVATE: ${{ secrets.CHRONBURG_DAY09_PRIVATE }}
+          DAYS_PRIVATE: ${{ secrets.CHRONBURG_DAYS08_09_PRIVATE }}
         run: |
           set -euo pipefail
           umask 077
-          test -n "$DAY08_PRIVATE"
-          test -n "$DAY09_PRIVATE"
-          printf '%s' "$DAY08_PRIVATE" > "$RUNNER_TEMP/day08.json"
-          printf '%s' "$DAY09_PRIVATE" > "$RUNNER_TEMP/day09.json"
+          test -n "$DAYS_PRIVATE"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          items = json.loads(os.environ["DAYS_PRIVATE"])
+          assert isinstance(items, list) and sorted(x["day"] for x in items) == [8, 9]
+          for item in items:
+              path = Path(os.environ["RUNNER_TEMP"]) / f"day{item['day']:02d}.json"
+              path.write_text(json.dumps(item, ensure_ascii=False), encoding="utf-8")
+          PY
           python scripts/encrypt_days08_09.py "$RUNNER_TEMP/day08.json" "$RUNNER_TEMP/day09.json"
           rm -f "$RUNNER_TEMP/day08.json" "$RUNNER_TEMP/day09.json"
           python scripts/release_chronburg.py --dry-run --as-of 2026-12-09
