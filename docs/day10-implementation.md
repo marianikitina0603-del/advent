@@ -1,0 +1,2 @@
+# Star staircase / 10 December
+3 OGE, 4 EGE, one reserve per main. Uploaded stair segments depict overlapping full stairways; a progressive reveal of segment 1 avoids double steps. Summit placement is estimated from the layer image; base image unavailable for visual inspection through connector. Reusable bank import secret CHRONBURG_DAYS_PRIVATE accepts a JSON array, existing release key unchanged. Browser test and secret-based import remain required.

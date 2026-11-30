@@ -4,7 +4,7 @@ from pathlib import Path
 from release_chronburg import decode_bank, ROOT
 bank=decode_bank(os.environ.get("CHRONBURG_RELEASE_KEY",""))
 issues=[]; seen=set()
-for day in range(2,10):
+for day in range(2,11):
     rec=bank["days"].get(str(day))
     if not rec:
         issues.append(f"Day {day}: missing encrypted bank")
