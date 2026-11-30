@@ -9,31 +9,32 @@
 <link rel="stylesheet" href="css/chronburg-math.css">
 <link rel="stylesheet" href="css/chronburg-collection.css">
 <link rel="stylesheet" href="css/day7-lights.css">
-<link rel="stylesheet" href="css/day8-greenhouse.css"></head><body>
-<div class="light-shell">
-<header class="light-header"><div><small>Хронбург · 8 декабря · Зимняя оранжерея</small><h1>✨ Пробуждение хвойного питомника</h1></div>
-<nav><a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a><button type="button" class="btn secondary" id="exportProgress">↓ Сохранить результат</button></nav>
+<link rel="stylesheet" href="css/day8-greenhouse.css"><link rel="stylesheet" href="css/chronburg-interface.css">
+</head><body>
+<div class="light-shell chronburg-shell">
+<header class="light-header chronburg-page-head"><div><small>Хронбург · 8 декабря</small><h1>Пробуждение хвойного питомника</h1></div>
+<nav><a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a><button type="button" class="btn secondary" id="exportProgress">↓ Сохранить прогресс</button></nav>
 </header>
-<div class="light-layout">
-<main class="light-main">
-<div class="chronburg-date-tabs"><span class="pill">8 декабря</span><span class="pill" id="examPill">ОГЭ</span><span class="pill" id="stagePill">Тепло · 1/3</span></div>
+<div class="light-layout chronburg-page-grid">
+<main class="light-main chronburg-main">
+<div class="chronburg-date-tabs"><span class="pill chronburg-day-date">8 декабря</span><span class="pill" id="examPill">ОГЭ</span><span class="pill" id="stagePill">Тепло · 1/3</span></div>
 <div class="light-scene greenhouse" id="lightScene" aria-label="Зимняя оранжерея">
 <img class="light-background" src="assets/locations/day08_greenhouse_base.webp" alt="Хвойный питомник" draggable="false">
 <div id="garlandSVG" class="gh-layers"></div>
 <div class="light-scene-label" id="sceneLabel">Питомник замёрз</div>
 <div class="light-scene-meter"><span id="meterText">Готовность 0%</span><div class="light-track"><b id="meterFill"></b></div></div>
 </div>
-<div class="light-release" id="releaseStatus" role="status" aria-live="polite">Проверяем публикацию заданий восьмого дня…</div>
+<div class="light-release chronburg-release" id="releaseStatus" role="status" aria-live="polite">Проверяем публикацию заданий восьмого дня…</div>
 <div class="light-status" id="status" role="status" aria-live="polite">Верни деревьям тепло, воду и свет.</div>
 <div class="light-score"><div><b id="stageCount">0 из 3 заданий</b><span id="timeLabel">10–20 минут</span></div><div><b id="litCount">0 из 3 систем</b><span id="errorCount">Ошибки: 0</span></div></div>
-<div class="light-story"><img src="assets/characters/character_tik.png" alt="Тик — механическая сова"><p id="tikText">Тик: «Вернём маленьким деревьям тепло, воду и свет».</p></div>
+<div class="light-story chronburg-story"><img src="assets/characters/character_tik.png" alt="Тик — механическая сова"><p id="tikText">Тик: «Вернём маленьким деревьям тепло, воду и свет».</p></div>
 <div class="light-actions"><button type="button" class="btn" id="openTask" disabled>🔒 Задания ждут публикации</button><button type="button" class="btn secondary" id="sound">♪ Звук: выкл.</button></div>
 <div class="light-finale hidden" id="finishPanel">
 <img src="assets/ornaments/ornament_day08_fir.webp" alt="Награда восьмого дня — волшебная ёлочка">
 <div><strong>Питомник ожил!</strong><p id="finishText">Ёлочки и сосны снова растут. Восьмая Искра времени спасена!</p><a id="finishMap" class="btn" href="index.html">✨ Вернуться на карту</a><button type="button" id="reviewTask" class="btn secondary">↻ Повторить задания</button></div>
 </div>
 </main>
-<aside class="light-side">
+<aside class="light-side chronburg-side">
 <section><h2>Экзамен</h2><div class="light-exams"><button type="button" id="oge" class="btn selected">ОГЭ</button><button type="button" id="ege" class="btn secondary">ЕГЭ профиль</button></div><p>ОГЭ: 3 задания. ЕГЭ: 4 задания. Три системы восстановления. Прогресс хранится раздельно.</p></section>
 <section><h2>Системы оранжереи</h2><p>Восстанови тепло, полив и свет. Уже восстановленные системы сохраняются.</p><div id="routeList" class="light-route-list"></div></section>
 <section id="chronburgCollection"></section>
@@ -44,11 +45,11 @@
 </section>
 </aside></div></div>
 <div class="light-dialog hidden" id="dialog" role="dialog" aria-modal="true" aria-labelledby="taskTitle">
-<div class="light-paper"><div class="light-dialog-head"><strong>Математический ключ оранжереи</strong><button type="button" id="closeTask" aria-label="Закрыть задание">×</button></div>
-<div class="light-task"><h2 id="taskTitle">Математическое задание</h2><div id="taskText"></div><div id="taskFigure"></div>
+<div class="light-paper chronburg-question-frame"><div class="light-dialog-head chronburg-question-head"><strong>Математический ключ оранжереи</strong><button type="button" id="closeTask" aria-label="Закрыть задание">×</button></div>
+<div class="light-task chronburg-question-paper"><h2 id="taskTitle">Математическое задание</h2><div id="taskText"></div><div id="taskFigure"></div>
 <div class="light-answer"><input id="answer" inputmode="decimal" autocomplete="off" placeholder="Ответ" aria-label="Числовой ответ"><button type="button" class="btn" id="check">Проверить</button></div>
 <div class="light-keypad" id="keys" aria-label="Экранная клавиатура"></div>
-<div class="light-tools"><button type="button" id="reserve" class="btn secondary hidden">↻ Резервный аналог</button><button type="button" id="hint" class="btn secondary hidden" style="display:none">💡 Подсказка</button><button type="button" id="scratchToggle" class="btn secondary">✎ Черновик</button></div>
+<div class="light-tools"><button type="button" id="reserve" class="btn secondary hidden">Открыть резервное задание</button><button type="button" id="hint" class="btn secondary hidden" style="display:none">💡 Подсказка</button><button type="button" id="scratchToggle" class="btn secondary">✎ Черновик</button></div>
 <div id="scratchWrap" class="hidden"><canvas id="scratch" width="800" height="180" aria-label="Черновик для записи решений"></canvas><div class="light-tools"><button type="button" id="clearScratch" class="btn secondary">Очистить черновик</button></div></div>
 <div id="taskReply" class="light-reply" role="status" aria-live="polite"></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>

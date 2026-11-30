@@ -16,10 +16,11 @@
   <script defer src="js/chronburg-collection.js"></script>
   <script defer src="js/chronburg-release-client.js"></script>
   <script defer src="js/day11-greenhouse-controls.js"></script>
+<link rel="stylesheet" href="css/chronburg-interface.css">
 </head>
 <body>
-  <div class="control-shell">
-    <header class="control-heading">
+  <div class="control-shell chronburg-shell">
+    <header class="control-heading chronburg-page-head">
       <div>
         <p>Хронбург · 11 декабря</p>
         <h1>Пульт оранжереи</h1>
@@ -27,8 +28,9 @@
       <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
     </header>
 
-    <div class="control-layout">
-      <main class="control-main">
+    <div class="control-layout chronburg-page-grid">
+      <main class="control-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date">11 декабря</span><span class="pill" id="modeCaption">ОГЭ</span></div>
         <div class="control-scene" id="scene">
           <img class="scene-art" src="assets/locations/day11_control_room.webp" width="1540" height="867" alt="Латунный пульт с зелёным экраном в зимней оранжерее Хронбурга">
           <div class="scene-caption">
@@ -37,13 +39,12 @@
           </div>
         </div>
 
-        <p class="release-status" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
+        <p class="release-status chronburg-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
 
         <section class="console" aria-labelledby="stageTitle">
           <div class="console-header">
             <div>
-              <p id="modeCaption" class="console-label">ОГЭ</p>
-              <h2 id="stageTitle">Контур света</h2>
+                <h2 id="stageTitle">Контур света</h2>
             </div>
             <div class="console-lamps" id="stageLamps" aria-hidden="true"></div>
           </div>
@@ -61,7 +62,7 @@
           </div>
         </section>
 
-        <div class="control-story">
+        <div class="control-story chronburg-story">
           <img src="assets/characters/character_tik.png" alt="" width="56" height="71">
           <p id="storyText">Тик: «Ёлочки и сосны растут. Настроим пульт, чтобы оранжерея сама поддерживала свет, тепло и полив».</p>
         </div>
@@ -76,7 +77,7 @@
         </section>
       </main>
 
-      <aside class="control-side">
+      <aside class="control-side chronburg-side">
         <section aria-labelledby="examTitle">
           <h2 id="examTitle">Экзамен</h2>
           <div class="control-exams">
@@ -100,12 +101,12 @@
     </div>
   </div>
 
-  <dialog id="taskDialog" class="control-dialog" aria-labelledby="taskTitle">
-    <div class="dialog-heading">
+  <dialog id="taskDialog" class="control-dialog chronburg-question-frame" aria-labelledby="taskTitle">
+    <div class="dialog-heading chronburg-question-head">
       <h2 id="taskTitle"></h2>
       <button id="closeTask" type="button" class="btn secondary" aria-label="Закрыть задание">×</button>
     </div>
-    <div class="control-paper">
+    <div class="control-paper chronburg-question-paper">
       <div id="taskText"></div>
       <div id="taskFigure"></div>
       <form id="answerForm">

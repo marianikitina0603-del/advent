@@ -17,10 +17,11 @@
   <script defer src="js/chronburg-collection.js"></script>
   <script defer src="js/chronburg-release-client.js"></script>
   <script defer src="js/day12-observatory.js"></script>
+<link rel="stylesheet" href="css/chronburg-interface.css">
 </head>
 <body class="observatory">
-  <div class="light-shell">
-    <header class="light-header">
+  <div class="light-shell chronburg-shell">
+    <header class="light-header chronburg-page-head">
       <div>
         <small>Хронбург · 12 декабря</small>
         <h1>Обсерватория</h1>
@@ -30,8 +31,9 @@
       </nav>
     </header>
 
-    <div class="light-layout">
-      <main class="light-main">
+    <div class="light-layout chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date">12 декабря</span><span class="pill" id="modeCaption">ОГЭ</span></div>
         <div class="light-scene obs-scene" id="scene">
           <img class="light-background" src="assets/locations/day12_observatory.webp" alt="Латунный телескоп под раскрытым куполом зимней обсерватории">
           <div class="light-scene-label">
@@ -40,14 +42,13 @@
           </div>
         </div>
 
-        <div class="light-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</div>
+        <div class="light-release chronburg-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</div>
 
         <section class="obs-instrument" aria-labelledby="ringTitle">
           <div class="obs-dial">
             <canvas id="dial" width="420" height="420" aria-hidden="true"></canvas>
           </div>
           <div class="obs-controls">
-            <p class="obs-mode" id="modeCaption">ОГЭ</p>
             <h2 id="ringTitle">Азимут</h2>
             <p id="ringHelp">Поверни активное кольцо, чтобы его отметка совпала с верхней риской.</p>
             <p id="ringPosition" class="obs-position" role="status"></p>
@@ -59,7 +60,7 @@
           </div>
         </section>
 
-        <div class="light-story">
+        <div class="light-story chronburg-story">
           <img src="assets/characters/character_tik.png" alt="">
           <p id="story">Тик: «После метели кольца телескопа сбились. Совмести отметки с риской. Тогда посмотрим, что проявится под лучом».</p>
         </div>
@@ -81,7 +82,7 @@
         </section>
       </main>
 
-      <aside class="light-side">
+      <aside class="light-side chronburg-side">
         <section aria-labelledby="examTitle">
           <h2 id="examTitle">Экзамен</h2>
           <div class="light-exams">
@@ -107,12 +108,12 @@
     </div>
   </div>
 
-  <dialog id="taskDialog" class="obs-dialog" aria-labelledby="taskTitle">
-    <div class="light-dialog-head">
+  <dialog id="taskDialog" class="obs-dialog chronburg-question-frame" aria-labelledby="taskTitle">
+    <div class="light-dialog-head chronburg-question-head">
       <h2 id="taskTitle"></h2>
       <button id="closeTask" type="button" aria-label="Закрыть задание">×</button>
     </div>
-    <div class="light-task">
+    <div class="light-task chronburg-question-paper">
       <div id="taskText"></div>
       <div id="taskFigure"></div>
       <form id="answerForm">

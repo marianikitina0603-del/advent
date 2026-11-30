@@ -248,7 +248,7 @@ $("ege").onclick=()=>selectExam("ege");
 $("taskOpen").onclick=()=>openTask(reached());
 $("reviewTask").onclick=()=>openTask(0,true);
 $("check").onclick=check;
-$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
 $("closeTask").onclick=closeTask;
 $("dialog").addEventListener("click",e=>{if(e.target===$("dialog"))closeTask()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});

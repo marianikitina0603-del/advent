@@ -105,7 +105,7 @@ function exportProgress(){
 $("oge").onclick=()=>changeExam("oge");$("ege").onclick=()=>changeExam("ege");
 $("openTask").onclick=()=>openTask(count());$("reviewTask").onclick=()=>openTask(0,true);
 $("closeTask").onclick=closeTask;$("check").onclick=check;
-$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
 $("dialog").addEventListener("click",e=>{if(e.target===$("dialog"))closeTask()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});
 $("reserve").onclick=()=>{reserve=true;showTask();reply("Это резервный аналог: при верном решении восстановление продолжится.")};

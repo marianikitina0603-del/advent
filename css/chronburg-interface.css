@@ -1,0 +1,220 @@
+/* Shared Advent calendar chrome. Scene artwork and interactive layers keep their own layout. */
+body {
+  margin: 0;
+  color: #f7f1df;
+  background: radial-gradient(ellipse at 50% -12%, #2b4668, #0b1528 72%);
+  font-family: system-ui, -apple-system, Arial, sans-serif;
+}
+.chronburg-shell {
+  width: min(100% - 32px, 1360px);
+  max-width: none;
+  padding: 18px 0 34px;
+  margin: 0 auto;
+}
+.chronburg-shell [hidden] { display: none !important; }
+.chronburg-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.chronburg-page-head h1 {
+  margin: 4px 0 0;
+  color: #ffe0a5;
+  font: 600 clamp(26px, 3.2vw, 43px)/1.12 Georgia, serif;
+}
+.chronburg-page-head small, .chronburg-page-head p {
+  margin: 0;
+  color: #c4d2e3;
+  font: 600 13px/1.5 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.chronburg-page-head nav, .chronburg-page-head .top-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chronburg-page-head .btn {
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid #738a9f;
+  border-radius: 11px;
+  background: #192f4b;
+  color: #fff3dc;
+  box-shadow: none;
+  font: 700 13px/1.45 system-ui, sans-serif;
+  text-decoration: none;
+}
+.chronburg-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 302px;
+  gap: 15px;
+  align-items: start;
+  margin: 0;
+}
+.chronburg-main, .chronburg-side {
+  min-width: 0;
+  border: 1px solid #667d90;
+  border-radius: 17px;
+  background: #14283f;
+  box-shadow: 0 12px 30px #03091853;
+}
+.chronburg-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+.chronburg-side > section, .chronburg-side > details {
+  min-width: 0;
+  border: 1px solid #5b7485;
+  border-radius: 12px;
+  padding: 12px;
+  background: #1b334d;
+}
+.chronburg-side h2 { margin: 0 0 8px; color: #ffe0a5; font: 600 21px/1.2 Georgia, serif; }
+.chronburg-side :is(#oge, #ege, #ogeBtn, #egeBtn) {
+  min-height: 38px;
+  border: 1px solid #758a9e;
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: #192f4b;
+  color: #fff3dc;
+  font: 700 12px/1.4 system-ui, sans-serif;
+}
+.chronburg-side :is(#oge, #ege, #ogeBtn, #egeBtn):is(.active, .selected) {
+  border-color: #e7c889;
+  background: #e5bf7c;
+  color: #16283a;
+}
+.chronburg-main .chronburg-date-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 48px;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 13px;
+  border-bottom: 1px solid #647c91;
+  background: #18304a;
+}
+.chronburg-date-tabs .pill, .chronburg-main .chronburg-date-tabs .pill {
+  padding: 5px 10px;
+  border: 1px solid #76889b;
+  border-radius: 999px;
+  background: #112640;
+  color: #e9edf4;
+  font: 650 12px/1.45 system-ui, sans-serif;
+}
+.chronburg-main .chronburg-date-tabs .chronburg-day-date {
+  border-color: #c6a066;
+  color: #ffe2aa;
+}
+.chronburg-main .chronburg-release {
+  margin: 0;
+  padding: 9px 13px;
+  border: 0;
+  border-bottom: 1px solid #637990;
+  border-radius: 0;
+  color: #f3d9a8;
+  background: #1c344f;
+  font: 650 12px/1.55 system-ui, sans-serif;
+}
+.chronburg-main .chronburg-release[data-status="success"] { background: #21483e; color: #dceddf; }
+.chronburg-main .chronburg-release[data-status="error"] { background: #5a3134; color: #ffe5df; }
+.chronburg-main .chronburg-story {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 13px;
+  padding: 9px 12px;
+  border: 1px solid #caac78;
+  border-radius: 12px;
+  background: #ebdcba;
+  color: #403226;
+}
+.chronburg-story img { flex: 0 0 54px; width: 54px; height: 66px; object-fit: contain; }
+.chronburg-main .chronburg-story p { margin: 0; color: #403226; font: 500 14px/1.5 system-ui, sans-serif; }
+
+.chronburg-question-frame {
+  box-sizing: border-box;
+  width: min(820px, 100%);
+  max-height: 93dvh;
+  overflow: auto;
+  padding: 11px;
+  border: 2px solid #cba875;
+  border-radius: 16px;
+  background: #192f48;
+  box-shadow: 0 22px 65px #030610b5;
+}
+dialog.chronburg-question-frame { width: min(820px, 100% - 24px); }
+.chronburg-question-frame .chronburg-question-head {
+  margin: 0 0 9px;
+  padding: 0;
+  color: #ffe0a5;
+  font: 600 20px/1.25 Georgia, serif;
+}
+.chronburg-question-head button {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  border: 1px solid #c6a372;
+  border-radius: 10px;
+  background: #24415f;
+  color: #fff5df;
+  font: 650 23px/1 system-ui, sans-serif;
+  box-shadow: none;
+}
+.chronburg-question-frame .chronburg-question-paper {
+  box-sizing: border-box;
+  padding: 15px;
+  border: 3px solid #bea478;
+  border-radius: 12px;
+  background: #f7eed8;
+  color: #302c25;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+}
+.chronburg-question-paper :is(h2, h3) { color: #302c25; font: 700 21px/1.25 system-ui, sans-serif; }
+.chronburg-question-paper :is(.math-question, #taskText, #questionText) {
+  color: #302c25;
+  font: 500 clamp(16px, 1.5vw, 19px)/1.6 system-ui, sans-serif;
+}
+.chronburg-question-paper #answer {
+  min-height: 42px;
+  max-width: 100%;
+  border: 1px solid #a48b62;
+  border-radius: 9px;
+  padding: 8px 10px;
+  color: #302c25;
+  background: #fffefa;
+  font: 600 18px/1.4 system-ui, sans-serif;
+}
+.chronburg-question-paper img {
+  display: block;
+  max-width: 100%;
+  max-height: min(430px, 50dvh);
+  margin: 10px auto;
+  object-fit: contain;
+}
+@media (max-width: 1050px) {
+  .chronburg-page-grid { grid-template-columns: minmax(0, 1fr); }
+  .chronburg-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chronburg-side #chronburgCollection, .chronburg-side #teacherPanel { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .chronburg-shell { width: calc(100% - 18px); padding-top: 11px; }
+  .chronburg-side { display: flex; padding: 10px; }
+  .chronburg-main .chronburg-story { margin: 9px; }
+  .chronburg-question-frame { padding: 8px; }
+  .chronburg-question-frame .chronburg-question-paper { padding: 10px; }
+}

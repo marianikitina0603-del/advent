@@ -75,32 +75,32 @@
 </style>
 <link rel="stylesheet" href="css/chronburg-shared.css">
 <link rel="stylesheet" href="css/chronburg-collection.css">
-<link rel="stylesheet" href="css/chronburg-math.css"><style>.tree-preview .placed-mailbox{left:63%;top:58%;width:36px}</style></head><body>
-<div class="wrap">
-<header class="top"><div><small>Новогодний математический квест • Хронбург • 2 декабря</small><h1>✦ Пекарня Марты</h1></div><nav class="topnav"><a class="btn secondary" id="mapLink" href="index.html?preview=1" style="text-decoration:none">← Карта Хронбурга</a><button class="btn secondary" id="export">↓ Прогресс</button></nav></header>
-<div class="layout"><main class="frame">
-<div class="chronburg-date-tabs" aria-label="Дата и экзамен"><a class="btn secondary" id="sceneBackLink" href="index.html?preview=1">← К карте</a><span class="pill" id="sceneDate">2 декабря</span><span class="pill" id="sceneMode">ОГЭ</span></div>
+<link rel="stylesheet" href="css/chronburg-math.css"><style>.tree-preview .placed-mailbox{left:63%;top:58%;width:36px}</style><link rel="stylesheet" href="css/chronburg-interface.css">
+</head><body>
+<div class="wrap chronburg-shell">
+<header class="top chronburg-page-head"><div><small>Хронбург · 2 декабря</small><h1>Пекарня Марты</h1></div><nav class="topnav"><a class="btn secondary" id="mapLink" href="index.html?preview=1" style="text-decoration:none">← Карта Хронбурга</a><button class="btn secondary" id="export">↓ Сохранить прогресс</button></nav></header>
+<div class="layout chronburg-page-grid"><main class="frame chronburg-main">
+<div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date" id="sceneDate">2 декабря</span><span class="pill" id="sceneMode">ОГЭ</span></div>
 <div class="scene" id="scene">
 <img class="bakery-background" src="assets/locations/day02_bakery.png" alt="Пекарня Марты: чёрно-белая сцена постепенно становится цветной">
 <img class="color-layer" data-layer="ingredients" src="assets/locations/day02_bakery.png" alt="" aria-hidden="true" decoding="async">
 <img class="color-layer" data-layer="oven" src="assets/locations/day02_bakery.png" alt="" aria-hidden="true" decoding="async">
 <img class="color-layer" data-layer="pastries" src="assets/locations/day02_bakery.png" alt="" aria-hidden="true" decoding="async">
 <div class="label" id="sceneLabel">Пекарня ждёт помощи</div><div class="scene-tools" id="hotspots"></div><div class="layer-instruction">Наведи на золотую искру, чтобы увидеть область, затем нажми для задания</div></div>
-<div class="release-status" id="releaseStatus" role="status" aria-live="polite">Проверяем публикацию заданий…</div>
+<div class="release-status chronburg-release" id="releaseStatus" role="status" aria-live="polite">Проверяем публикацию заданий…</div>
 <div class="counter"><b id="countLabel">Подготовлено заказов: 0</b><span id="timeLabel">Математика: 10–20 минут</span></div>
 <div class="status-list" id="stageButtons"></div>
-<div class="story"><img src="assets/characters/character_tik.png" alt="Сова Тик"><p id="storyText">Тик: «У Марты важные праздничные заказы. Помоги разобраться с расчётами, чтобы пекарня ожила!»</p></div>
+<div class="story chronburg-story"><img src="assets/characters/character_tik.png" alt="Сова Тик"><p id="storyText">Тик: «У Марты важные праздничные заказы. Помоги разобраться с расчётами, чтобы пекарня ожила!»</p></div>
 <div class="actions"><button class="btn" id="taskOpen">🍪 Открыть следующий заказ</button><button class="btn secondary" id="sound">♪ Звук: выкл.</button></div>
 <div class="reward hidden" id="finishPanel"><img src="assets/ornaments/ornament_day02_gingerbread.png" alt="Игрушка-пряник Марты"><div><b>Вторая Искра времени получена!</b><p>Марта: «Вы спасли мой праздничный заказ! Возьмите пряник для вашей ёлки». Тик: «Теперь возвращаемся на карту — Хронбург постепенно оживает!»</p><div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:12px"><a class="btn" id="rewardMapLink" href="index.html?preview=1" style="text-decoration:none">✨ Забрать пряник и вернуться на карту</a><a class="btn secondary" id="continueDay3" href="day03.html?exam=oge&preview=1" style="text-decoration:none">✉ Перейти на новогоднюю почту</a><button class="btn secondary" id="replay">Повторить задания</button></div></div></div>
 </main>
-<aside class="aside"><div><h2>Экзамен</h2><div class="exam-switch"><button class="btn active" id="oge">ОГЭ</button><button class="btn secondary" id="ege">ЕГЭ профиль</button></div><p class="helper">У каждого экзамена собственный набор заданий и сохранение прогресса.</p></div>
+<aside class="aside chronburg-side"><div><h2>Экзамен</h2><div class="exam-switch"><button class="btn active" id="oge">ОГЭ</button><button class="btn secondary" id="ege">ЕГЭ профиль</button></div><p class="helper">У каждого экзамена собственный набор заданий и сохранение прогресса.</p></div>
 <div><h2>Заказы Марты</h2><div class="pills"><span class="pill" id="questionCount">— заданий</span><span class="pill" id="doneCount">0 выполнено</span></div><div class="progress" style="margin-top:12px"><b id="progressBar"></b></div><p class="helper">Сначала печь, затем вкусности и ингредиенты. Цвет появляется только после правильного решения. В ЕГЭ четвёртое задание раскрывает всю пекарню.</p></div>
 <div id="chronburgCollection"></div>
 <div class="teacher" id="teacherPanel"><details open><summary>🔐 Учительский предпросмотр</summary><p class="helper">Чтобы проверить реальные задания второго дня, выбери закрытый JSON-файл, подготовленный отдельно. Он останется на твоём устройстве и не загрузится в GitHub.</p><input type="file" id="import" accept=".json,application/json"><p class="helper" id="importStatus" aria-live="polite">Набор ещё не загружен.</p></details></div>
-<div class="secret">В публичной версии нет заданий и ответов будущего дня. Учитель загружает их локально для тестирования. Это не система авторизации: не пересылай приватный JSON ученикам до даты открытия.</div>
 <div><button class="btn secondary" id="reset" style="width:100%">↻ Сбросить прохождение</button></div></aside></div></div>
-<div class="dialog hidden" id="dialog" role="dialog" aria-modal="true" aria-labelledby="questionTitle"><div class="curtain" id="curtain"></div><div class="modal chronburg-math-modal"><div class="modal-header"><span id="taskNumber">Праздничный заказ</span><button type="button" id="close" class="x" aria-label="Закрыть задание">×</button></div>
-<div class="paper chronburg-math-paper"><h2 id="questionTitle"></h2><div id="questionText" class="math-question"></div><div id="tableArea"></div><div class="sources" id="source"></div><div class="answerbox"><input id="answer" autocomplete="off" inputmode="decimal" aria-label="Ответ на задание или номер варианта" placeholder="Ответ или № варианта"><button class="btn" id="check">Проверить</button></div><div class="keyboard" id="keyboard"></div><div class="row"><button class="btn secondary" id="hint">💡 Подсказка</button><button class="btn secondary hidden" id="reserve">↻ Резервный аналог</button><button class="btn secondary" id="draftBtn">✎ Черновик</button></div><div class="feedback" id="feedback" aria-live="polite">Проверь расчёт и введи ответ.</div><div class="draft hidden" id="draftWrap"><canvas id="draftCanvas" width="700" height="230"></canvas><button class="btn secondary" id="clearDraft">Очистить</button></div></div></div></div>
+<div class="dialog hidden" id="dialog" role="dialog" aria-modal="true" aria-labelledby="questionTitle"><div class="curtain" id="curtain"></div><div class="modal chronburg-math-modal chronburg-question-frame"><div class="modal-header chronburg-question-head"><span id="taskNumber">Праздничный заказ</span><button type="button" id="close" class="x" aria-label="Закрыть задание">×</button></div>
+<div class="paper chronburg-math-paper chronburg-question-paper"><h2 id="questionTitle"></h2><div id="questionText" class="math-question"></div><div id="tableArea"></div><div class="sources" id="source"></div><div class="answerbox"><input id="answer" autocomplete="off" inputmode="decimal" aria-label="Ответ на задание или номер варианта" placeholder="Ответ или № варианта"><button class="btn" id="check">Проверить</button></div><div class="keyboard" id="keyboard"></div><div class="row"><button class="btn secondary" id="hint">💡 Подсказка</button><button class="btn secondary hidden" id="reserve">Открыть резервное задание</button><button class="btn secondary" id="draftBtn">✎ Черновик</button></div><div class="feedback" id="feedback" aria-live="polite">Проверь расчёт и введи ответ.</div><div class="draft hidden" id="draftWrap"><canvas id="draftCanvas" width="700" height="230"></canvas><button class="btn secondary" id="clearDraft">Очистить</button></div></div></div></div>
 <script src="js/chronburg-collection.js"></script>
 <script src="js/chronburg-math.js"></script>
 <script src="js/chronburg-release-client.js"></script>
@@ -109,11 +109,11 @@
 "use strict";
 (function(){
 const $=id=>document.getElementById(id);
-const query=new URLSearchParams(location.search);const isPreview=query.has("preview");let exam=query.get("exam")==="ege"?"ege":"oge";
+const query=new URLSearchParams(location.search);const isPreview=query.get("preview")==="1";let exam=query.get("exam")==="ege"?"ege":"oge";
 const collectionView=window.ChronburgCollection.mount(document.getElementById("chronburgCollection"),exam);
 document.getElementById("teacherPanel").classList.toggle("hidden",!isPreview);
 function mapUrl(){return "index.html?exam="+encodeURIComponent(exam)+(isPreview?"&preview=1":"")}
-function updateMapLinks(){$("mapLink").href=mapUrl();$("sceneBackLink").href=mapUrl();$("rewardMapLink").href=mapUrl();const now=new Date();const m=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);const canGo=isPreview||m>="2026-12-03";$("continueDay3").classList.toggle("hidden",!canGo);$("continueDay3").href="day03.html?exam="+encodeURIComponent(exam)+(isPreview?"&preview=1":"")}
+function updateMapLinks(){$("mapLink").href=mapUrl();$("rewardMapLink").href=mapUrl();const now=new Date();const m=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);const canGo=isPreview||m>="2026-12-03";$("continueDay3").classList.toggle("hidden",!canGo);$("continueDay3").href="day03.html?exam="+encodeURIComponent(exam)+(isPreview?"&preview=1":"")}
 
 let bank=null,index=0,alternate=false,review=false,soundOn=false,audio=null;
 const zoneNames=["oven","pastries","ingredients"];
@@ -225,7 +225,7 @@ else{notify("Пока неверно. Проверь условие и вычи�
 $("import").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.kind!=="chronburg-private-day2"||x.day!==2||!x.exams||!Array.isArray(x.exams.oge)||!Array.isArray(x.exams.ege))throw Error("Неверный формат файла");for(const key of ["oge","ege"])for(const task of x.exams[key])if(!task.text||task.answer==null||String(task.answer).trim()===""||!task.reserve||task.reserve.answer==null||String(task.reserve.answer).trim()==="")throw Error("В комплекте отсутствуют данные");bank=x;previewZone=null;$("importStatus").textContent="✓ Комплект загружен локально: ОГЭ — "+x.exams.oge.length+", ЕГЭ — "+x.exams.ege.length+" задания.";show()}catch(err){$("importStatus").textContent="Не удалось загрузить комплект: "+err.message}e.target.value=""};
 $("oge").onclick=()=>{close();exam="oge";progress=load();review=false;previewZone=null;history.replaceState({}, "", "day02.html?exam=oge"+(isPreview?"&preview=1":""));show()};$("ege").onclick=()=>{close();exam="ege";progress=load();review=false;previewZone=null;history.replaceState({}, "", "day02.html?exam=ege"+(isPreview?"&preview=1":""));show()};
 $("taskOpen").onclick=()=>{if(!data()){alert("Сначала выбери JSON-файл в блоке преподавателя справа.");return}open(progress.complete?0:Math.min(progress.solved.length,data().length-1))};
-$("check").onclick=check;$("answer").onkeydown=e=>{if(e.key==="Enter")check()};$("close").onclick=close;$("curtain").onclick=close;document.onkeydown=e=>{if(e.key==="Escape")close()};
+$("check").onclick=check;$("answer").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}};$("close").onclick=close;$("curtain").onclick=close;document.onkeydown=e=>{if(e.key==="Escape")close()};
 $("reserve").onclick=()=>{alternate=true;renderTask()};$("hint").onclick=()=>{notify("Подсказка: выдели ключевые данные условия. Для процентов составь отношение, для практической задачи — таблицу вычислений, для формулы — подставь известные величины.");if(!review){progress.hints++;save()}};
 $("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"♫ Звук: вкл.":"♪ Звук: выкл.";if(soundOn)sendAudio(530)};
 $("replay").onclick=()=>open(0);

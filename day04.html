@@ -13,16 +13,17 @@
 <link rel="stylesheet" href="css/chronburg-math.css">
 <link rel="stylesheet" href="css/chronburg-collection.css">
 <link rel="stylesheet" href="css/day4-workshop.css">
+<link rel="stylesheet" href="css/chronburg-interface.css">
 </head>
 <body>
-<div class="work-wrap">
-<header class="work-head">
-<div><small>Новогодний математический квест • Хронбург • 4 декабря</small><h1>✦ Мастерская игрушек</h1></div>
+<div class="work-wrap chronburg-shell">
+<header class="work-head chronburg-page-head">
+<div><small>Хронбург · 4 декабря</small><h1>Мастерская игрушек</h1></div>
 <nav class="work-nav"><a class="btn secondary" id="mapLink" href="index.html?preview=1">← Карта Хронбурга</a><button type="button" class="btn secondary" id="export">↓ Сохранить прогресс</button></nav>
 </header>
-<div class="work-layout">
-<main class="work-main">
-<div class="chronburg-date-tabs" aria-label="Дата и экзамен"><a class="btn secondary" id="sceneBackLink" href="index.html?preview=1">← К карте</a><span class="pill" id="sceneDate">4 декабря</span><span class="pill" id="sceneMode">ОГЭ</span></div>
+<div class="work-layout chronburg-page-grid">
+<main class="work-main chronburg-main">
+<div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date" id="sceneDate">4 декабря</span><span class="pill" id="sceneMode">ОГЭ</span></div>
 <div class="work-scene" id="scene">
 <img class="work-bg" id="workshopBg" src="assets/locations/day04_workshop_fallback.svg" alt="Волшебная мастерская игрушек: деревянные полки, латунная станция для сборки механизмов">
 <div class="stage-caption" id="stageLabel">Сборка механизма · этап 1 из 3</div>
@@ -34,9 +35,9 @@
 </div>
 <div class="work-tray" id="tray" aria-label="Детали для установки на механизм"></div>
 </div>
-<div class="release-status" id="releaseStatus" role="status" aria-live="polite">Проверяем публикацию заданий…</div>
+<div class="release-status chronburg-release" id="releaseStatus" role="status" aria-live="polite">Проверяем публикацию заданий…</div>
 <div class="work-info"><b id="countLabel">Установлено деталей: 0 из 3</b><span id="timeLabel">Математика: 10–20 минут</span></div>
-<div class="work-story"><img src="assets/characters/character_tik.png" alt="Механическая сова Тик"><p id="storyText">Тик: «У часовщика остановилось Сердце мастерской. Начнём сборку!»</p></div>
+<div class="work-story chronburg-story"><img src="assets/characters/character_tik.png" alt="Механическая сова Тик"><p id="storyText">Тик: «У часовщика остановилось Сердце мастерской. Начнём сборку!»</p></div>
 <div class="work-actions"><button class="btn" type="button" id="taskOpen">⚙ Открыть следующую деталь</button><button class="btn secondary" type="button" id="sound">♪ Звук: выкл.</button></div>
 <div class="work-reward hidden" id="finishPanel">
 <img src="assets/ornaments/ornament_day04_clockwork_gear.png" alt="Золотая заводная шестерёнка с красным бантом">
@@ -46,7 +47,7 @@
 <button class="btn secondary" id="replay" type="button">Повторить испытание</button>
 </div></div>
 </main>
-<aside class="work-aside">
+<aside class="work-aside chronburg-side">
 <section>
 <h2>Экзамен</h2><div class="exam-switch"><button id="oge" class="btn active" type="button">ОГЭ</button><button id="ege" class="btn secondary" type="button">ЕГЭ профиль</button></div>
 <p class="muted">У ОГЭ и ЕГЭ разные задания и независимое сохранение прогресса.</p>
@@ -62,16 +63,16 @@
 </div>
 </div>
 <div class="work-modal hidden" id="dialog" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
-<div class="work-modal-box">
-<div class="work-modal-head"><span id="taskCount">Математический замок</span><button type="button" id="close" aria-label="Закрыть задание">×</button></div>
-<div class="chronburg-math-paper">
+<div class="work-modal-box chronburg-question-frame">
+<div class="work-modal-head chronburg-question-head"><span id="taskCount">Математический замок</span><button type="button" id="close" aria-label="Закрыть задание">×</button></div>
+<div class="chronburg-math-paper chronburg-question-paper">
 <h2 id="questionTitle">Собираем механизм</h2>
 <div id="questionText" class="math-question"></div>
 <div id="source" class="work-hint"></div>
 <div id="taskMedia"></div>
 <div class="answerbox"><input id="answer" inputmode="decimal" autocomplete="off" placeholder="Ответ" aria-label="Числовой ответ"><button class="btn" id="check" type="button">Проверить</button></div>
 <div id="keyboard" class="keyboard" aria-label="Математическая клавиатура"></div>
-<div class="tools"><button type="button" id="reserve" class="btn secondary hidden">↻ Резервный аналог</button><button type="button" id="hint" class="btn secondary">💡 Подсказка</button><button type="button" id="draftBtn" class="btn secondary">✎ Черновик</button></div>
+<div class="tools"><button type="button" id="reserve" class="btn secondary hidden">Открыть резервное задание</button><button type="button" id="hint" class="btn secondary">💡 Подсказка</button><button type="button" id="draftBtn" class="btn secondary">✎ Черновик</button></div>
 <div id="draftWrap" class="hidden"><canvas width="840" height="210" id="draftCanvas" aria-label="Черновик для записи вычислений"></canvas><div class="tools"><button type="button" id="clearDraft" class="btn secondary">Очистить черновик</button></div></div>
 <div class="feedback" id="feedback" role="status" aria-live="polite">Введи ответ.</div>
 </div>

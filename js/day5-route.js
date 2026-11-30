@@ -219,7 +219,7 @@ $("routeMap").onerror=()=>{note("Не удалось загрузить карт
 $("sleighImage").onerror=()=>{note("Не удалось загрузить сани — проверь файл day05_sleigh_tree.png.")};
 $("oge").onclick=()=>changeExam("oge");$("ege").onclick=()=>changeExam("ege");
 $("startMath").onclick=openTask;$("check").onclick=check;$("closeTask").onclick=closeTask;
-$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});
 $("reserve").onclick=()=>{reserve=true;taskView()};
 $("hint").onclick=()=>{$("taskReply").textContent="Подсказка: приведи выражение к удобному виду, аккуратно выполни вычисления и проверь знак результата."};

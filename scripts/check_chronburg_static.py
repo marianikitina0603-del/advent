@@ -71,6 +71,12 @@ for page in PAGES:
     text = file.read_text(encoding="utf-8")
     parsed = PageParser()
     parsed.feed(text)
+    if "css/chronburg-interface.css" not in parsed.dependencies:
+        ISSUES.append(f"{page}: missing shared calendar interface")
+    day = 1 if page == "index.html" else int(Path(page).stem[3:])
+    date_badge = r'<span\b[^>]*class="[^"]*\bchronburg-day-date\b[^"]*"[^>]*>\s*'
+    if not re.search(date_badge + rf"{day} декабря\s*</span>", text):
+        ISSUES.append(f"{page}: missing or incorrect December date badge")
     duplicates = sorted({item for item in parsed.ids if parsed.ids.count(item) > 1})
     if duplicates:
         ISSUES.append(f"{page}: repeated HTML IDs: {', '.join(duplicates)}")
