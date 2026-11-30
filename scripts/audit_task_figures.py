@@ -1,15 +1,15 @@
 """Private-runner audit; never prints task conditions or answers."""
 import os
 from pathlib import Path
-from release_chronburg import decode_bank, ROOT
+from release_chronburg import decode_bank, ROOT, expected_counts
 bank=decode_bank(os.environ.get("CHRONBURG_RELEASE_KEY",""))
 issues=[]; seen=set()
-for day in range(2,11):
+for day in range(2,25):
     rec=bank["days"].get(str(day))
     if not rec:
         issues.append(f"Day {day}: missing encrypted bank")
         continue
-    for exam, count in (("oge",3),("ege",4)):
+    for exam, count in expected_counts(day).items():
         tasks=rec["payload"]["exams"][exam]
         if len(tasks)!=count: issues.append(f"Day {day} {exam}: {len(tasks)} tasks, expected {count}")
         for i,item in enumerate(tasks,1):

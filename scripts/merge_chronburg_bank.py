@@ -29,7 +29,7 @@ def main():
         day = int(d)
         assert rec["release_date"] == date(2026, 12, day).isoformat()
         validate_day(rec["payload"], day)
-    assert all(str(d) in bank["days"] for d in range(2,10))
+    assert all(str(d) in bank["days"] for d in range(2,25)), 'Complete bank requires days 2–24'
     key = base64.b64decode(secret, validate=True)
     nonce = os.urandom(12)
     plain = zlib.compress(json.dumps(bank, ensure_ascii=False).encode())

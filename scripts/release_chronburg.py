@@ -49,13 +49,17 @@ def decode_bank(key_b64: str) -> dict:
             bank["days"][day] = record
     return bank
 
+def expected_counts(day):
+    return {"oge": 4 if day in (17, 21, 23) else 3,
+            "ege": {20: 3, 21: 5, 22: 5, 24: 5}.get(day, 4)}
+
 def validate_day(payload, day):
     if payload.get("kind") != f"chronburg-private-day{day}" or payload.get("day") != day:
         raise ValueError(f"Day {day}: unexpected payload identity")
     exams = payload.get("exams")
     if not isinstance(exams, dict):
         raise ValueError(f"Day {day}: missing exams")
-    for exam, expected in (("oge", 3), ("ege", 4)):
+    for exam, expected in expected_counts(day).items():
         tasks = exams.get(exam)
         if not isinstance(tasks, list) or len(tasks) != expected:
             raise ValueError(f"Day {day} {exam}: expected {expected} tasks")
