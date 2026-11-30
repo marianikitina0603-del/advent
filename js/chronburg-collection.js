@@ -10,13 +10,17 @@ const known=[
  {day:7,name:"Волшебная гирлянда",file:"assets/ornaments/ornament_day07_garland.webp"},
  {day:8,name:"Волшебная ёлочка",file:"assets/ornaments/ornament_day08_fir.webp"},
  {day:9,name:"Золотой мостик",file:"assets/ornaments/ornament_day09_bridge.webp"},
- {day:10,name:"Небесная звезда",file:"assets/ornaments/ornament_day10_star.webp"}
+ {day:10,name:"Небесная звезда",file:"assets/ornaments/ornament_day10_star.webp"},
+ {day:11,name:"Зелёный самописец",file:"assets/ornaments/ornament_day11_chart_recorder.webp"}
 ];
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
 function earned(exam){
  const p=read("chronburg:2026:"+exam+":v1");
- const d1=!!(p&&Array.isArray(p.completed)&&p.completed.includes(1));
- return new Set([...(d1?[1]:[]),...[2,3,4,5,6,7,8,9,10].filter(n=>{const x=read("chronburg:2026:day"+String(n).padStart(2,"0")+":"+exam+":v1");return !!(x&&x.complete===true)})]);
+ return new Set(known.filter(({day}) => {
+   if (day === 1) return Array.isArray(p?.completed) && p.completed.includes(1);
+   const dayKey = "chronburg:2026:day" + String(day).padStart(2, "0") + ":" + exam + ":v1";
+   return read(dayKey)?.complete === true;
+ }).map(({day}) => day));
 }
 function elt(type,classes,text){const el=document.createElement(type);if(classes)el.className=classes;if(text!==undefined)el.textContent=text;return el}
 function image(src,alt,classes){const img=document.createElement("img");img.src=src;img.alt=alt;if(classes)img.className=classes;return img}

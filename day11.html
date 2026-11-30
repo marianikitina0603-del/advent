@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102739">
+  <title>Хронбург — 11 декабря. Пульт оранжереи</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-math.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day11-greenhouse-controls.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="js/chronburg-math.js"></script>
+  <script defer src="js/chronburg-answer-sets.js"></script>
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/chronburg-release-client.js"></script>
+  <script defer src="js/day11-greenhouse-controls.js"></script>
+</head>
+<body>
+  <div class="control-shell">
+    <header class="control-heading">
+      <div>
+        <p>Хронбург · 11 декабря</p>
+        <h1>Пульт оранжереи</h1>
+      </div>
+      <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+    </header>
+
+    <div class="control-layout">
+      <main class="control-main">
+        <div class="control-scene" id="scene">
+          <img class="scene-art" src="assets/locations/day11_control_room.webp" width="1540" height="867" alt="Латунный пульт с зелёным экраном в зимней оранжерее Хронбурга">
+          <div class="scene-caption">
+            <span id="sceneStatus">Оранжерея на ручном управлении</span>
+            <strong id="countStatus">0 из 3 контуров</strong>
+          </div>
+        </div>
+
+        <p class="release-status" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
+
+        <section class="console" aria-labelledby="stageTitle">
+          <div class="console-header">
+            <div>
+              <p id="modeCaption" class="console-label">ОГЭ</p>
+              <h2 id="stageTitle">Контур света</h2>
+            </div>
+            <div class="console-lamps" id="stageLamps" aria-hidden="true"></div>
+          </div>
+          <div class="console-display">
+            <canvas id="plot" width="650" height="188" aria-hidden="true"></canvas>
+            <div class="console-controls">
+              <label for="cursor">Курсор <output id="cursorValue" for="cursor">0</output></label>
+              <input id="cursor" type="range" min="0" max="10" step="1" value="0" aria-describedby="calibrationHelp" disabled>
+            </div>
+            <p id="calibrationHelp">Совмести курсор со светящейся меткой на экране.</p>
+          </div>
+          <div class="console-actions">
+            <button class="btn" id="openTask" type="button" disabled>Открыть задание</button>
+            <p id="stageFeedback" role="status"></p>
+          </div>
+        </section>
+
+        <div class="control-story">
+          <img src="assets/characters/character_tik.png" alt="" width="56" height="71">
+          <p id="storyText">Тик: «Ёлочки и сосны растут. Настроим пульт, чтобы оранжерея сама поддерживала свет, тепло и полив».</p>
+        </div>
+
+        <section class="control-reward" id="reward" hidden>
+          <img src="assets/ornaments/ornament_day11_chart_recorder.webp" alt="" width="92" height="92">
+          <div>
+            <h2>Оранжерея на автоматике</h2>
+            <p id="rewardText">Одиннадцатая Искра спасена. «Зелёный самописец» добавлен в коллекцию.</p>
+            <a class="btn secondary" id="rewardMap" href="index.html">Вернуться на карту</a>
+          </div>
+        </section>
+      </main>
+
+      <aside class="control-side">
+        <section aria-labelledby="examTitle">
+          <h2 id="examTitle">Экзамен</h2>
+          <div class="control-exams">
+            <button id="oge" class="btn secondary" type="button" aria-pressed="true">ОГЭ</button>
+            <button id="ege" class="btn secondary" type="button" aria-pressed="false">ЕГЭ профиль</button>
+          </div>
+        </section>
+        <section aria-labelledby="routeTitle">
+          <h2 id="routeTitle">Контуры пульта</h2>
+          <ol id="stageList"></ol>
+        </section>
+        <section id="chronburgCollection"></section>
+        <details id="teacherPanel" hidden>
+          <summary>Учительский предпросмотр</summary>
+          <button class="btn secondary" id="toggleDemo" type="button" aria-pressed="false">Включить демонстрацию</button>
+          <label for="importTasks">Закрытый комплект дня 11</label>
+          <input id="importTasks" type="file" accept=".json,application/json">
+          <p id="importStatus" role="status"></p>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="taskDialog" class="control-dialog" aria-labelledby="taskTitle">
+    <div class="dialog-heading">
+      <h2 id="taskTitle"></h2>
+      <button id="closeTask" type="button" class="btn secondary" aria-label="Закрыть задание">×</button>
+    </div>
+    <div class="control-paper">
+      <div id="taskText"></div>
+      <div id="taskFigure"></div>
+      <form id="answerForm">
+        <label for="answer">Ответ</label>
+        <div class="control-answer">
+          <input id="answer" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done" maxlength="640">
+          <button class="btn" type="submit">Проверить</button>
+        </div>
+      </form>
+      <p id="answerFeedback" role="status"></p>
+      <button id="useReserve" type="button" class="btn secondary" hidden>Открыть резервное задание</button>
+    </div>
+  </dialog>
+</body>
+</html>
