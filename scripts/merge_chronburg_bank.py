@@ -1,15 +1,22 @@
 """Merge existing encrypted envelopes and new private payloads without changing existing tasks."""
-import base64, json, os, zlib
+import argparse
+import base64
+import json
+import os
+import zlib
 from pathlib import Path
 from datetime import date
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from release_chronburg import ROOT, LOCKED, AAD, decode_bank, validate_day
+from release_chronburg import LOCKED, AAD, decode_bank, release_dates, validate_day
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, help="Read private payloads directly from a local file")
+    args = parser.parse_args()
     secret = os.environ["CHRONBURG_RELEASE_KEY"]
     bank = decode_bank(secret)
     existing = json.loads(json.dumps(bank["days"]))
-    incoming = json.loads(os.environ["DAYS_PRIVATE"])
+    incoming = json.loads(args.input.read_text(encoding="utf-8") if args.input else os.environ["DAYS_PRIVATE"])
     if not isinstance(incoming, list) or not incoming:
         raise ValueError("Expected nonempty list of private day payloads")
     seen = set()
@@ -25,11 +32,10 @@ def main():
         bank["days"][str(day)] = record
     for d, rec in existing.items():
         assert bank["days"][d] == rec
-    for d, rec in bank["days"].items():
-        day = int(d)
-        assert rec["release_date"] == date(2026, 12, day).isoformat()
-        validate_day(rec["payload"], day)
-    assert all(str(d) in bank["days"] for d in range(2,25)), 'Complete bank requires days 2–24'
+    for day, _, payload in release_dates(bank):
+        validate_day(payload, day)
+    if set(bank["days"]) != {str(day) for day in range(2, 25)}:
+        raise ValueError("The complete bank requires days 2–24")
     key = base64.b64decode(secret, validate=True)
     nonce = os.urandom(12)
     plain = zlib.compress(json.dumps(bank, ensure_ascii=False).encode())

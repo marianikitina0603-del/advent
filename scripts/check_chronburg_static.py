@@ -97,12 +97,11 @@ for path in EXTRA_JS:
 release = ROOT / "js/chronburg-release-client.js"
 if release.is_file():
     data = release.read_text(encoding="utf-8")
-    for day in range(2, 11):
-        if f'{day}: "2026-12-{day:02d}"' not in data:
-            ISSUES.append(f"Release client missing December {day} date")
+    if 'day < 2 || day > 24' not in data or '"2026-12-"' not in data:
+        ISSUES.append("Release client must cover December 2–24")
 
 if not exists("data/locked/days-2026.enc.json"):
-    ISSUES.append("Missing encrypted base bank for days 2 and 3")
+    ISSUES.append("Missing encrypted December bank")
 
 # Screen-filling 3D assets may load slowly on tablets; this is a warning, not a build failure.
 locations = ROOT / "assets/locations"

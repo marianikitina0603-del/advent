@@ -63,7 +63,7 @@
 <div><h2>Подготовка к празднику</h2><div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Собрано искр времени</span><b id="progressNumber">0 / 24</b></div><div class="progressbar" style="margin-top:9px"><div id="progressFill"></div></div></div>
 <div class="tik"><img src="assets/characters/character_tik.png" alt="Тик"><p id="tikLine">«Привет! Я Тик, твой помощник. Хронбургу нужна твоя помощь, чтобы вернуть Новый год!»</p></div>
 <div id="chronburgCollection"></div>
-<div class="notice" id="releaseNotice">🔐 Пилотная версия: доступен только полностью подготовленный день 1. Остальные дни добавим по мере разработки. Автоматическая защищённая публикация ещё не подключена.</div>
+<div class="notice" id="releaseNotice">🔐 Готовые игровые сцены открываются по датам Москвы.</div>
 <div><button class="btn secondary" id="importBtn" style="width:100%">↑ Загрузить сохранение</button><input type="file" id="importInput" accept="application/json,.json" class="hidden"><button class="btn secondary" id="resetBtn" style="width:100%;margin-top:8px">↻ Сбросить прогресс</button></div>
 </aside>
 </div><p class="footer">Хронбург · Прототип 0.4 · 2026 · Дата на устройстве используется лишь для визуального календаря. Защищённое расписание публикаций будет настроено отдельно.</p>
@@ -101,7 +101,7 @@ function day9Progress(){try{return JSON.parse(localStorage.getItem("chronburg:20
 function day10Progress(){try{return JSON.parse(localStorage.getItem("chronburg:2026:day10:"+exam+":v1"))?.complete===true}catch(e){return false}}
 function dayDone(d){return d===1?isDone():d===2?day2Progress():d===3?day3Progress():d===4?day4Progress():d===5?day5Progress():d===6?day6Progress():d===7?day7Progress():d===8?day8Progress():d===9?day9Progress():d===10?day10Progress():false}
 function available(day){return day>=1&&day<=10&&(preview||unlocked>=day)} // Unreleased tasks are kept outside the public site.
-function renderDates(){$("todayPill").textContent=preview?"🔧 Предпросмотр":"📅 "+new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",day:"numeric",month:"long"}).format(new Date());$("releaseNotice").textContent=preview?"🔧 Режим предпросмотра интерфейса (не защищён авторизацией). Дни 1–7 доступны для проверки сцен. Для неопубликованных заданий предусмотрен локальный предпросмотр; для учеников задания откроются по московским датам.":"🔐 Прототип: дни 2–7 получают математические задания автоматически по расписанию. Задания будущих дней остаются зашифрованными до даты открытия, а недоступные локации закрыты."}
+function renderDates(){$("todayPill").textContent=preview?"🔧 Предпросмотр":"📅 "+new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",day:"numeric",month:"long"}).format(new Date());$("releaseNotice").textContent=preview?"🔧 Дни 1–10 доступны для проверки сцен. Преподаватель может загрузить будущие задания локально.":"🔐 Готовые игровые сцены открываются по датам Москвы. Задания публикуются автоматически."}
 function renderMap(){
 const map=$("mapMarkers"),grid=$("dayGrid");map.replaceChildren();grid.replaceChildren();
 for(let d=1;d<=24;d++){
