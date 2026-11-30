@@ -30,17 +30,13 @@ function mount(root,initialExam){
  root.classList.add("chronburg-collect");
  const heading=elt("h2","collect-heading","Ёлка Хронбурга");
  const tree=elt("div","collect-tree");
+ const artwork=image("assets/trees/christmas_tree_empty.png","Общая новогодняя ёлка Хронбурга","tree-art");
+ artwork.fetchPriority="low";
+ tree.append(artwork);
  const toys=new Map();
- function showStaticTree(){
-  if(!tree.isConnected)return;
-  const fallback=image("assets/trees/christmas_tree_empty.png","Общая новогодняя ёлка Хронбурга","tree-art");
-  fallback.loading="lazy";
-  tree.append(fallback);
-  for(const {day,name} of known){
-   const img=elt("img","tree-toy");img.alt=name+" на ёлке";img.dataset.day=String(day);
-   img.hidden=true;tree.append(img);toys.set(day,img);
-  }
-  refresh(exam);
+ for(const {day,name} of known){
+  const img=elt("img","tree-toy");img.alt=name+" на ёлке";img.dataset.day=String(day);
+  img.hidden=true;tree.append(img);toys.set(day,img);
  }
  const meta=elt("p","collect-meta","0 из 24 украшений");
  const open=elt("button","btn secondary collect-open","🎁 Коллекция игрушек");open.type="button";open.setAttribute("aria-haspopup","dialog");
@@ -83,7 +79,6 @@ function mount(root,initialExam){
   if(treeModel)treeModel.setOrnaments(decorations);
   else for(const {day,file} of known){
    const img=toys.get(day);
-   if(!img)continue;
    img.hidden=!have.has(day);
    if(!img.hidden&&!img.hasAttribute("src"))img.src=file;
   }
@@ -95,12 +90,14 @@ function mount(root,initialExam){
  overlay.addEventListener("click",e=>{if(e.target===overlay)dismiss()});
  overlay.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();dismiss()}else if(e.key==="Tab"){const nodes=[...overlay.querySelectorAll("button:not([disabled])")];if(nodes.length===1){e.preventDefault();close.focus()}}});
  refresh(exam);
- import("./chronburg-tree.js").then(({mountTree})=>{
+ Promise.all([import("./chronburg-tree.js"),artwork.decode()]).then(([{mountTree}])=>{
   if(!tree.isConnected)return;
-  treeModel=mountTree(tree);
-  if(treeModel)refresh(exam);
-  else showStaticTree();
- }).catch(showStaticTree);
+  treeModel=mountTree(tree,artwork);
+  if(treeModel){
+   toys.clear();
+   refresh(exam);
+  }
+ }).catch(()=>{ /* The original picture and earned ornaments remain visible. */ });
  return {refresh};
 }
 return {mount,earned};

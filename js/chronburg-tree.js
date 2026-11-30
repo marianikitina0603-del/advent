@@ -1,219 +1,97 @@
 const WIDTH = 320;
 const HEIGHT = 432;
-const SCALE = 141;
-const BASE = 397;
-const ELEVATION = Math.PI / 14;
-const VERTICAL = Math.cos(ELEVATION);
-const HORIZONTAL = Math.sin(ELEVATION);
 const FULL_TURN = 2 * Math.PI;
 const STEP = Math.PI / 6;
-const GREENS = [
-  "#102618", "#1a331f", "#254423", "#31542a",
-  "#3e632e", "#4d7132", "#62853d", "#789a4d", "#92ac59"
-];
 
-// Each pair chooses a tier and the approximate azimuth of a branch tip.
+// The three values place each ornament along the height, around the trunk, and out on a branch.
 const PLACEMENTS = [
-  [5, 6], [3, -48], [3, 43], [8, -19], [6, 86], [6, -87],
-  [10, 4], [2, -15], [2, 54], [7, 17], [2, -113], [5, 124],
-  [1, 150], [1, -150], [3, 119], [3, -105], [5, 166], [5, -138],
-  [7, 136], [7, -124], [8, 177], [8, -91], [9, 107], [10, -157]
+  [157, 8, 86], [196, -47, 98], [200, 49, 100], [106, -22, 56],
+  [144, 78, 82], [151, -77, 84], [65, 12, 38], [254, -18, 123],
+  [280, 53, 134], [128, 28, 67], [283, -124, 132], [224, 120, 115],
+  [304, 155, 141], [301, -158, 142], [257, 121, 121], [253, -105, 117],
+  [211, 165, 104], [213, -137, 101], [177, 143, 89], [171, -119, 88],
+  [136, 176, 75], [126, -95, 69], [94, 103, 53], [80, -151, 44]
 ];
 
-function randomGenerator(seed) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 0x100000000;
-  };
+function prepareArtwork(image) {
+  const texture = document.createElement("canvas");
+  texture.width = WIDTH;
+  texture.height = HEIGHT;
+  const brush = texture.getContext("2d");
+  const scale = Math.min(WIDTH / image.naturalWidth, HEIGHT / image.naturalHeight);
+  const width = image.naturalWidth * scale;
+  const height = image.naturalHeight * scale;
+  brush.imageSmoothingQuality = "high";
+  brush.drawImage(image, (WIDTH - width) / 2, (HEIGHT - height) / 2, width, height);
+  return texture;
 }
 
-function mix(a, b, t) {
-  return {
-    x: a.x + (b.x - a.x) * t,
-    y: a.y + (b.y - a.y) * t,
-    z: a.z + (b.z - a.z) * t
-  };
-}
-
-function firSprig(first, last, width, random, light) {
-  const dx = last.x - first.x;
-  const dz = last.z - first.z;
-  const length = Math.hypot(dx, dz) || 1;
-  const outline = [first];
-  const farEdge = [];
-  for (let i = 1; i <= 7; i++) {
-    const at = i / 8;
-    const root = mix(first, last, at);
-    const end = mix(first, last, at + .095);
-    const spread = width * Math.sin(Math.PI * (at * .88 + .08)) * (.76 + .3 * random());
-    outline.push(root, {x: end.x - dz / length * spread, y: end.y + .018, z: end.z + dx / length * spread});
-    farEdge.unshift({x: end.x + dz / length * spread, y: end.y - .012, z: end.z - dx / length * spread}, root);
+function drawArtwork(ctx, artwork, angle) {
+  const side = Math.sin(angle);
+  const turn = 1 - Math.cos(angle);
+  if (Math.abs(side) + turn < .001) {
+    ctx.drawImage(artwork, 0, 0);
+    return;
   }
-  outline.push(last, ...farEdge);
-  return {outline, first, last, center: mix(first, last, .53), light};
-}
-
-function createTree() {
-  const random = randomGenerator(12062026);
-  const sprigs = [];
-  const tiers = [];
-  for (let tier = 0; tier < 13; tier++) {
-    const y = .43 + .158 * tier;
-    const radius = .94 * (1 - tier / 14.2) ** .88;
-    const branchCount = Math.max(4, 10 - Math.floor(tier / 2));
-    const ringAngle = tier * 1.19;
-    const branches = [];
-    for (let i = 0; i < branchCount; i++) {
-      const angle = ringAngle + i * FULL_TURN / branchCount + (random() - .5) * .22;
-      const sine = Math.sin(angle), cosine = Math.cos(angle);
-      const reach = radius * (.86 + .21 * random());
-      const level = y + (random() - .5) * .085;
-      const branchPoint = (t, spread = 0) => ({
-        x: sine * reach * t + cosine * spread,
-        y: level + (.16 * t - .22 * t * t) * (1 - tier / 21) + Math.abs(spread) * .13,
-        z: cosine * reach * t - sine * spread
-      });
-      for (let j = 0; j < 6; j++) {
-        const at = .12 + j * .128;
-        for (const side of [-1, 1]) {
-          const base = branchPoint(at + (side === 1 ? .035 : 0));
-          const spread = side * reach * (.32 - at * .23) * (.8 + .35 * random());
-          const tip = branchPoint(Math.min(1.02, at + .23 + random() * .09), spread);
-          sprigs.push(firSprig(base, tip, reach * (.058 + .016 * random()), random,
-            1.1 + at * 2.7 + random() * 1.55));
-        }
-      }
-      sprigs.push(firSprig(branchPoint(.3), branchPoint(1.04), reach * .048, random, 4.1 + random()));
-      branches.push({angle, anchor: branchPoint(.96)});
-    }
-    tiers.push(branches);
-  }
-
-  for (let i = 0; i < 9; i++) {
-    const angle = i * 2.4;
-    sprigs.push(firSprig(
-      {x: Math.sin(angle) * .105, y: 2.25 + .021 * i, z: Math.cos(angle) * .105},
-      {x: Math.sin(angle) * .012, y: 2.59 - .011 * i, z: Math.cos(angle) * .012},
-      .035, random, 4.4 + random()
-    ));
-  }
-
-  const used = new Set();
-  const anchors = PLACEMENTS.map(([tier, degrees]) => {
-    const angle = degrees * Math.PI / 180;
-    const candidates = tiers[tier].filter(branch => !used.has(branch));
-    let best = candidates[0];
-    for (const branch of candidates) {
-      if (Math.cos(branch.angle - angle) > Math.cos(best.angle - angle)) best = branch;
-    }
-    used.add(best);
-    return best.anchor;
-  });
-  return {sprigs, anchors};
-}
-
-const tree = createTree();
-
-function drawTrunk(ctx) {
-  const trunk = ctx.createLinearGradient(149, 0, 174, 0);
-  trunk.addColorStop(0, "#34251c");
-  trunk.addColorStop(.4, "#825c39");
-  trunk.addColorStop(.7, "#5e432d");
-  trunk.addColorStop(1, "#37271e");
-  ctx.fillStyle = trunk;
-  ctx.beginPath();
-  ctx.moveTo(143, BASE + 5);
-  ctx.quadraticCurveTo(152, BASE - 8, 153, BASE - 62);
-  ctx.lineTo(166, BASE - 62);
-  ctx.quadraticCurveTo(165, BASE - 7, 176, BASE + 4);
-  ctx.quadraticCurveTo(161, BASE + 9, 143, BASE + 5);
-  ctx.fill();
-  ctx.strokeStyle = "#af815055";
-  ctx.lineWidth = 1.4;
-  for (const x of [153, 158, 163]) {
-    ctx.beginPath();
-    ctx.moveTo(x + (x - 160) * .55, BASE + 1);
-    ctx.quadraticCurveTo(x + 1, BASE - 19, x, BASE - 50);
-    ctx.stroke();
+  // Subtle parallax across the different branch levels keeps the motion visible on an empty tree.
+  for (let y = 0; y < HEIGHT; y += 3) {
+    const level = y / HEIGHT;
+    const crown = Math.sin(Math.PI * level) * Math.min(1, (1 - level) * 5);
+    const phase = level * 10 * Math.PI;
+    const shift = crown * (side * (2 + 5 * Math.cos(phase)) - 3 * turn * Math.sin(phase));
+    const width = WIDTH * (1 - .042 * crown * side * side + .016 * crown * turn * Math.cos(phase));
+    ctx.drawImage(artwork, 0, y, WIDTH, 3, (WIDTH - width) / 2 + shift, y, width, 3);
   }
 }
 
-function paint(ctx, angle, ornaments) {
-  const sine = Math.sin(angle), cosine = Math.cos(angle);
-  const depth = point => (-point.x * sine + point.z * cosine) * VERTICAL + point.y * HORIZONTAL;
-  function project(point) {
-    return [
-      WIDTH / 2 + (point.x * cosine + point.z * sine) * SCALE,
-      BASE - (point.y * VERTICAL - (-point.x * sine + point.z * cosine) * HORIZONTAL) * SCALE
-    ];
-  }
+function drawOrnament(ctx, {image, x, y, size}) {
+  const ratio = size / Math.max(image.naturalWidth, image.naturalHeight);
+  const width = image.naturalWidth * ratio;
+  const height = image.naturalHeight * ratio;
+  ctx.drawImage(image, x - width / 2, y - height * .16, width, height);
+}
+
+function paint(ctx, artwork, angle, ornaments) {
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  const arranged = [];
+  for (const {placement: [height, degrees, radius], image} of ornaments) {
+    if (!image.complete || !image.naturalWidth) continue;
+    const direction = angle + degrees * Math.PI / 180;
+    const near = Math.cos(direction);
+    arranged.push({
+      image,
+      depth: radius * near,
+      x: WIDTH / 2 + radius * Math.sin(direction),
+      y: height + radius * near * .15,
+      size: (49 - (HEIGHT - height) * .022) * (1 + near * .08)
+    });
+  }
+  arranged.sort((a, b) => a.depth - b.depth);
+  for (const item of arranged) {
+    if (item.depth < 0) drawOrnament(ctx, item);
+  }
+  drawArtwork(ctx, artwork, angle);
   ctx.save();
-  ctx.translate(WIDTH / 2, BASE + 7);
-  ctx.scale(1, .17);
-  const shadow = ctx.createRadialGradient(0, 0, 3, 0, 0, 86);
-  shadow.addColorStop(0, "#030c17a8");
-  shadow.addColorStop(1, "#030c1700");
-  ctx.fillStyle = shadow;
-  ctx.fillRect(-86, -86, 172, 172);
+  ctx.shadowColor = "#1c160bb8";
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 2;
+  for (const item of arranged) {
+    if (item.depth >= 0) drawOrnament(ctx, item);
+  }
   ctx.restore();
-
-  const layers = tree.sprigs.map(sprig => ({depth: depth(sprig.center), sprig}));
-  // A trunk at zero depth is concealed by foreground needles and covers rear branches.
-  layers.push({depth: .07});
-  for (const {anchor, image} of ornaments) {
-    if (image.naturalWidth) layers.push({depth: depth(anchor) + .032, anchor, image});
-  }
-  layers.sort((a, b) => a.depth - b.depth);
-
-  for (const item of layers) {
-    if (item.sprig) {
-      const sprig = item.sprig;
-      const x = sprig.center.x * cosine + sprig.center.z * sine;
-      const shade = Math.min(GREENS.length - 1, Math.max(0,
-        Math.round(sprig.light + item.depth * 1.36 - x * 1.55)));
-      ctx.beginPath();
-      ctx.moveTo(...project(sprig.outline[0]));
-      for (let i = 1; i < sprig.outline.length; i++) ctx.lineTo(...project(sprig.outline[i]));
-      ctx.closePath();
-      ctx.fillStyle = GREENS[shade];
-      ctx.fill();
-      if (shade >= 4) {
-        ctx.beginPath();
-        ctx.moveTo(...project(sprig.first));
-        ctx.lineTo(...project(sprig.last));
-        ctx.strokeStyle = GREENS[Math.min(8, shade + 2)] + "78";
-        ctx.lineWidth = .7;
-        ctx.stroke();
-      }
-    } else if (item.image) {
-      const [x, y] = project(item.anchor);
-      const size = 49 - 6 * item.anchor.y / 2.6;
-      const ratio = size / Math.max(item.image.naturalWidth, item.image.naturalHeight);
-      const width = item.image.naturalWidth * ratio;
-      const height = item.image.naturalHeight * ratio;
-      ctx.save();
-      ctx.shadowColor = "#1c160bb8";
-      ctx.shadowBlur = 4;
-      ctx.shadowOffsetY = 2;
-      ctx.drawImage(item.image, x - width / 2, y - height * .16, width, height);
-      ctx.restore();
-    } else {
-      drawTrunk(ctx);
-    }
-  }
 }
 
-export function mountTree(container) {
+export function mountTree(container, image) {
   const canvas = document.createElement("canvas");
-  const pixelScale = Math.min(window.devicePixelRatio || 1, 2);
+  const pixelScale = window.devicePixelRatio > 1 ? 2 : 1;
   canvas.width = Math.round(WIDTH * pixelScale);
   canvas.height = Math.round(HEIGHT * pixelScale);
   canvas.className = "tree-canvas";
   canvas.setAttribute("aria-hidden", "true");
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  ctx.scale(canvas.width / WIDTH, canvas.height / HEIGHT);
+  ctx.scale(pixelScale, pixelScale);
+  const artwork = prepareArtwork(image);
 
   const controls = document.createElement("div");
   controls.className = "tree-turn-controls";
@@ -242,7 +120,7 @@ export function mountTree(container) {
     if (frame !== null) return;
     frame = requestAnimationFrame(() => {
       frame = null;
-      paint(ctx, angle, ornaments);
+      paint(ctx, artwork, angle, ornaments);
     });
   }
 
@@ -256,7 +134,7 @@ export function mountTree(container) {
     if (days === activeDays) return;
     activeDays = days;
     ornaments = items
-      .filter(({day}) => tree.anchors[day - 1])
+      .filter(({day}) => PLACEMENTS[day - 1])
       .map(({day, file}) => {
         if (!cache.has(file)) {
           const image = new Image();
@@ -264,7 +142,7 @@ export function mountTree(container) {
           image.src = file;
           cache.set(file, image);
         }
-        return {image: cache.get(file), anchor: tree.anchors[day - 1]};
+        return {image: cache.get(file), placement: PLACEMENTS[day - 1]};
       });
     requestPaint();
   }
@@ -295,7 +173,7 @@ export function mountTree(container) {
     rotate(event.key === "ArrowLeft" ? -STEP : STEP);
   });
 
-  paint(ctx, angle, ornaments);
+  paint(ctx, artwork, angle, ornaments);
   container.classList.add("tree-is-interactive");
   container.tabIndex = 0;
   container.setAttribute("role", "img");
