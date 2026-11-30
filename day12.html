@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142639">
+  <title>Хронбург — 12 декабря. Обсерватория</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-math.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/day12-observatory.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="js/chronburg-math.js"></script>
+  <script defer src="js/chronburg-answer-sets.js"></script>
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/chronburg-release-client.js"></script>
+  <script defer src="js/day12-observatory.js"></script>
+</head>
+<body class="observatory">
+  <div class="light-shell">
+    <header class="light-header">
+      <div>
+        <small>Хронбург · 12 декабря</small>
+        <h1>Обсерватория</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+
+    <div class="light-layout">
+      <main class="light-main">
+        <div class="light-scene obs-scene" id="scene">
+          <img class="light-background" src="assets/locations/day12_observatory.webp" alt="Латунный телескоп под раскрытым куполом зимней обсерватории">
+          <div class="light-scene-label">
+            <span id="sceneStatus">Приборы ждут настройки</span>
+            <strong id="countStatus">0 из 3 колец</strong>
+          </div>
+        </div>
+
+        <div class="light-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</div>
+
+        <section class="obs-instrument" aria-labelledby="ringTitle">
+          <div class="obs-dial">
+            <canvas id="dial" width="420" height="420" aria-hidden="true"></canvas>
+          </div>
+          <div class="obs-controls">
+            <p class="obs-mode" id="modeCaption">ОГЭ</p>
+            <h2 id="ringTitle">Азимут</h2>
+            <p id="ringHelp">Поверни активное кольцо, чтобы его отметка совпала с верхней риской.</p>
+            <p id="ringPosition" class="obs-position" role="status"></p>
+            <div class="obs-turn">
+              <button type="button" class="btn secondary" id="turnLeft" aria-label="Повернуть влево" disabled>↶ Влево</button>
+              <button type="button" class="btn secondary" id="turnRight" aria-label="Повернуть вправо" disabled>Вправо ↷</button>
+            </div>
+            <button type="button" class="btn" id="openTask" disabled>Открыть задание</button>
+          </div>
+        </section>
+
+        <div class="light-story">
+          <img src="assets/characters/character_tik.png" alt="">
+          <p id="story">Тик: «После метели кольца телескопа сбились. Совмести отметки с риской. Тогда посмотрим, что проявится под лучом».</p>
+        </div>
+
+        <section class="obs-reward" id="reward" hidden aria-labelledby="rewardTitle">
+          <div class="obs-reward-summary">
+            <img src="assets/ornaments/ornament_day12_armillary.webp" alt="" width="92" height="92">
+            <div>
+              <h2 id="rewardTitle">Обсерватория снова работает</h2>
+              <p id="rewardText">Двенадцатая Искра спасена. «Кольцо обсерватории» добавлено в коллекцию.</p>
+              <a class="btn secondary" id="rewardMap" href="index.html">Вернуться на карту</a>
+            </div>
+          </div>
+          <details id="blueprint">
+            <summary>Рассмотреть фрагмент чертежа</summary>
+            <img src="assets/locations/day12_heart_blueprint.webp" loading="lazy" alt="Половина чертежа Сердца времени с исправлениями красными чернилами">
+            <p>Тик: «Это половина чертежа Сердца времени. Видишь красные пометки? Кто-то изменил положение шестерён».</p>
+          </details>
+        </section>
+      </main>
+
+      <aside class="light-side">
+        <section aria-labelledby="examTitle">
+          <h2 id="examTitle">Экзамен</h2>
+          <div class="light-exams">
+            <button type="button" class="btn selected" id="oge" aria-pressed="true">ОГЭ</button>
+            <button type="button" class="btn secondary" id="ege" aria-pressed="false">ЕГЭ профиль</button>
+          </div>
+        </section>
+        <section aria-labelledby="routeTitle">
+          <h2 id="routeTitle">Кольца прибора</h2>
+          <ol class="light-route-list" id="stageList"></ol>
+        </section>
+        <section id="chronburgCollection"></section>
+        <section id="teacherPanel" hidden>
+          <details>
+            <summary>Учительский предпросмотр</summary>
+            <button type="button" class="btn secondary" id="toggleDemo" aria-pressed="false">Включить демонстрацию</button>
+            <label for="importTasks">Закрытый комплект дня 12</label>
+            <input type="file" id="importTasks" accept=".json,application/json">
+            <p id="importStatus" role="status"></p>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="taskDialog" class="obs-dialog" aria-labelledby="taskTitle">
+    <div class="light-dialog-head">
+      <h2 id="taskTitle"></h2>
+      <button id="closeTask" type="button" aria-label="Закрыть задание">×</button>
+    </div>
+    <div class="light-task">
+      <div id="taskText"></div>
+      <div id="taskFigure"></div>
+      <form id="answerForm">
+        <div class="light-answer">
+          <label class="obs-answer-label" for="answer">Ответ</label>
+          <input id="answer" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button class="btn" type="submit">Проверить</button>
+        </div>
+      </form>
+      <p id="answerFeedback" role="status"></p>
+      <button type="button" class="btn secondary" id="useReserve" hidden>Открыть резервное задание</button>
+    </div>
+  </dialog>
+</body>
+</html>
