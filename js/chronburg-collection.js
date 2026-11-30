@@ -30,9 +30,18 @@ function mount(root,initialExam){
  root.classList.add("chronburg-collect");
  const heading=elt("h2","collect-heading","Ёлка Хронбурга");
  const tree=elt("div","collect-tree");
- tree.append(image("assets/trees/christmas_tree_empty.png","Общая новогодняя ёлка Хронбурга","tree-art"));
  const toys=new Map();
- for(const o of known){const img=image(o.file,o.name+" на ёлке","tree-toy");img.dataset.day=String(o.day);img.hidden=true;tree.append(img);toys.set(o.day,img)}
+ function showStaticTree(){
+  if(!tree.isConnected)return;
+  const fallback=image("assets/trees/christmas_tree_empty.png","Общая новогодняя ёлка Хронбурга","tree-art");
+  fallback.loading="lazy";
+  tree.append(fallback);
+  for(const {day,name} of known){
+   const img=elt("img","tree-toy");img.alt=name+" на ёлке";img.dataset.day=String(day);
+   img.hidden=true;tree.append(img);toys.set(day,img);
+  }
+  refresh(exam);
+ }
  const meta=elt("p","collect-meta","0 из 24 украшений");
  const open=elt("button","btn secondary collect-open","🎁 Коллекция игрушек");open.type="button";open.setAttribute("aria-haspopup","dialog");
  const overlay=elt("div","collect-overlay");overlay.hidden=true;
@@ -49,6 +58,7 @@ function mount(root,initialExam){
  windowBox.append(head,grid);overlay.append(windowBox);
  root.replaceChildren(heading,tree,meta,open,overlay);
  let exam=initialExam==="ege"?"ege":"oge";
+ let treeModel=null;
  let priorFocus=null;
  const dismiss=()=>{overlay.hidden=true;document.body.classList.remove("chronburg-collection-open");(priorFocus||open).focus()};
  const show=()=>{priorFocus=document.activeElement;build();overlay.hidden=false;document.body.classList.add("chronburg-collection-open");close.focus()};
@@ -66,12 +76,31 @@ function mount(root,initialExam){
    grid.append(card);
   }
  }
- function refresh(nextExam){exam=nextExam==="ege"?"ege":"oge";const have=earned(exam);for(const [day,img] of toys)img.hidden=!have.has(day);meta.textContent=have.size+" из 24 украшений";if(!overlay.hidden)build()}
+ function refresh(nextExam){
+  exam=nextExam==="ege"?"ege":"oge";
+  const have=earned(exam);
+  const decorations=known.filter(item=>have.has(item.day));
+  if(treeModel)treeModel.setOrnaments(decorations);
+  else for(const {day,file} of known){
+   const img=toys.get(day);
+   if(!img)continue;
+   img.hidden=!have.has(day);
+   if(!img.hidden&&!img.hasAttribute("src"))img.src=file;
+  }
+  meta.textContent=have.size+" из 24 украшений";
+  if(!overlay.hidden)build();
+ }
  open.addEventListener("click",show);
  close.addEventListener("click",dismiss);
  overlay.addEventListener("click",e=>{if(e.target===overlay)dismiss()});
  overlay.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();dismiss()}else if(e.key==="Tab"){const nodes=[...overlay.querySelectorAll("button:not([disabled])")];if(nodes.length===1){e.preventDefault();close.focus()}}});
  refresh(exam);
+ import("./chronburg-tree.js").then(({mountTree})=>{
+  if(!tree.isConnected)return;
+  treeModel=mountTree(tree);
+  if(treeModel)refresh(exam);
+  else showStaticTree();
+ }).catch(showStaticTree);
  return {refresh};
 }
 return {mount,earned};

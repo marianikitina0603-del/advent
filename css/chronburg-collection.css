@@ -51,3 +51,40 @@ body.chronburg-collection-open{overflow:hidden}
 .chronburg-collect .tree-toy[data-day="11"]{left:19%;top:68%;width:20%;height:15%}
 
 .chronburg-collect .tree-toy[data-day="12"]{left:60%;top:43%;width:17%;height:13%}
+
+.chronburg-collect .tree-is-interactive {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  border-radius: 12px;
+}
+.chronburg-collect .tree-is-interactive.tree-dragging { cursor: grabbing; }
+.chronburg-collect .tree-is-interactive:focus-visible {
+  outline: 2px solid #fff0a2;
+  outline-offset: 3px;
+}
+.chronburg-collect .tree-canvas { display: block; width: 100%; height: auto; }
+.chronburg-collect .tree-turn-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  color: #c3d2e3;
+  font: 600 12px/1.35 system-ui, sans-serif;
+  text-align: center;
+}
+.chronburg-collect .tree-turn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #7990a4;
+  border-radius: 10px;
+  background: #19304b;
+  color: #ffe3aa;
+  font: 700 23px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.chronburg-collect .tree-turn:hover { background: #294762; }
+.chronburg-collect .tree-turn:focus-visible { outline: 2px solid #fff0a2; outline-offset: 2px; }
