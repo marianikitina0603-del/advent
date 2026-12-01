@@ -21,7 +21,8 @@ const known=[
  {day:18,name:"Снежный лабиринт",file:"assets/ornaments/ornament_day18_maze.webp"},
  {day:19,name:"Зеркальный медальон",file:"assets/ornaments/ornament_day19_mirror.webp"},
  {day:20,name:"Ключ часовщика",file:"assets/ornaments/ornament_day20_clockmaker_key.webp"},
- {day:21,name:"Печать хранителя",file:"assets/ornaments/ornament_day21_guardian_seal.webp"}
+ {day:21,name:"Печать хранителя",file:"assets/ornaments/ornament_day21_guardian_seal.webp"},
+ {day:22,name:"Музыкальная шкатулка",file:"assets/ornaments/ornament_day22_music_box.webp"}
 ];
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
 function earned(exam){

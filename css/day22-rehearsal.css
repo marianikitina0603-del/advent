@@ -1,0 +1,115 @@
+.rehearsal-day [hidden] { display: none !important; }
+.rehearsal-scene { background: #19293a; }
+.rehearsal-glow {
+  position: absolute;
+  inset: 9% 9% 13%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 77%, #ffcf886b, #ffdb9f33 35%, transparent 69%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity .55s ease;
+}
+.rehearsal-scene.complete .rehearsal-glow { opacity: 1; }
+.rehearsal-instruments {
+  position: absolute;
+  inset: auto 16% 12%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(5px, 2vw, 26px);
+}
+.rehearsal-instrument {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  padding: clamp(3px, .7vw, 9px);
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  gap: 5px;
+  color: #ffefd7;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rehearsal-instrument:disabled { cursor: default; }
+.rehearsal-instrument img {
+  width: 90%;
+  max-width: 148px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px #0e1620b8);
+  pointer-events: none;
+}
+.rehearsal-instrument span {
+  width: 100%;
+  border-radius: 8px;
+  background: #101f31ea;
+  border: 1px solid #9a8062;
+  padding: 4px 2px;
+  color: #f9f0e2;
+  font: 650 clamp(9px, 1.15vw, 14px)/1.2 system-ui, sans-serif;
+  text-align: center;
+}
+.rehearsal-instrument:enabled:hover,
+.rehearsal-instrument:focus-visible { border-color: #eabb78; background: #172a3b91; }
+.rehearsal-instrument.is-sounding {
+  border-color: #ffe3a2;
+  background: radial-gradient(ellipse at 50% 60%, #ffbf5578, #6d4b211c 74%);
+}
+.rehearsal-instrument.is-sounding img { filter: brightness(1.13) drop-shadow(0 0 11px #ffd17dbb); }
+.rehearsal-instrument.is-sounding span { color: #261b12; background: #ffe1a0; border-color: #edd1a0; }
+.rehearsal-console, .rehearsal-progress { padding: clamp(10px, 2.1vw, 20px); }
+.rehearsal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rehearsal-actions .btn { min-height: 44px; touch-action: manipulation; }
+.rehearsal-console [aria-pressed="true"] { border-color: #d3aa6c; }
+.rehearsal-console p { margin: 9px 0 0; color: #deeaf5; font: 500 14px/1.45 system-ui, sans-serif; }
+.rehearsal-console #score { margin-top: 10px; }
+.rehearsal-console summary { color: #ffdda4; cursor: pointer; }
+.rehearsal-console ol { margin: 8px 0 0; padding-left: 24px; color: #deeaf5; }
+.rehearsal-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #6c849261;
+}
+.rehearsal-progress strong { font-size: 14px; color: #ffdda4; }
+.rehearsal-progress #phraseProgress { display: flex; gap: 6px; }
+.rehearsal-progress span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 31px;
+  border: 1px solid #6e6e72;
+  border-radius: 7px;
+  color: #b6b9c4;
+  background: #0e1e32;
+  font-size: 18px;
+}
+.rehearsal-progress .is-lit {
+  border-color: #efbe76;
+  color: #ffe8ad;
+  background: #4a3524;
+  box-shadow: inset 0 0 12px #fbcb6c44;
+}
+.rehearsal-day .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.rehearsal-day .light-finale h2:focus { outline: none; }
+.rehearsal-day #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.rehearsal-day #teacherPanel button { margin: 12px 0; }
+.rehearsal-day #teacherPanel label { display: block; font-size: 13px; }
+.rehearsal-dialog::backdrop { background: #071120e6; }
+.rehearsal-dialog .light-dialog-head h2 { margin: 0; }
+.rehearsal-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.rehearsal-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.rehearsal-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 600px) {
+  .rehearsal-instruments { inset-inline: 8%; }
+  .rehearsal-console p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rehearsal-glow { transition: none; }
+}

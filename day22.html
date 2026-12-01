@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142639">
+  <title>Хронбург — 22 декабря. Репетиция</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-math.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/day22-rehearsal.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="js/chronburg-math.js"></script>
+  <script defer src="js/chronburg-answer-sets.js"></script>
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/chronburg-release-client.js"></script>
+  <script defer src="js/day22-rehearsal.js"></script>
+</head>
+<body class="rehearsal-day">
+  <div class="light-shell chronburg-shell">
+    <header class="light-header chronburg-page-head">
+      <div>
+        <small>Хронбург · 22 декабря</small>
+        <h1>Репетиция</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="light-layout chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date">22 декабря</span><span class="pill" id="modeCaption">ОГЭ</span></div>
+        <div class="light-scene rehearsal-scene" id="scene">
+          <img class="light-background" src="assets/locations/day22_stage.webp" alt="Новогодняя сцена на заснеженной площади Хронбурга" fetchpriority="high">
+          <div class="rehearsal-glow" aria-hidden="true"></div>
+          <div class="rehearsal-instruments" role="group" aria-label="Инструменты оркестра">
+            <button type="button" class="rehearsal-instrument" data-note="0" disabled>
+              <img src="assets/locations/day22_bell.webp" alt="">
+              <span>Колокольчик</span>
+            </button>
+            <button type="button" class="rehearsal-instrument" data-note="1" disabled>
+              <img src="assets/locations/day22_drum.webp" alt="">
+              <span>Барабан</span>
+            </button>
+            <button type="button" class="rehearsal-instrument" data-note="2" disabled>
+              <img src="assets/locations/day22_triangle.webp" alt="">
+              <span>Треугольник</span>
+            </button>
+          </div>
+        </div>
+        <p class="light-release chronburg-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
+        <section class="rehearsal-console" aria-label="Репетиция оркестра">
+          <div class="rehearsal-actions">
+            <button type="button" class="btn" id="playPhrase" disabled>Показать фразу</button>
+            <button type="button" class="btn" id="resumeTask" hidden>Открыть задание</button>
+            <button type="button" class="btn secondary" id="sound" aria-pressed="false">Звук выключен</button>
+          </div>
+          <p id="rehearsalStatus" role="status">Запомни порядок подсветки и нажми инструменты в той же последовательности.</p>
+          <details id="score" hidden>
+            <summary>Посмотреть последовательность</summary>
+            <ol id="scoreNotes"></ol>
+          </details>
+        </section>
+        <section class="rehearsal-progress" aria-label="Прогресс репетиции">
+          <div id="phraseProgress" aria-hidden="true"></div>
+          <strong id="countStatus" role="status">Сыграно 0 из 3 фраз</strong>
+        </section>
+        <div class="light-story chronburg-story" id="story">
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>Тик. «Оркестр репетирует перед праздником. Повтори за ним каждую фразу и реши задание, чтобы музыканты смогли сыграть финал».</p>
+        </div>
+        <section class="light-finale" id="reward" hidden aria-labelledby="rewardTitle">
+          <img src="assets/ornaments/ornament_day22_music_box.webp" alt="" width="110" height="110" loading="lazy">
+          <div>
+            <h2 id="rewardTitle" tabindex="-1">Оркестр готов!</h2>
+            <p id="rewardText">Двадцать вторая Искра спасена. «Музыкальная шкатулка» добавлена на общую ёлку.</p>
+            <button type="button" class="btn" id="playFinale">Сыграть финал</button>
+            <a class="btn secondary" id="rewardMap" href="index.html">Вернуться на карту</a>
+          </div>
+        </section>
+      </main>
+      <aside class="light-side chronburg-side">
+        <section aria-labelledby="examTitle">
+          <h2 id="examTitle">Экзамен</h2>
+          <div class="light-exams">
+            <button type="button" class="btn selected" id="oge" aria-pressed="true">ОГЭ</button>
+            <button type="button" class="btn secondary" id="ege" aria-pressed="false">ЕГЭ профиль</button>
+          </div>
+        </section>
+        <section id="chronburgCollection"></section>
+        <section id="teacherPanel" hidden>
+          <details>
+            <summary>Учительский предпросмотр</summary>
+            <button type="button" class="btn secondary" id="toggleDemo" aria-pressed="false">Включить демонстрацию</button>
+            <label for="importTasks">Закрытый комплект дня 22</label>
+            <input id="importTasks" type="file" accept=".json,application/json">
+            <p id="importStatus" role="status"></p>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <dialog id="taskDialog" class="rehearsal-dialog chronburg-question-frame" aria-labelledby="taskTitle">
+    <div class="light-dialog-head chronburg-question-head">
+      <h2 id="taskTitle"></h2>
+      <button id="closeTask" type="button" aria-label="Закрыть задание">×</button>
+    </div>
+    <div class="light-task chronburg-question-paper">
+      <div id="taskText"></div>
+      <div id="taskFigure"></div>
+      <form id="answerForm">
+        <div class="light-answer">
+          <label for="answer">Ответ</label>
+          <input id="answer" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button class="btn" type="submit">Проверить</button>
+        </div>
+      </form>
+      <p id="answerFeedback" role="status"></p>
+      <button type="button" class="btn secondary" id="useReserve" hidden>Открыть резервное задание</button>
+    </div>
+  </dialog>
+</body>
+</html>
