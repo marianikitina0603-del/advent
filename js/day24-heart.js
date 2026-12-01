@@ -25,12 +25,9 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "heart-socket";
-    const icon = document.createElement("span");
-    icon.setAttribute("aria-hidden", "true");
-    button.append(icon);
     button.addEventListener("click", () => installSpark(index));
     $("sockets").append(button);
-    return {button, icon};
+    return button;
   });
 
   function key() {
@@ -104,7 +101,7 @@
     const {title, positions} = formats[exam];
     const count = positions.length;
     const ready = !!(bank || demo);
-    for (const [index, {button, icon}] of sockets.entries()) {
+    for (const [index, button] of sockets.entries()) {
       const position = positions[index];
       const filled = !!position && index < charged;
       const active = !!position && pending && index === charged;
@@ -115,7 +112,6 @@
       if (!position) continue;
       button.style.left = position[0] + "%";
       button.style.top = position[1] + "%";
-      icon.textContent = filled || active ? "✦" : "◇";
       button.setAttribute("aria-label", "Гнездо " + (index + 1) +
         (filled ? ". Искра установлена." : active ? ". Установить искру." : ". Пусто."));
     }
@@ -229,7 +225,7 @@
     save({...current, pending: true, tried: false});
     dialog.close();
     render();
-    sockets[current.charged].button.focus();
+    sockets[current.charged].focus();
   });
 
   for (const mode of Object.keys(formats)) {

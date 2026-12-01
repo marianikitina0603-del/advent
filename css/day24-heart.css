@@ -44,7 +44,6 @@
   border: none;
   border-radius: 50%;
   padding: 0;
-  color: #a7bbc6;
   background: transparent;
   cursor: pointer;
   pointer-events: auto;
@@ -52,48 +51,53 @@
   -webkit-tap-highlight-color: transparent;
 }
 .heart-socket:disabled { cursor: default; }
-.heart-socket span {
-  width: 74%;
-  height: 74%;
-  display: grid;
-  place-items: center;
-  border: 2px solid #a48a6b;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 38%, #395263, #1a3043 54%, #152432);
-  box-shadow: inset 0 2px 6px #060e15a6, 0 2px 6px #080d17b3;
-  font: 700 clamp(16px, 2.3vw, 27px)/1 system-ui, sans-serif;
+.heart-socket::before, .heart-socket::after {
+  content: "";
+  position: absolute;
   pointer-events: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
-.heart-socket.is-ready span {
-  color: #fff3ad;
-  border-color: #ffe7a4;
-  background: radial-gradient(circle, #d18e37, #684523 74%);
-  box-shadow: 0 0 13px #ffda7cca;
+.heart-socket::before {
+  inset: 3%;
+  background-image: url("../assets/locations/day24_spark_socket.webp");
+  filter: drop-shadow(0 3px 4px #07111bda);
+}
+.heart-socket::after {
+  inset: 7%;
+  background-image: url("../assets/locations/day24_golden_spark.webp");
+  opacity: 0;
+  transform: scale(.71);
+  filter: drop-shadow(0 0 5px #ffae489c);
+  transition: opacity .2s ease-out, transform .2s ease-out;
+}
+.heart-socket.is-ready::before { filter: drop-shadow(0 0 8px #f7c476ba); }
+.heart-socket.is-ready::after {
+  opacity: 1;
+  transform: translateY(-18%) scale(1.09);
   animation: heart-waiting 2.1s ease-in-out infinite alternate;
 }
-.heart-socket.is-charged span {
-  color: #fff8cc;
-  border-color: #ffde8d;
-  background: radial-gradient(circle, #e6a14c, #765126 74%);
-  box-shadow: 0 0 12px #f7bd62a6;
-}
-.heart-socket:enabled:hover span { filter: brightness(1.18); }
-.heart-socket:focus-visible { outline: 2px solid #fff2c7; outline-offset: -2px; }
-@keyframes heart-waiting { to { box-shadow: 0 0 20px #ffdb80; } }
+.heart-socket.is-charged::before { filter: drop-shadow(0 0 6px #f4b85980); }
+.heart-socket.is-charged::after { opacity: 1; }
+.heart-socket:enabled:hover::before { filter: drop-shadow(0 0 11px #ffd087d9); }
+.heart-socket:focus-visible { outline: 2px solid #fff2c7; outline-offset: 3px; }
+@keyframes heart-waiting { to { filter: brightness(1.12) drop-shadow(0 0 12px #ffbf5dcf); } }
 .heart-celebration { position: absolute; inset: 9% 9% 19%; pointer-events: none; opacity: 0; transition: opacity .7s ease; }
 .heart-scene.complete .heart-celebration { opacity: 1; }
 .heart-celebration span {
   position: absolute;
-  color: #fff2bb;
-  font-size: clamp(12px, 2.2vw, 25px);
-  text-shadow: 0 0 10px #ffbf5b;
+  width: clamp(12px, 2vw, 26px);
+  aspect-ratio: 1;
+  background: url("../assets/locations/day24_golden_spark.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 5px #ffbd5ca6);
 }
-.heart-celebration span:nth-child(1) { left: 9%; top: 38%; }
-.heart-celebration span:nth-child(2) { left: 22%; top: 11%; }
-.heart-celebration span:nth-child(3) { left: 35%; top: 29%; }
-.heart-celebration span:nth-child(4) { right: 33%; top: 22%; }
-.heart-celebration span:nth-child(5) { right: 14%; top: 14%; }
-.heart-celebration span:nth-child(6) { right: 7%; top: 49%; }
+.heart-celebration span:nth-child(1) { left: 9%; top: 38%; transform: rotate(12deg) scale(.7); }
+.heart-celebration span:nth-child(2) { left: 22%; top: 11%; transform: rotate(-17deg); }
+.heart-celebration span:nth-child(3) { left: 35%; top: 29%; transform: rotate(28deg) scale(.62); }
+.heart-celebration span:nth-child(4) { right: 33%; top: 22%; transform: rotate(-18deg) scale(.72); }
+.heart-celebration span:nth-child(5) { right: 14%; top: 14%; transform: rotate(14deg); }
+.heart-celebration span:nth-child(6) { right: 7%; top: 49%; transform: rotate(-36deg) scale(.65); }
 .heart-console { padding: clamp(12px, 2.2vw, 22px); }
 .heart-charge-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .heart-charge-line strong { color: #ffdda4; font-size: 15px; }
@@ -116,6 +120,6 @@
   .heart-console p { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .heart-core, .heart-halo, .heart-celebration { transition: none; }
-  .heart-socket.is-ready span, .heart-scene.complete .heart-core { animation: none; }
+  .heart-core, .heart-halo, .heart-celebration, .heart-socket::after { transition: none; }
+  .heart-socket.is-ready::after, .heart-scene.complete .heart-core { animation: none; }
 }
