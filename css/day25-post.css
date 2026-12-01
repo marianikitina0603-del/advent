@@ -1,0 +1,125 @@
+.post-holiday [hidden] { display: none !important; }
+.post-scene { background: #193744; }
+.post-letters {
+  position: absolute;
+  inset: auto 13% 11%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(5px, 2vw, 25px);
+}
+.post-letter {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  padding: clamp(3px, .7vw, 8px);
+  color: #fff3df;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.post-letter > span:last-child {
+  min-height: 24px;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 1px solid #ad8d65;
+  border-radius: 8px;
+  padding: 3px 4px;
+  background: #10243ae8;
+  font: 650 clamp(10px, 1.2vw, 15px)/1.2 system-ui, sans-serif;
+  text-align: center;
+}
+.post-letter:hover, .post-letter[aria-pressed="true"] { border-color: #eabb78; background: #172a3b91; }
+.post-letter:focus-visible { outline: 2px solid #fff1bc; outline-offset: 2px; }
+.post-envelope {
+  position: relative;
+  width: min(91%, 130px);
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border: 1px solid #b18f60;
+  border-radius: 6px;
+  background:
+    linear-gradient(147deg, transparent 48%, #be9b66 49%, transparent 52%) left bottom / 50% 62% no-repeat,
+    linear-gradient(213deg, transparent 48%, #be9b66 49%, transparent 52%) right bottom / 50% 62% no-repeat,
+    linear-gradient(140deg, #f8e6bb, #dfc398);
+  box-shadow: 0 5px 9px #0e1620b8;
+  transition: transform .18s ease-out;
+}
+.post-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 33%;
+  background: linear-gradient(180deg, #fff2cc, #d6b77f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.post-envelope::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #f4c884;
+  border-radius: 48% 52% 47% 54%;
+  background: radial-gradient(circle at 38% 30%, #c76b55, #943745 52%, #592133 91%);
+  box-shadow: 0 1px 3px #4c271da8;
+}
+.post-letter.is-read .post-envelope::after { background: radial-gradient(circle at 38% 30%, #95beaf, #3c726d 66%, #1d4948); }
+.post-letter:hover .post-envelope, .post-letter[aria-pressed="true"] .post-envelope { transform: translateY(-3px); }
+.post-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+  margin: clamp(10px, 1.5vw, 18px);
+  padding: clamp(12px, 1.8vw, 22px);
+  border: 1px solid #a68d62;
+  border-radius: 15px;
+  background: #1b334d;
+  scroll-margin-top: 12px;
+}
+.post-illustration { margin: 0; min-width: 0; }
+.post-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.post-message { min-width: 0; }
+.post-message h2 { margin: 0; color: #ffdda4; font: 600 clamp(21px, 2vw, 28px)/1.25 Georgia, serif; }
+.post-message h2:focus { outline: none; }
+.post-message p { margin: 8px 0 13px; color: #e0ebf4; line-height: 1.5; }
+.post-greetings { display: grid; gap: 7px; border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.post-greetings legend { margin-bottom: 8px; color: #ffdda4; font-weight: 700; }
+.post-greetings label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #7890a1;
+  border-radius: 9px;
+  background: #132945;
+  color: #f2ebde;
+  font: 500 14px/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+.post-greetings label:has(input:checked) { border-color: #e4bb77; background: #31475b; }
+.post-greetings input { flex: 0 0 auto; margin: 1px 0 0; accent-color: #e7bb72; }
+.post-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.post-actions .btn { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.post-message #cardStatus:empty { display: none; }
+@media (max-width: 640px) {
+  .post-letters { inset-inline: 5%; }
+  .post-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .post-envelope { transition: none; } }

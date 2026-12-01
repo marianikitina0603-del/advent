@@ -26,6 +26,12 @@
 .notice{background:#1e334d;border-left:3px solid #e4b96f;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;color:#e5e6e2}.footer{margin-top:19px;color:#9cafc3;text-align:center;font-size:11px}.dialog{border:1px solid #aa8957;background:#192f49;border-radius:15px;padding:15px;margin-top:14px}.dialog h3{margin:0 0 7px;color:#ffdfa2}.dialog p{margin:0;color:#d7e2ec;line-height:1.6}
 @media(max-width:1050px){.layout{grid-template-columns:1fr}.sidepanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.sidepanel>*{min-width:0}.daygrid{grid-template-columns:repeat(8,minmax(0,1fr))}}.task-modal .feedback{overflow-x:auto}@media(max-width:650px){.task-modal{padding:6px}.modal-inner{max-height:96dvh;padding:9px;border-radius:15px}.shell{padding:10px}.sidepanel{display:flex}.daygrid{grid-template-columns:repeat(6,minmax(0,1fr))}.map-caption{font-size:11px}.marker{width:25px;font-size:10px}.calendar{padding:12px}.storyline img{width:55px;height:75px}.mathcard{padding:12px}.top-actions{width:100%}.top-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.holiday-event {
+ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px 16px;
+ margin-top:12px; padding:11px 13px; border:1px solid #977b54; border-radius:12px; background:#1b334d;
+}
+.holiday-event small { color:#dfcfac; font-weight:650; }
+.holiday-event h3 { margin:2px 0 0; color:#ffdda4; font:600 19px/1.2 Georgia,serif; }
 </style><link rel="stylesheet" href="css/day1-polish.css"><style id="chronburg-third-ornament">.tree-preview .placed-mailbox{left:63%;top:58%;width:36px}</style><link rel="stylesheet" href="css/chronburg-interface.css">
 </head>
 <body>
@@ -36,7 +42,15 @@
 <section id="mapScreen">
 <div class="map-area" id="mapArea"><img src="assets/maps/chronburg_map_base.png" alt="Заснеженный город Хронбург с часовой башней и площадью" id="mapImage"><div id="mapMarkers"></div></div>
 <div class="map-caption"><span>✨ Выбери открывшийся день на карте или в календаре</span><span id="modeInfo">ОГЭ</span></div>
-<div class="calendar"><h2>Декабрь в Хронбурге</h2><div class="daygrid" id="dayGrid"></div><p class="muted">24 испытания • 25–30 декабря — праздничные события • 31 декабря — эпилог</p></div>
+<div class="calendar">
+  <h2>Декабрь в Хронбурге</h2>
+  <div class="daygrid" id="dayGrid"></div>
+  <p class="muted">24 испытания • 25–30 декабря — праздничные события • 31 декабря — эпилог</p>
+  <div class="holiday-event">
+    <div><small>25 декабря</small><h3>Праздничная почта</h3></div>
+    <button class="btn secondary" id="post25Btn" type="button" disabled>Откроется 25 декабря</button>
+  </div>
+</div>
 </section>
 <section id="sceneScreen" class="scene hidden">
 <div class="scene-tabs chronburg-date-tabs"><span class="pill chronburg-day-date" id="sceneDate">1 декабря</span><span class="pill" id="sceneMode">ОГЭ</span><span class="pill">Огонёк надежды</span></div>
@@ -106,6 +120,15 @@ function available(day) {
   return day >= 1 && day <= latestScene && (preview || unlocked >= day);
 }
 function renderDates(){$("todayPill").textContent=preview?"🔧 Предпросмотр":"📅 "+new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",day:"numeric",month:"long"}).format(new Date());$("releaseNotice").textContent=preview?"🔧 Дни 1–24 доступны для проверки сцен. Преподаватель может загрузить будущие задания локально.":"🔐 Готовые игровые сцены открываются по датам Москвы. Задания публикуются автоматически."}
+function post25Available(){
+  const {year,month,day}=dateNow();
+  return preview || year*10000+month*100+day>=20261225;
+}
+function renderPost25(){
+  const available=post25Available();
+  $("post25Btn").disabled=!available;
+  $("post25Btn").textContent=available?"Открыть почту":"Откроется 25 декабря";
+}
 function renderMap(){
 const map=$("mapMarkers"),grid=$("dayGrid");map.replaceChildren();grid.replaceChildren();
 for(let d=1;d<=24;d++){
@@ -126,6 +149,7 @@ function refreshSide(){
  collectionView.refresh(exam);
  $("tikLine").textContent=dayDone(24)?"«Сердце Хронбурга бьётся! Башенные часы снова идут, и Новый год возвращается в город»." :dayDone(23)?"«Двадцать третья Искра времени спасена! Чертежи готовы к запуску Сердца Нового года»." :dayDone(22)?"«Двадцать вторая Искра времени спасена! Новогодний оркестр готов к выступлению»." :dayDone(21)?"«Двадцать первая Искра времени спасена! Хранитель зажёг огни ворот»." :dayDone(20)?"«Двадцатая Искра времени спасена! Сейф часовщика открыт»." :dayDone(19)?"«Девятнадцатая Искра времени спасена! Новогодние зеркала снова сияют»." :dayDone(18)?"«Восемнадцатая Искра времени спасена! Огонёк нашёл выход из лабиринта»." :dayDone(17)?"«Семнадцатая Искра времени спасена! Ёлочные игрушки починены»." :dayDone(16)?"«Шестнадцатая Искра времени спасена! В архиве снова порядок»." :dayDone(15)?"«Пятнадцатая Искра времени спасена! В библиотеке найдены нужные книги»." :dayDone(14)?"«Четырнадцатая Искра времени спасена! Праздничная звезда снова сияет»." :dayDone(13)?"«Тринадцатая Искра времени спасена! Праздничные арки зажглись»." :dayDone(12)?"«Двенадцатая Искра времени спасена! В обсерватории найден чертёж».":dayDone(11)?"«Одиннадцатая Искра времени спасена! Пульт оранжереи настроен».":dayDone(10)?"«Десятая Искра времени спасена! Небесная звезда сияет»." :dayDone(9)?"«Девятая Искра времени спасена! Мост восстановлен»." :dayDone(8)?"«Восьмая Искра времени спасена! Питомник ожил»." :dayDone(7)?"«Седьмая Искра времени спасена! Гирлянды засияли над Хронбургом».":dayDone(6)?"«Шестая Искра времени спасена! Финн добрался до вершины и сохранил подарки».":dayDone(5)?"«Главная ёлка спасена! Уже пять Искр времени вернулись в Хронбург».":dayDone(4)?"«Мастерская игрушек ожила! Четыре Искры времени спасены».":dayDone(3)?"«Письма отправлены! Три Искры времени спасены».":dayDone(2)?"«Пекарня спасена! Следующее испытание — новогодняя почта».":isDone()?"«Первый свет возвращён! Теперь пекарне Марты нужна наша помощь».":"«Хронбургу нужны искры времени! Начни с фонарей на городской улице».";
  renderMap();
+ renderPost25();
 }
 function setExam(e){closeTask();exam=e;progress=load();index=0;review=false;history.replaceState({},'',location.pathname+"?exam="+exam+(preview?"&preview=1":""));refreshSide();if(scene)openDay(1)}
 function showScene(v){if(!v)closeTask();scene=v;$("mapScreen").classList.toggle("hidden",v);$("sceneScreen").classList.toggle("hidden",!v);$("homeBtn").classList.toggle("hidden",!v);window.scrollTo({top:0,behavior:"smooth"})}
@@ -191,7 +215,11 @@ $("exportBtn").onclick=()=>{const payload={app:"chronburg",version:1,exam:exam,p
 $("importBtn").onclick=()=>$("importInput").click();$("importInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const p=JSON.parse(await file.text());if(p.app!=="chronburg"||p.version!==1||p.exam!==exam||!p.progress||!Array.isArray(p.progress.completed)||!Array.isArray(p.progress.solved))throw Error();progress={...initial(),...p.progress,completed:p.progress.completed.filter(n=>n===1),solved:p.progress.solved.filter(n=>Number.isInteger(n)&&n>=0&&n<=3)};save();refreshSide();alert("Сохранение загружено для "+exams[exam].name)}catch(err){alert("Не удалось прочитать сохранение. Проверь файл и выбранный экзамен.")}e.target.value=""};
 $("resetBtn").onclick=()=>{if(confirm("Сбросить результаты "+exams[exam].name+" на этом устройстве?")){progress=initial();save();goMap();refreshSide()}};
 // KaTeX is loaded once as a static script before the game to ensure the first question renders correctly.
+$("post25Btn").onclick=()=>{
+  if(post25Available())location.href="day25.html?exam="+exam+(preview?"&preview=1":"");
+};
 renderDates();refreshSide();window.addEventListener("pageshow",()=>{progress=load();refreshSide()});
+setInterval(renderPost25,30000);
 })();
 </script>
 </body></html>

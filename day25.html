@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142639">
+  <title>Хронбург — 25 декабря. Праздничная почта</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/day25-post.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/day25-post.js"></script>
+</head>
+<body class="post-holiday">
+  <div class="light-shell chronburg-shell">
+    <header class="light-header chronburg-page-head">
+      <div>
+        <small>Хронбург · 25 декабря</small>
+        <h1>Праздничная почта</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="light-layout chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">25 декабря</span>
+          <span class="pill">Праздничная неделя</span>
+        </div>
+        <div class="light-scene post-scene">
+          <img class="light-background" src="assets/locations/day25_holiday_post.webp"
+            alt="Новогодняя почта Хронбурга с деревянной стойкой, гирляндами и заснеженными окнами" fetchpriority="high">
+          <div class="post-letters" id="letters" role="group" aria-label="Праздничные письма" tabindex="-1" hidden>
+            <button type="button" class="post-letter" aria-controls="openLetter" aria-pressed="false">
+              <span class="post-envelope" aria-hidden="true"></span>
+              <span>От почтальона</span>
+            </button>
+            <button type="button" class="post-letter" aria-controls="openLetter" aria-pressed="false">
+              <span class="post-envelope" aria-hidden="true"></span>
+              <span>От Снегурочки</span>
+            </button>
+            <button type="button" class="post-letter" aria-controls="openLetter" aria-pressed="false">
+              <span class="post-envelope" aria-hidden="true"></span>
+              <span>От лесных друзей</span>
+            </button>
+          </div>
+        </div>
+        <p class="light-release chronburg-release" id="postStatus" role="status">Праздничная почта откроется 25 декабря по Москве.</p>
+        <div class="light-story chronburg-story" id="story" hidden>
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>Тик. «Почта доставила первые поздравления, как только в башне пошли часы. Открой конверт и выбери, что пожелаешь в ответ».</p>
+        </div>
+        <article class="post-card" id="openLetter" aria-labelledby="letterTitle" hidden>
+          <figure class="post-illustration">
+            <img id="postcard" alt="" decoding="async">
+          </figure>
+          <div class="post-message">
+            <h2 id="letterTitle" tabindex="-1"></h2>
+            <p id="letterText"></p>
+            <fieldset class="post-greetings">
+              <legend>Выбери поздравление для открытки</legend>
+              <label><input type="radio" name="greeting" value="warm"><span>Пусть новый год будет тёплым, а рядом всегда будут друзья!</span></label>
+              <label><input type="radio" name="greeting" value="bright"><span>Пусть в новом году будет больше света, смеха и хороших новостей!</span></label>
+              <label><input type="radio" name="greeting" value="wonder"><span>Желаю снежной сказки, уютных вечеров и маленьких чудес каждый день!</span></label>
+            </fieldset>
+            <div class="post-actions">
+              <button type="button" class="btn" id="saveCard" disabled>Скачать открытку</button>
+              <a class="btn secondary" href="#letters">К конвертам</a>
+            </div>
+            <p id="cardStatus" role="status"></p>
+          </div>
+        </article>
+      </main>
+      <aside class="light-side chronburg-side" aria-label="Ёлка и коллекция">
+        <section id="chronburgCollection"></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
