@@ -18,7 +18,8 @@ const known=[
  {day:15,name:"Книга теорем",file:"assets/ornaments/ornament_day15_theorem_book.webp"},
  {day:16,name:"Сундучок архива",file:"assets/ornaments/ornament_day16_archive_chest.webp"},
  {day:17,name:"Щелкунчик",file:"assets/ornaments/ornament_day17_nutcracker.webp"},
- {day:18,name:"Снежный лабиринт",file:"assets/ornaments/ornament_day18_maze.webp"}
+ {day:18,name:"Снежный лабиринт",file:"assets/ornaments/ornament_day18_maze.webp"},
+ {day:19,name:"Зеркальный медальон",file:"assets/ornaments/ornament_day19_mirror.webp"}
 ];
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
 function earned(exam){
