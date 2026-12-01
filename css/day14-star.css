@@ -1,0 +1,98 @@
+.star-workshop [hidden] { display: none !important; }
+.star-workshop button { touch-action: manipulation; }
+.star-scene { background: #192f43; }
+.star-scene .light-background { object-fit: fill; }
+.star-board {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 45%;
+  width: 40%;
+  max-width: 470px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+}
+.star-board > img, .star-slots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.star-board > img { pointer-events: none; }
+.star-outline {
+  filter: grayscale(1) brightness(.43) drop-shadow(0 0 2px #f4d396) drop-shadow(0 0 9px #0e1621);
+  opacity: .84;
+}
+.star-finished { filter: drop-shadow(0 0 12px #fbcb68) drop-shadow(0 0 25px #ff8e4380); }
+.star-scene.is-complete .star-outline, .star-scene.is-complete .star-slots { visibility: hidden; }
+.star-scene.is-complete .star-finished { animation: starRestored 750ms ease-out both; }
+@keyframes starRestored {
+  0% { transform: scale(.98); filter: drop-shadow(0 0 10px #fbb261); }
+  45% { transform: scale(1.055); filter: drop-shadow(0 0 23px #fff0a7) brightness(1.2); }
+  100% { transform: scale(1); }
+}
+.star-art { background: url("../assets/locations/day14_restored_star.webp") 0 0 / 100% 100% no-repeat; }
+.star-slot {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.star-slot.is-target, .star-slot.is-placed { background: url("../assets/locations/day14_restored_star.webp") 0 0 / 100% 100% no-repeat; }
+.star-slot.is-target {
+  z-index: 1;
+  cursor: copy;
+  pointer-events: auto;
+  filter: saturate(.6) brightness(.8) drop-shadow(0 0 4px #ffdb91);
+}
+.star-slot.is-target:is(:hover, :focus-visible, .over) {
+  filter: brightness(1.15) drop-shadow(0 0 9px #ffe394);
+}
+.star-slot .star-mark {
+  position: absolute;
+  width: clamp(24px, 3.8vw, 45px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px dashed #fff1bb;
+  background: #5e3c2d61;
+  box-shadow: 0 0 0 4px #2c201848, 0 0 11px #ffd080ce;
+  pointer-events: none;
+}
+.star-assembly { padding: 14px 18px; border-bottom: 1px solid #71869a61; }
+.star-assembly-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
+.star-assembly-head h2, .star-workshop .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.star-assembly-head p { margin: 7px 0 0; color: #d3e2ef; font-size: 14px; line-height: 1.48; }
+.star-assembly-head .btn { min-height: 44px; }
+.star-tray { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; max-width: 560px; margin: 12px auto 0; }
+.star-piece {
+  position: relative; display: grid; place-items: center;
+  min-width: 0; min-height: 80px; aspect-ratio: 1.25;
+  padding: 3px; border: 1px solid #56718c; border-radius: 12px;
+  background: #10253f; color: #e9c88b; overflow: hidden;
+  cursor: default; -webkit-tap-highlight-color: transparent;
+}
+.star-piece .star-sample { position: absolute; width: 115%; aspect-ratio: 1; pointer-events: none; }
+.star-piece:disabled .star-art { opacity: .42; filter: grayscale(1) brightness(.7); }
+.star-piece.is-placed .star-art { opacity: .63; filter: none; }
+.star-piece.is-ready { cursor: grab; touch-action: none; border-color: #efbe76; background: radial-gradient(ellipse at center, #61452f, #152945 80%); }
+.star-piece.is-ready[aria-pressed="true"], .star-piece.is-ready:focus-visible { outline: 2px solid #ffe6a3; outline-offset: 2px; }
+.star-piece.is-dragging .star-art { opacity: .38; }
+.star-piece-check { position: absolute; right: 7px; top: 6px; color: #a9e3be; font: 800 17px/1 system-ui,sans-serif; }
+.star-ghost { position: fixed; z-index: 2200; aspect-ratio: 1; pointer-events: none; opacity: .9; }
+.star-format { color: #6a442c; font-size: 14px; line-height: 1.4; }
+.star-workshop #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.star-workshop #teacherPanel button { margin: 12px 0; }
+.star-workshop #teacherPanel label { display: block; font-size: 13px; }
+.star-dialog::backdrop { background: #071120e6; }
+.star-dialog .light-dialog-head h2 { margin: 0; }
+.star-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.star-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.star-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 640px) {
+  .star-board { width: 43%; }
+  .star-assembly { padding: 10px 12px; }
+  .star-assembly-head .btn { width: 100%; }
+  .star-assembly-head h2, .star-workshop .light-finale h2 { font-size: 21px; }
+  .star-piece { min-height: 65px; }
+}
+@media (prefers-reduced-motion: reduce) { .star-scene.is-complete .star-finished { animation: none; } }
