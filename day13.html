@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142639">
+  <title>Хронбург — 13 декабря. Праздничные арки</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-math.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/day13-arches.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="js/chronburg-math.js"></script>
+  <script defer src="js/chronburg-answer-sets.js"></script>
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/chronburg-release-client.js"></script>
+  <script defer src="js/day13-arches.js"></script>
+</head>
+<body class="archwalk">
+  <div class="light-shell chronburg-shell">
+    <header class="light-header chronburg-page-head">
+      <div>
+        <small>Хронбург · 13 декабря</small>
+        <h1>Праздничные арки</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="light-layout chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date">13 декабря</span><span class="pill" id="modeCaption">ОГЭ</span></div>
+        <div class="light-scene arch-scene" id="scene">
+          <img class="light-background" src="assets/locations/day13_promenade.webp" alt="Заснеженная улица Хронбурга ведёт к часовой башне" fetchpriority="high">
+          <div class="arch-world" id="archWorld" aria-hidden="true"></div>
+          <div class="light-scene-label" id="countStatus" aria-live="polite">0 из 3 арок пройдено</div>
+        </div>
+        <p class="light-release chronburg-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
+        <section class="arch-actions" aria-labelledby="archTitle">
+          <div>
+            <h2 id="archTitle">Арка снежинок</h2>
+            <p id="archHelp" role="status">Реши задачу, чтобы зажечь огни арки.</p>
+          </div>
+          <button type="button" class="btn" id="openTask" disabled>Открыть задание</button>
+          <button type="button" class="btn" id="walkThrough" hidden>Пройти под аркой →</button>
+        </section>
+        <div class="light-story chronburg-story">
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>Тик: «Дорога к башне ведёт под праздничными арками. Зажги их огни по очереди, чтобы пройти дальше».</p>
+        </div>
+        <section class="light-finale" id="reward" hidden aria-labelledby="rewardTitle">
+          <img src="assets/ornaments/ornament_day13_arch.webp" alt="" width="110" height="110" loading="lazy">
+          <div>
+            <h2 id="rewardTitle">Путь к башне открыт!</h2>
+            <p id="rewardText">Тринадцатая Искра спасена. «Праздничная арка» добавлена на ёлку.</p>
+            <a class="btn secondary" id="rewardMap" href="index.html">Вернуться на карту</a>
+          </div>
+        </section>
+      </main>
+      <aside class="light-side chronburg-side">
+        <section aria-labelledby="examTitle">
+          <h2 id="examTitle">Экзамен</h2>
+          <div class="light-exams">
+            <button type="button" class="btn selected" id="oge" aria-pressed="true">ОГЭ</button>
+            <button type="button" class="btn secondary" id="ege" aria-pressed="false">ЕГЭ профиль</button>
+          </div>
+        </section>
+        <section aria-labelledby="routeTitle">
+          <h2 id="routeTitle">Маршрут</h2>
+          <ol class="light-route-list" id="stageList"></ol>
+        </section>
+        <section id="chronburgCollection"></section>
+        <section id="teacherPanel" hidden>
+          <details>
+            <summary>Учительский предпросмотр</summary>
+            <button type="button" class="btn secondary" id="toggleDemo" aria-pressed="false">Включить демонстрацию</button>
+            <label for="importTasks">Закрытый комплект дня 13</label>
+            <input id="importTasks" type="file" accept=".json,application/json">
+            <p id="importStatus" role="status"></p>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <dialog id="taskDialog" class="arch-dialog chronburg-question-frame" aria-labelledby="taskTitle">
+    <div class="light-dialog-head chronburg-question-head">
+      <h2 id="taskTitle"></h2>
+      <button id="closeTask" type="button" aria-label="Закрыть задание">×</button>
+    </div>
+    <div class="light-task chronburg-question-paper">
+      <div id="taskText"></div>
+      <div id="taskFigure"></div>
+      <form id="answerForm">
+        <div class="light-answer">
+          <label for="answer">Ответ</label>
+          <input id="answer" type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button class="btn" type="submit">Проверить</button>
+        </div>
+      </form>
+      <p id="answerFeedback" role="status"></p>
+      <button type="button" class="btn secondary" id="useReserve" hidden>Открыть резервное задание</button>
+    </div>
+  </dialog>
+</body>
+</html>

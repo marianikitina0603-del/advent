@@ -1,0 +1,55 @@
+.archwalk [hidden] { display: none !important; }
+.arch-scene { background: #193047; }
+.arch-scene .light-background { object-fit: fill; transform-origin: 50% 54%; }
+.arch-scene.is-complete::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 54%, #ffcd733d, transparent 52%);
+  pointer-events: none;
+}
+.arch-world { position: absolute; inset: 0; pointer-events: none; }
+.arch-gate { position: absolute; left: 50%; transform: translate(-50%, -100%); }
+.arch-gate img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px #071727bb); }
+.arch-gate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .24s ease;
+  background:
+    radial-gradient(ellipse at 51% 11%, #fff6cf 0%, #ffc25da8 4%, transparent 16%),
+    radial-gradient(ellipse at 9% 42%, #ffe1a0 0%, #ffc25d95 2%, transparent 10%),
+    radial-gradient(ellipse at 91% 42%, #ffe1a0 0%, #ffc25d95 2%, transparent 10%);
+}
+.arch-gate.lit::after { opacity: 1; }
+.arch-scene .light-scene-label { max-width: 62%; }
+.arch-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #71869a61;
+}
+.arch-actions h2, .archwalk .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.arch-actions p { margin: 7px 0 0; color: #d3e2ef; font-size: 14px; line-height: 1.5; }
+.arch-actions .btn { min-height: 44px; }
+.archwalk #walkThrough { background: linear-gradient(140deg, #ac7c3b, #5f4228); }
+.archwalk #walkThrough:disabled { opacity: .68; }
+.archwalk .light-route-list { padding: 0; list-style: none; }
+.archwalk #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.archwalk #teacherPanel button { margin: 12px 0; }
+.archwalk #teacherPanel label { display: block; font-size: 13px; }
+.arch-dialog::backdrop { background: #071120e6; }
+.arch-dialog .light-dialog-head h2 { margin: 0; }
+.arch-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.arch-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.arch-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 640px) {
+  .arch-actions { padding: 10px 12px; }
+  .arch-actions .btn { width: 100%; }
+  .arch-actions h2, .archwalk .light-finale h2 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .arch-gate::after { transition: none; } }
