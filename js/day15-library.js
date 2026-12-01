@@ -8,6 +8,13 @@
   };
   const spines = [[38, 89, 49], [0, 100, 54], [192, 82, 50], [82, 93, 46], [306, 97, 49],
     [337, 84, 55], [138, 98, 53], [15, 91, 48], [198, 100, 44], [58, 89, 54]];
+  // Indices keep the existing task order and saved progress tied to the same books.
+  const shelfOrder = [
+    [[15, 69, 25, -2], 0, [161, 82, 31], 1, [323, 84, 26], [213, 71, 33, 2],
+      2, [37, 60, 31], 3, [352, 88, 34, -2], 4, [174, 76, 29]],
+    [5, [210, 89, 35, -2], [36, 68, 23], 6, [328, 74, 30], 7,
+      [195, 91, 28], [76, 71, 25, 2], 8, [363, 83, 33], 9, [284, 65, 34, 3]]
+  ];
   const $ = id => document.getElementById(id);
   const query = new URLSearchParams(location.search);
   const preview = query.get("preview") === "1";
@@ -21,26 +28,38 @@
   let openedPair = null;
   let reserve = false;
   const collection = window.ChronburgCollection.mount($("chronburgCollection"), exam);
-  const books = spines.map(([hue, height, width], index) => {
-    const book = document.createElement("button");
-    book.type = "button";
-    book.className = "library-book";
-    book.setAttribute("aria-label", "Книга " + (index + 1));
+  function makeSpine(tag, [hue, height, width, lean = 0]) {
+    const book = document.createElement(tag);
+    book.className = "library-spine";
     book.style.setProperty("--book-hue", hue + "deg");
     book.style.setProperty("--book-height", height + "%");
-    book.style.setProperty("--book-width", width + "%");
+    book.style.setProperty("--book-width", width);
+    if (lean) book.style.setProperty("--book-lean", lean + "deg");
     const image = new Image();
     image.src = "assets/locations/day15_book_spine.webp";
     image.alt = "";
     image.draggable = false;
     book.append(image);
+    return book;
+  }
+
+  const books = spines.map((spine, index) => {
+    const book = makeSpine("button", spine);
+    book.type = "button";
+    book.classList.add("library-book");
+    book.setAttribute("aria-label", "Книга " + (index + 1));
     book.addEventListener("click", () => openBook(index));
     return book;
   });
-  for (let first = 0; first < books.length; first += 5) {
+  for (const order of shelfOrder) {
     const row = document.createElement("div");
     row.className = "library-row";
-    row.append(...books.slice(first, first + 5));
+    row.append(...order.map(entry => {
+      if (typeof entry === "number") return books[entry];
+      const filler = makeSpine("span", entry);
+      filler.setAttribute("aria-hidden", "true");
+      return filler;
+    }));
     shelves.append(row);
   }
 

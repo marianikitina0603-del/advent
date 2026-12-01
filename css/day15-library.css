@@ -6,20 +6,25 @@
 .library-row {
   position: absolute;
   left: 18.5%; width: 63%; height: 28%;
-  display: grid; grid-template: minmax(0, 1fr) / repeat(5, minmax(0, 1fr));
+  display: flex; gap: clamp(1px, .22vw, 4px);
 }
 .library-row:first-child { top: 19.4%; }
 .library-row:last-child { top: 54%; }
-.library-book {
+.library-spine {
   position: relative; min-width: 0; min-height: 0;
+  flex: var(--book-width) 1 0;
+}
+.library-book {
   padding: 0; border: 0; border-radius: 6px; background: transparent;
   cursor: pointer; pointer-events: auto; touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 .library-book:disabled { cursor: default; }
-.library-book img {
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-  height: var(--book-height); width: var(--book-width); object-fit: fill;
+.library-spine img {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%) rotate(var(--book-lean, 0deg));
+  transform-origin: center bottom;
+  height: var(--book-height); width: 94%; object-fit: fill;
   display: block; pointer-events: none;
   filter: hue-rotate(var(--book-hue)) saturate(.82) brightness(.84) drop-shadow(2px 2px 2px #100a07d9);
 }
@@ -53,6 +58,7 @@
 .library-symbols { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .library-symbols button { min-width: 44px; min-height: 44px; padding: 7px 10px; color: #3a2a19; font: 700 20px/1 system-ui,sans-serif; touch-action: manipulation; }
 @media (max-width: 640px) {
+  .library-spine:not(.library-book) { flex-grow: calc(var(--book-width) * .7); }
   .theorem-library .light-finale h2 { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) { .library-book.is-lit::after { animation: none; } }
