@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142639">
+  <title>Хронбург — 23 декабря. Ошибка мастера</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-math.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/day23-blueprints.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="js/chronburg-math.js"></script>
+  <script defer src="js/chronburg-answer-sets.js"></script>
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/chronburg-release-client.js"></script>
+  <script defer src="js/day23-blueprints.js"></script>
+</head>
+<body class="blueprints-day">
+  <div class="light-shell chronburg-shell">
+    <header class="light-header chronburg-page-head">
+      <div>
+        <small>Хронбург · 23 декабря</small>
+        <h1>Ошибка мастера</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="light-layout chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date">23 декабря</span><span class="pill" id="modeCaption">ОГЭ</span></div>
+        <div class="light-scene blueprint-scene" id="scene">
+          <img class="light-background" src="assets/locations/day23_drafting_room.webp" alt="Мастерская Хронбурга с чертёжным столом, гирляндами и заснеженными окнами" fetchpriority="high">
+          <section class="blueprint" aria-labelledby="diagramName">
+            <h2 id="diagramName">Настройка фонарей</h2>
+            <div class="blueprint-checks" role="group" aria-labelledby="diagramName" aria-describedby="checkHelp">
+              <button type="button" class="blueprint-check" disabled></button>
+              <button type="button" class="blueprint-check" disabled></button>
+              <button type="button" class="blueprint-check" disabled></button>
+              <button type="button" class="blueprint-check" disabled></button>
+            </div>
+          </section>
+        </div>
+        <p class="light-release chronburg-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
+        <section class="blueprint-console" aria-label="Проверка чертежей">
+          <p id="checkHelp">На чертеже одна неверная запись. Нажми на неё, чтобы открыть задание.</p>
+          <p id="repairStatus" role="status"></p>
+          <button type="button" class="btn" id="nextBlueprint" hidden>Следующий чертёж</button>
+        </section>
+        <section class="blueprint-progress" aria-label="Прогресс проверки">
+          <div id="blueprintProgress" aria-hidden="true"></div>
+          <strong id="countStatus" role="status">Исправлено 0 из 4 чертежей</strong>
+        </section>
+        <div class="light-story chronburg-story" id="story">
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>Тик. «Перед запуском Сердца Нового года нужно проверить чертежи. Мастер торопился и в каждом оставил по одной ошибке».</p>
+        </div>
+        <section class="light-finale" id="reward" hidden aria-labelledby="rewardTitle">
+          <img src="assets/ornaments/ornament_day23_blueprint.webp" alt="" width="110" height="110" loading="lazy">
+          <div>
+            <h2 id="rewardTitle" tabindex="-1">Чертежи исправлены!</h2>
+            <p id="rewardText">Двадцать третья Искра спасена. «Чертёж мастера» добавлен на общую ёлку.</p>
+            <a class="btn secondary" id="rewardMap" href="index.html">Вернуться на карту</a>
+          </div>
+        </section>
+      </main>
+      <aside class="light-side chronburg-side">
+        <section aria-labelledby="examTitle">
+          <h2 id="examTitle">Экзамен</h2>
+          <div class="light-exams">
+            <button type="button" class="btn selected" id="oge" aria-pressed="true">ОГЭ</button>
+            <button type="button" class="btn secondary" id="ege" aria-pressed="false">ЕГЭ профиль</button>
+          </div>
+        </section>
+        <section id="chronburgCollection"></section>
+        <section id="teacherPanel" hidden>
+          <details>
+            <summary>Учительский предпросмотр</summary>
+            <button type="button" class="btn secondary" id="toggleDemo" aria-pressed="false">Включить демонстрацию</button>
+            <label for="importTasks">Закрытый комплект дня 23</label>
+            <input id="importTasks" type="file" accept=".json,application/json">
+            <p id="importStatus" role="status"></p>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <dialog id="taskDialog" class="blueprint-dialog chronburg-question-frame" aria-labelledby="taskTitle">
+    <div class="light-dialog-head chronburg-question-head">
+      <h2 id="taskTitle"></h2>
+      <button id="closeTask" type="button" aria-label="Закрыть задание">×</button>
+    </div>
+    <div class="light-task chronburg-question-paper">
+      <div id="taskText"></div>
+      <div id="taskFigure"></div>
+      <form id="answerForm">
+        <div class="light-answer">
+          <label for="answer">Ответ</label>
+          <input id="answer" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button class="btn" type="submit">Проверить</button>
+        </div>
+      </form>
+      <p id="answerFeedback" role="status"></p>
+      <button type="button" class="btn secondary" id="useReserve" hidden>Открыть резервное задание</button>
+    </div>
+  </dialog>
+</body>
+</html>

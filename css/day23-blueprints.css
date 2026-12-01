@@ -1,0 +1,97 @@
+.blueprints-day [hidden] { display: none !important; }
+.blueprint-scene { background: #1c3446; }
+.blueprint {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  width: 61%;
+  transform: translate(-50%, -50%);
+  padding: clamp(8px, 1.65vw, 23px);
+  border: clamp(2px, .34vw, 5px) solid #ba9560;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15px, #c0e0ff14 15px 16px),
+    repeating-linear-gradient(0deg, transparent 0 15px, #c0e0ff14 15px 16px),
+    linear-gradient(155deg, #1d5681, #102d4d);
+  box-shadow: inset 0 0 19px #0614268c, 0 10px 24px #0e0d19ac;
+}
+.blueprint h2 {
+  margin: 0 0 clamp(5px, .75vw, 12px);
+  color: #ffdda4;
+  font: 600 clamp(14px, 1.8vw, 25px)/1.15 Georgia, serif;
+  text-shadow: 0 2px 3px #101e34;
+}
+.blueprint-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4px, .78vw, 10px); }
+.blueprint-check {
+  min-width: 0;
+  min-height: clamp(44px, 4.9vw, 65px);
+  border: 1px solid #779fbd;
+  border-radius: 7px;
+  padding: 5px 3px;
+  color: #f0f8ff;
+  background: #143859ed;
+  font: 650 clamp(12px, 1.62vw, 22px)/1.26 system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.blueprint-check:disabled { cursor: default; }
+.blueprint-check:enabled:not(.is-error):not(.is-wrong):hover { background: #23557b; border-color: #b6d7f0; }
+.blueprint-check:focus-visible { outline: 2px solid #fff3cb; outline-offset: 1px; }
+.blueprint-check.is-wrong { background: #5a3746; border-color: #ffad9a; }
+.blueprint-check.is-error { background: #4a3e34; border-color: #ffd18e; }
+.blueprint-check.is-fixed {
+  background: #1d5046;
+  border-color: #b3ebc6;
+  color: #def8d7;
+  box-shadow: inset 0 0 12px #9ddfa140;
+}
+.blueprint-scene.complete .blueprint {
+  border-color: #efc786;
+  box-shadow: inset 0 0 19px #0614268c, 0 0 27px #fbc66f80;
+}
+.blueprint-console, .blueprint-progress { padding: clamp(10px, 2.1vw, 20px); }
+.blueprint-console p { margin: 0; color: #deeaf5; font: 500 14px/1.5 system-ui, sans-serif; }
+.blueprint-console #repairStatus { color: #ffe0aa; }
+.blueprint-console p + p:not(:empty) { margin-top: 6px; }
+.blueprint-console #nextBlueprint { margin-top: 10px; min-height: 44px; touch-action: manipulation; }
+.blueprint-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #6c849261;
+}
+.blueprint-progress strong { font-size: 14px; color: #ffdda4; }
+.blueprint-progress #blueprintProgress { display: flex; gap: 6px; }
+.blueprint-progress span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 31px;
+  border: 1px solid #6e6e72;
+  border-radius: 7px;
+  color: #b6bdc8;
+  background: #0e1e32;
+  font-size: 15px;
+}
+.blueprint-progress .is-fixed { border-color: #a9daba; color: #daf6dc; background: #254c43; }
+.blueprints-day .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.blueprints-day .light-finale h2:focus { outline: none; }
+.blueprints-day #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.blueprints-day #teacherPanel button { margin: 12px 0; }
+.blueprints-day #teacherPanel label { display: block; font-size: 13px; }
+.blueprint-dialog::backdrop { background: #071120e6; }
+.blueprint-dialog .light-dialog-head h2 { margin: 0; }
+.blueprint-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.blueprint-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.blueprint-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 640px) {
+  .blueprint { width: 86%; }
+  .blueprint-console p { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .blueprint { top: 55%; }
+}
