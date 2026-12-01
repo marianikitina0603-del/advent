@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142639">
+  <title>Хронбург — 21 декабря. Испытание хранителя</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-math.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/day21-guardian.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="js/chronburg-math.js"></script>
+  <script defer src="js/chronburg-answer-sets.js"></script>
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/chronburg-release-client.js"></script>
+  <script defer src="js/day21-guardian.js"></script>
+</head>
+<body class="guardian-day">
+  <div class="light-shell chronburg-shell">
+    <header class="light-header chronburg-page-head">
+      <div>
+        <small>Хронбург · 21 декабря</small>
+        <h1>Испытание хранителя</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="light-layout chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и экзамен"><span class="pill chronburg-day-date">21 декабря</span><span class="pill" id="modeCaption">ОГЭ</span></div>
+        <div class="light-scene guardian-scene" id="scene">
+          <img class="light-background" src="assets/locations/day21_gate.webp" alt="Заснеженные ворота Хронбурга и сова-хранитель" fetchpriority="high">
+          <div class="guardian-gate-light" aria-hidden="true"></div>
+          <div class="guardian-stage" aria-hidden="true">
+            <div class="guardian-needle"></div>
+            <div class="guardian-wheel" id="wheel">
+              <img src="assets/locations/day21_seal.webp" alt="">
+            </div>
+          </div>
+        </div>
+        <p class="light-release chronburg-release" id="releaseStatus" role="status">Проверяем публикацию заданий…</p>
+        <section class="guardian-console" id="console" aria-label="Печать у ворот">
+          <div class="guardian-align">
+            <div class="guardian-sign">
+              <span>Знак хранителя</span>
+              <strong class="guardian-glyph" id="goalGlyph" aria-hidden="true"></strong>
+              <span id="goalName"></span>
+            </div>
+            <div class="guardian-sign">
+              <span>Под указателем</span>
+              <strong class="guardian-glyph" id="currentGlyph" aria-hidden="true"></strong>
+              <span id="currentName" aria-live="polite"></span>
+            </div>
+          </div>
+          <p id="alignHelp">Поверни диск так, чтобы знаки совпали.</p>
+          <div class="guardian-actions">
+            <button type="button" class="btn secondary" id="rotateLeft" disabled aria-label="Повернуть влево">↶ Влево</button>
+            <button type="button" class="btn secondary" id="rotateRight" disabled aria-label="Повернуть вправо">↷ Вправо</button>
+            <button type="button" class="btn" id="checkSeal" disabled>Проверить знак</button>
+          </div>
+          <p id="sealStatus" role="status"></p>
+        </section>
+        <section class="guardian-progress" aria-label="Печати испытания">
+          <ol id="sealProgress" aria-hidden="true"></ol>
+          <strong id="countStatus" role="status">Зажжено 0 из 4 печатей</strong>
+        </section>
+        <div class="light-story chronburg-story" id="story">
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>Тик. «Хранитель ждёт у ворот. Совмести знаки на печати и реши задание, чтобы зажечь её».</p>
+        </div>
+        <section class="light-finale" id="reward" hidden aria-labelledby="rewardTitle">
+          <img src="assets/ornaments/ornament_day21_guardian_seal.webp" alt="" width="110" height="110" loading="lazy">
+          <div>
+            <h2 id="rewardTitle" tabindex="-1">Испытание пройдено!</h2>
+            <p id="rewardText">Двадцать первая Искра спасена. «Печать хранителя» добавлена на общую ёлку.</p>
+            <a class="btn secondary" id="rewardMap" href="index.html">Вернуться на карту</a>
+          </div>
+        </section>
+      </main>
+      <aside class="light-side chronburg-side">
+        <section aria-labelledby="examTitle">
+          <h2 id="examTitle">Экзамен</h2>
+          <div class="light-exams">
+            <button type="button" class="btn selected" id="oge" aria-pressed="true">ОГЭ</button>
+            <button type="button" class="btn secondary" id="ege" aria-pressed="false">ЕГЭ профиль</button>
+          </div>
+        </section>
+        <section id="chronburgCollection"></section>
+        <section id="teacherPanel" hidden>
+          <details>
+            <summary>Учительский предпросмотр</summary>
+            <button type="button" class="btn secondary" id="toggleDemo" aria-pressed="false">Включить демонстрацию</button>
+            <label for="importTasks">Закрытый комплект дня 21</label>
+            <input id="importTasks" type="file" accept=".json,application/json">
+            <p id="importStatus" role="status"></p>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <dialog id="taskDialog" class="guardian-dialog chronburg-question-frame" aria-labelledby="taskTitle">
+    <div class="light-dialog-head chronburg-question-head">
+      <h2 id="taskTitle"></h2>
+      <button id="closeTask" type="button" aria-label="Закрыть задание">×</button>
+    </div>
+    <div class="light-task chronburg-question-paper">
+      <div id="taskText"></div>
+      <div id="taskFigure"></div>
+      <form id="answerForm">
+        <div class="light-answer">
+          <label for="answer">Ответ</label>
+          <input id="answer" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button class="btn" type="submit">Проверить</button>
+        </div>
+      </form>
+      <p id="answerFeedback" role="status"></p>
+      <button type="button" class="btn secondary" id="useReserve" hidden>Открыть резервное задание</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,127 @@
+.guardian-day [hidden] { display: none !important; }
+.guardian-scene { background: #193744; }
+.guardian-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 19.5%;
+  width: 20%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.guardian-wheel {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform .24s ease-out;
+  filter: drop-shadow(0 6px 6px #10141bcc);
+}
+.guardian-wheel img { width: 100%; height: 100%; object-fit: contain; }
+.guardian-wheel .guardian-glyph {
+  position: absolute;
+  width: 19%;
+  height: 19%;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--turn, 0deg)));
+  transition: transform .24s ease-out;
+  font-size: clamp(12px, 2.25vw, 29px);
+  text-shadow: 0 1px 3px #020e1f;
+}
+.guardian-stage.is-aligned .guardian-needle { filter: drop-shadow(0 0 7px #ffdb86); }
+.guardian-needle {
+  position: absolute;
+  z-index: 1;
+  left: 44%;
+  top: -4%;
+  width: 12%;
+  height: 12%;
+  background: linear-gradient(90deg, #a46b2f, #fff2aa 51%, #c38d45);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.guardian-gate-light {
+  position: absolute;
+  inset: 7% 29% 26%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 48%, #fff4c9 0%, #ffc565ab 18%, #ffc85138 48%, transparent 72%);
+  mix-blend-mode: screen;
+  transition: opacity .65s ease;
+}
+.guardian-scene.complete .guardian-gate-light { opacity: 1; }
+.guardian-console, .guardian-progress { padding: clamp(10px, 2.1vw, 20px); }
+.guardian-console { border-bottom: 1px solid #6c849261; }
+.guardian-align {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 430px;
+}
+.guardian-sign {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  border: 1px solid #93734d;
+  border-radius: 12px;
+  background: #11253a;
+  padding: clamp(6px, 1.4vw, 12px);
+  color: #fff0cb;
+  font-size: 15px;
+  font-weight: 650;
+}
+.guardian-sign span:first-child { grid-column: 1 / -1; color: #c8d9e8; font-size: 13px; font-weight: 500; }
+.guardian-glyph {
+  display: grid;
+  place-items: center;
+  color: #ffe2a2;
+  font-family: "DejaVu Sans", "Segoe UI Symbol", Georgia, serif;
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1;
+}
+.guardian-sign .guardian-glyph {
+  width: 33px;
+  height: 35px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: #0c192a;
+}
+.guardian-console p { margin: 10px 0; color: #deeaf5; font: 500 14px/1.45 system-ui, sans-serif; }
+.guardian-console #sealStatus { margin-bottom: 0; color: #ffe0aa; }
+.guardian-console #sealStatus:empty { margin: 0; }
+.guardian-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.guardian-actions .btn { min-height: 44px; touch-action: manipulation; }
+.guardian-progress { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.guardian-progress strong { color: #ffdda4; font-size: 14px; }
+.guardian-progress ol { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+.guardian-progress li {
+  width: 31px;
+  height: 32px;
+  border: 1px solid #6e6e72;
+  border-radius: 8px;
+  color: #b6b9c4;
+  background: #0e1e32;
+  font-size: 18px;
+}
+.guardian-progress li.is-lit {
+  border-color: #efbe76;
+  color: #ffe8ad;
+  background: #4a3524;
+  box-shadow: inset 0 0 12px #fbcb6c44;
+}
+.guardian-day .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.guardian-day .light-finale h2:focus { outline: none; }
+.guardian-day #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.guardian-day #teacherPanel button { margin: 12px 0; }
+.guardian-day #teacherPanel label { display: block; font-size: 13px; }
+.guardian-dialog::backdrop { background: #071120e6; }
+.guardian-dialog .light-dialog-head h2 { margin: 0; }
+.guardian-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.guardian-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.guardian-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 480px) {
+  .guardian-console p { font-size: 13px; }
+  .guardian-sign { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guardian-wheel, .guardian-wheel .guardian-glyph, .guardian-gate-light { transition: none; }
+}
