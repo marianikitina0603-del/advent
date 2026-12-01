@@ -1,0 +1,52 @@
+.toy-repair [hidden] { display: none !important; }
+.repair-scene { background: #193438; }
+.repair-scene .light-background { object-fit: fill; }
+.repair-model {
+  position: absolute; z-index: 1; bottom: 17%; left: 50%; height: 62%;
+  transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(0 6px 6px #140b08aa);
+}
+.repair-model img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.repair-model #toyMissing { opacity: .46; filter: grayscale(1) brightness(.9) sepia(.35); }
+.repair-model.is-ready #toyMissing { opacity: .72; filter: grayscale(1) brightness(1.13) sepia(.26); }
+.repair-model.is-fixed { filter: drop-shadow(0 0 15px #f4c76980) drop-shadow(0 5px 5px #140b0899); }
+.repair-model.is-fixed img { animation: toyFixed 560ms ease-out both; }
+@keyframes toyFixed { 0% { transform: scale(.98); } 55% { transform: scale(1.032); } 100% { transform: scale(1); } }
+.repair-controls { padding: 14px 18px; border-bottom: 1px solid #71869a61; }
+.repair-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.repair-header h2, .toy-repair .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.repair-header p { margin: 7px 0 0; color: #d3e2ef; font-size: 14px; line-height: 1.48; }
+.repair-header .btn { min-height: 44px; }
+.repair-tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 760px; margin: 13px auto 0; }
+.repair-tray:focus { outline: none; }
+.repair-part {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  min-width: 0; min-height: 82px; padding: 7px 4px; border: 1px solid #a68b60; border-radius: 12px;
+  background: linear-gradient(150deg, #303f44, #172b3b); color: #ffe4ab;
+  font: 650 12px/1.2 system-ui,sans-serif; text-align: center; touch-action: manipulation;
+}
+.repair-part:disabled { cursor: default; opacity: .62; }
+.repair-part:not(:disabled):hover { border-color: #ffe6a5; background: linear-gradient(150deg, #4f4636, #223950); }
+.repair-part:focus-visible { outline: 2px solid #ffe6aa; outline-offset: 2px; }
+.repair-part.is-used { border-color: #8ebba2; }
+.repair-part-art {
+  height: clamp(32px, 5vw, 58px); width: auto; max-width: 98%; position: relative; overflow: hidden;
+  pointer-events: none; filter: drop-shadow(0 2px 3px #0f141ab3);
+}
+.repair-part-art img { position: absolute; display: block; max-width: none; }
+.toy-repair #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.toy-repair #teacherPanel button { margin: 12px 0; }
+.toy-repair #teacherPanel label { display: block; font-size: 13px; }
+.repair-dialog::backdrop { background: #071120e6; }
+.repair-dialog .light-dialog-head h2 { margin: 0; }
+.repair-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.repair-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.repair-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 640px) {
+  .repair-controls { padding: 10px 12px; }
+  .repair-header h2, .toy-repair .light-finale h2 { font-size: 21px; }
+  .repair-header .btn { width: 100%; }
+  .repair-tray { gap: 5px; }
+  .repair-part { min-height: 62px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .repair-model.is-fixed img { animation: none; } }
