@@ -39,39 +39,36 @@
 .post-letter:focus-visible { outline: 2px solid #fff1bc; outline-offset: 2px; }
 .post-envelope {
   position: relative;
-  width: min(91%, 130px);
-  aspect-ratio: 1.55;
-  overflow: hidden;
-  border: 1px solid #b18f60;
-  border-radius: 6px;
-  background:
-    linear-gradient(147deg, transparent 48%, #be9b66 49%, transparent 52%) left bottom / 50% 62% no-repeat,
-    linear-gradient(213deg, transparent 48%, #be9b66 49%, transparent 52%) right bottom / 50% 62% no-repeat,
-    linear-gradient(140deg, #f8e6bb, #dfc398);
-  box-shadow: 0 5px 9px #0e1620b8;
+  width: min(94%, 172px);
+  aspect-ratio: 1.6;
   transition: transform .18s ease-out;
 }
-.post-envelope::before {
-  content: "";
+.post-envelope img {
   position: absolute;
-  inset: 0 0 33%;
-  background: linear-gradient(180deg, #fff2cc, #d6b77f);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px #101721c2);
+  pointer-events: none;
 }
-.post-envelope::after {
-  content: "";
+.post-letter.is-read .post-envelope::after {
+  content: "✓";
   position: absolute;
-  left: 50%;
-  top: 62%;
-  width: 17%;
+  top: 6%;
+  right: 3%;
+  width: clamp(16px, 2vw, 23px);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border: 1px solid #f4c884;
-  border-radius: 48% 52% 47% 54%;
-  background: radial-gradient(circle at 38% 30%, #c76b55, #943745 52%, #592133 91%);
-  box-shadow: 0 1px 3px #4c271da8;
+  display: grid;
+  place-items: center;
+  border: 1px solid #efcd87;
+  border-radius: 50%;
+  background: #24574e;
+  color: #fff3cc;
+  font: 800 clamp(10px, 1.3vw, 14px)/1 system-ui, sans-serif;
+  box-shadow: 0 2px 6px #111c25aa;
 }
-.post-letter.is-read .post-envelope::after { background: radial-gradient(circle at 38% 30%, #95beaf, #3c726d 66%, #1d4948); }
 .post-letter:hover .post-envelope, .post-letter[aria-pressed="true"] .post-envelope { transform: translateY(-3px); }
 .post-card {
   display: grid;
