@@ -23,7 +23,8 @@ const known=[
  {day:20,name:"Ключ часовщика",file:"assets/ornaments/ornament_day20_clockmaker_key.webp"},
  {day:21,name:"Печать хранителя",file:"assets/ornaments/ornament_day21_guardian_seal.webp"},
  {day:22,name:"Музыкальная шкатулка",file:"assets/ornaments/ornament_day22_music_box.webp"},
- {day:23,name:"Чертёж мастера",file:"assets/ornaments/ornament_day23_blueprint.webp"}
+ {day:23,name:"Чертёж мастера",file:"assets/ornaments/ornament_day23_blueprint.webp"},
+ {day:24,name:"Сердце Хронбурга",file:"assets/ornaments/ornament_day24_chronburg_heart.webp"}
 ];
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
 function earned(exam){

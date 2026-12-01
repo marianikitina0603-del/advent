@@ -1,0 +1,121 @@
+.heart-day [hidden] { display: none !important; }
+.heart-scene { background: #193744; }
+.heart-core {
+  position: absolute;
+  left: 50%;
+  bottom: 13.5%;
+  width: 35%;
+  height: 55%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px #080f1ab8);
+  transition: filter .65s ease;
+}
+.heart-scene.complete .heart-core {
+  filter: brightness(1.22) saturate(1.2) drop-shadow(0 0 16px #f6ba62a6);
+  animation: heart-beat 1.85s ease-in-out 3;
+}
+@keyframes heart-beat {
+  0%, 40%, 100% { transform: translateX(-50%) scale(1); }
+  17% { transform: translateX(-50%) scale(1.035); }
+  30% { transform: translateX(-50%) scale(1.016); }
+}
+.heart-halo {
+  position: absolute;
+  inset: 14% 12%;
+  background: radial-gradient(ellipse at 50% 56%, #ffeeb8 0%, #ffc47285 22%, #ffbd5533 43%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .65s ease;
+}
+.heart-scene.complete .heart-halo { opacity: 1; }
+.heart-scene.has-charge:not(.complete) .heart-halo { opacity: var(--heart-charge, 0); }
+.heart-sockets { position: absolute; inset: 0; pointer-events: none; }
+.heart-socket {
+  position: absolute;
+  width: clamp(44px, 5.4vw, 66px);
+  height: clamp(44px, 5.4vw, 66px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  color: #a7bbc6;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.heart-socket:disabled { cursor: default; }
+.heart-socket span {
+  width: 74%;
+  height: 74%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #a48a6b;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #395263, #1a3043 54%, #152432);
+  box-shadow: inset 0 2px 6px #060e15a6, 0 2px 6px #080d17b3;
+  font: 700 clamp(16px, 2.3vw, 27px)/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+.heart-socket.is-ready span {
+  color: #fff3ad;
+  border-color: #ffe7a4;
+  background: radial-gradient(circle, #d18e37, #684523 74%);
+  box-shadow: 0 0 13px #ffda7cca;
+  animation: heart-waiting 2.1s ease-in-out infinite alternate;
+}
+.heart-socket.is-charged span {
+  color: #fff8cc;
+  border-color: #ffde8d;
+  background: radial-gradient(circle, #e6a14c, #765126 74%);
+  box-shadow: 0 0 12px #f7bd62a6;
+}
+.heart-socket:enabled:hover span { filter: brightness(1.18); }
+.heart-socket:focus-visible { outline: 2px solid #fff2c7; outline-offset: -2px; }
+@keyframes heart-waiting { to { box-shadow: 0 0 20px #ffdb80; } }
+.heart-celebration { position: absolute; inset: 9% 9% 19%; pointer-events: none; opacity: 0; transition: opacity .7s ease; }
+.heart-scene.complete .heart-celebration { opacity: 1; }
+.heart-celebration span {
+  position: absolute;
+  color: #fff2bb;
+  font-size: clamp(12px, 2.2vw, 25px);
+  text-shadow: 0 0 10px #ffbf5b;
+}
+.heart-celebration span:nth-child(1) { left: 9%; top: 38%; }
+.heart-celebration span:nth-child(2) { left: 22%; top: 11%; }
+.heart-celebration span:nth-child(3) { left: 35%; top: 29%; }
+.heart-celebration span:nth-child(4) { right: 33%; top: 22%; }
+.heart-celebration span:nth-child(5) { right: 14%; top: 14%; }
+.heart-celebration span:nth-child(6) { right: 7%; top: 49%; }
+.heart-console { padding: clamp(12px, 2.2vw, 22px); }
+.heart-charge-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.heart-charge-line strong { color: #ffdda4; font-size: 15px; }
+.heart-charge-line progress { width: min(100%, 170px); height: 10px; accent-color: #efbe6b; }
+.heart-console p { margin: 10px 0 0; color: #deeaf5; font: 500 14px/1.5 system-ui, sans-serif; }
+.heart-actions .btn { margin-top: 11px; min-height: 44px; touch-action: manipulation; }
+.heart-finale { border-color: #e6c075; }
+.heart-finale h2 { margin: 0; color: #ffdda4; font: 600 clamp(21px, 2.2vw, 28px)/1.2 Georgia, serif; }
+.heart-finale h2:focus { outline: none; }
+.heart-day #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.heart-day #teacherPanel button { margin: 12px 0; }
+.heart-day #teacherPanel label { display: block; font-size: 13px; }
+.heart-dialog::backdrop { background: #071120e6; }
+.heart-dialog .light-dialog-head h2 { margin: 0; }
+.heart-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.heart-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.heart-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+@media (max-width: 640px) {
+  .heart-core { width: 38%; height: 55%; }
+  .heart-console p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-core, .heart-halo, .heart-celebration { transition: none; }
+  .heart-socket.is-ready span, .heart-scene.complete .heart-core { animation: none; }
+}
