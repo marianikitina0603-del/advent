@@ -244,7 +244,7 @@
     render();
     showTask();
     dialog.showModal();
-    answer.focus();
+    focusTask();
   }
 
   for (const [index, button] of instruments.entries()) {
@@ -291,12 +291,45 @@
     play(finale, true);
   });
 
+  function appendTaskTable(target, data) {
+    if (!Array.isArray(data?.columns) || !Array.isArray(data.rows) ||
+        !data.rows.every(row => Array.isArray(row) && row.length === data.columns.length)) return;
+    const table = document.createElement("table");
+    table.className = "rehearsal-task-table";
+    table.setAttribute("aria-label", "Условия тарифов");
+    const header = table.createTHead().insertRow();
+    for (const value of data.columns) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = String(value);
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const values of data.rows) {
+      const row = body.insertRow();
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = String(values[0]);
+      row.append(label);
+      for (const value of values.slice(1)) row.insertCell().textContent = String(value);
+    }
+    target.append(table);
+  }
+
+  function focusTask() {
+    if ($("taskFigure").querySelector("table")) {
+      $("taskTitle").focus({preventScroll: true});
+      dialog.scrollTop = 0;
+    } else answer.focus();
+  }
+
   function showTask() {
     const active = reserve ? task.pair.reserve : task.pair;
     $("taskTitle").textContent = reserve ? "Резервное задание" : "Задание · фраза " + (task.index + 1);
     window.ChronburgMath.render($("taskText"), active.text, option => { answer.value = String(option); });
     $("taskFigure").replaceChildren();
     window.ChronburgMath.figure($("taskFigure"), active.image);
+    appendTaskTable($("taskFigure"), active.table);
     answer.inputMode = (active.answer_type || "number") === "number" ? "decimal" : "text";
     answer.value = "";
     $("answerFeedback").textContent = "";
@@ -308,7 +341,7 @@
     if (!dialog.open || !state().tried) return;
     reserve = true;
     showTask();
-    answer.focus();
+    focusTask();
   });
   $("answerForm").addEventListener("submit", event => {
     event.preventDefault();

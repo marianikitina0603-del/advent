@@ -103,12 +103,27 @@
 .rehearsal-day #teacherPanel label { display: block; font-size: 13px; }
 .rehearsal-dialog::backdrop { background: #071120e6; }
 .rehearsal-dialog .light-dialog-head h2 { margin: 0; }
+.rehearsal-dialog .light-dialog-head h2:focus { outline: none; }
 .rehearsal-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
 .rehearsal-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
 .rehearsal-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+.rehearsal-task-table {
+  width: 100%;
+  margin: 14px auto;
+  border-collapse: collapse;
+  color: #352a20;
+  font: 500 14px/1.35 system-ui, sans-serif;
+}
+.rehearsal-task-table th, .rehearsal-task-table td {
+  border: 1px solid #c0a682;
+  padding: clamp(4px, 1.1vw, 8px);
+  text-align: left;
+}
+.rehearsal-task-table thead th { background: #e7d8b8; }
+.rehearsal-task-table th[scope="row"] { font-weight: 650; }
 @media (max-width: 600px) {
   .rehearsal-instruments { inset-inline: 8%; }
-  .rehearsal-console p { font-size: 13px; }
+  .rehearsal-console p, .rehearsal-task-table { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rehearsal-glow { transition: none; }
