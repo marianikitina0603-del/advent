@@ -3,10 +3,10 @@
 .safe-art {
   position: absolute;
   left: 50%;
-  bottom: 8%;
+  bottom: 15%;
   transform: translateX(-50%);
-  width: 52%;
-  height: 77%;
+  width: 36%;
+  height: 52%;
   object-fit: contain;
   object-position: center bottom;
   filter: drop-shadow(0 8px 11px #080f1ab8);
