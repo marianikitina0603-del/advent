@@ -1,0 +1,58 @@
+.theorem-library [hidden] { display: none !important; }
+.library-scene { background: #251b19; }
+.library-scene .light-background { object-fit: fill; }
+.library-shelves { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.library-shelves:focus { outline: none; }
+.library-row {
+  position: absolute;
+  left: 18.5%; width: 63%; height: 28%;
+  display: grid; grid-template: minmax(0, 1fr) / repeat(5, minmax(0, 1fr));
+}
+.library-row:first-child { top: 19.4%; }
+.library-row:last-child { top: 54%; }
+.library-book {
+  position: relative; min-width: 0; min-height: 0;
+  padding: 0; border: 0; border-radius: 6px; background: transparent;
+  cursor: pointer; pointer-events: auto; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.library-book:disabled { cursor: default; }
+.library-book img {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  height: var(--book-height); width: var(--book-width); object-fit: fill;
+  display: block; pointer-events: none;
+  filter: hue-rotate(var(--book-hue)) saturate(.82) brightness(.84) drop-shadow(2px 2px 2px #100a07d9);
+}
+.library-book:focus-visible { outline: 2px solid #fff3cc; outline-offset: -2px; }
+.library-book.is-read img { opacity: .73; }
+.library-book.is-lit { z-index: 1; }
+.library-book.is-lit::after {
+  content: ""; position: absolute; bottom: 0; left: 50%; width: min(91%, 75px); height: var(--book-height);
+  pointer-events: none; border-radius: 35%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, #ffdb686e, transparent 70%);
+  animation: libraryGlow 1.8s ease-in-out infinite alternate;
+}
+.library-book.is-lit img {
+  z-index: 1;
+  filter: hue-rotate(var(--book-hue)) brightness(1.19) drop-shadow(0 0 2px #fff3b1) drop-shadow(0 0 6px #ffc14d) drop-shadow(0 0 11px #ffae45);
+}
+@keyframes libraryGlow { from { opacity: .62; } to { opacity: 1; } }
+.library-scene.is-complete .library-book.is-read img {
+  opacity: 1;
+  filter: hue-rotate(var(--book-hue)) brightness(1.1) drop-shadow(0 0 4px #fbc86f);
+}
+.theorem-library .light-finale h2 { margin: 0; color: #ffdda4; font: 600 24px/1.2 Georgia, serif; }
+.theorem-library #teacherPanel summary { color: #ffe0ac; font-weight: 750; cursor: pointer; }
+.theorem-library #teacherPanel button { margin: 12px 0; }
+.theorem-library #teacherPanel label { display: block; font-size: 13px; }
+.library-dialog::backdrop { background: #071120e6; }
+.library-dialog .light-dialog-head h2 { margin: 0; }
+.library-dialog .light-dialog-head button { flex: 0 0 44px; height: 44px; }
+.library-dialog .light-answer input { min-width: 8ch; width: auto; flex: 1; }
+.library-dialog #answerFeedback { min-height: 1.25em; color: #67382d; font-size: 14px; }
+.library-symbols { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.library-symbols button { min-width: 44px; min-height: 44px; padding: 7px 10px; color: #3a2a19; font: 700 20px/1 system-ui,sans-serif; touch-action: manipulation; }
+@media (max-width: 640px) {
+  .theorem-library .light-finale h2 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .library-book.is-lit::after { animation: none; } }

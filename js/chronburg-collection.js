@@ -14,7 +14,8 @@ const known=[
  {day:11,name:"Зелёный самописец",file:"assets/ornaments/ornament_day11_chart_recorder.webp"},
  {day:12,name:"Кольцо обсерватории",file:"assets/ornaments/ornament_day12_armillary.webp"},
  {day:13,name:"Праздничная арка",file:"assets/ornaments/ornament_day13_arch.webp"},
- {day:14,name:"Витражная звезда",file:"assets/ornaments/ornament_day14_stained_star.webp"}
+ {day:14,name:"Витражная звезда",file:"assets/ornaments/ornament_day14_stained_star.webp"},
+ {day:15,name:"Книга теорем",file:"assets/ornaments/ornament_day15_theorem_book.webp"}
 ];
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
 function earned(exam){
