@@ -1,0 +1,99 @@
+{
+  "kind": "chronburg-private-day3",
+  "day": 3,
+  "exams": {
+    "oge": [
+      {
+        "text": "На координатной прямой отмечены числа a и b. Какое из следующих неравенств верно?\n1) ab² > 0;  2) a − b < 0;  3) a + b > 0;  4) ab > 0.",
+        "answer": "1",
+        "source": "7.3.1",
+        "review_status": "verified_from_diagram",
+        "image": "assets/pic/oge_osn/oge_03_01.png",
+        "reserve": {
+          "text": "На координатной прямой число b расположено левее нуля, а число a — правее нуля. Какое неравенство обязательно верно?\n1) ab > 0;  2) a²b < 0;  3) b > 0;  4) a < 0.",
+          "answer": "2",
+          "source": "Авторский аналог к резервной задаче о знаках чисел",
+          "image": "assets/pic/oge_reserve/oge_r_03_01.png",
+          "review_status": "verified_from_diagram"
+        },
+        "note": "Взято из исходного резерва: основное изображение неполно (на рисунке нет b)."
+      },
+      {
+        "text": "Какое из следующих чисел заключено между числами 8/3 и 11/4?\n1) 2,7;  2) 2,8;  3) 2,9;  4) 3.",
+        "answer": "1",
+        "source": "7.12",
+        "review_status": "verified_from_text",
+        "reserve": {
+          "text": "Какое из следующих чисел заключено между числами 4/11 и 7/17?\n1) 0,1;  2) 0,2;  3) 0,3;  4) 0,4.",
+          "answer": "4",
+          "source": "7.12.1",
+          "review_status": "verified_from_text"
+        }
+      },
+      {
+        "text": "Одно из чисел √29, √33, √39, √44 отмечено на прямой точкой A. Какое это число?\n1) √29;  2) √33;  3) √39;  4) √44.",
+        "answer": "4",
+        "source": "7.16",
+        "review_status": "verified_from_diagram",
+        "image": "assets/pic/oge_osn/oge_03_03.png",
+        "reserve": {
+          "text": "Одно из чисел √17, √22, √28, √32 отмечено на прямой точкой A. Какое это число?\n1) √17;  2) √22;  3) √28;  4) √32.",
+          "answer": "1",
+          "source": "7.16.1",
+          "review_status": "verified_from_diagram",
+          "image": "assets/pic/oge_reserve/oge_r_03_03.png"
+        }
+      }
+    ],
+    "ege": [
+      {
+        "text": "Найдите корень уравнения.\n$$6^{x - 5} = 36$$",
+        "answer": "7",
+        "source": "сборник Остромогильского, с. 47, задача 177; ЕГЭ №6. У1, 3 мин.",
+        "review_status": "verified_from_text",
+        "reserve": {
+          "text": "Найдите корень уравнения.\n$$4^{x - 3} = 64$$",
+          "answer": "6",
+          "source": "сборник Остромогильского, с. 47, задача 178; ЕГЭ №6. У1, 3 мин.",
+          "review_status": "verified_from_text"
+        }
+      },
+      {
+        "text": "Найдите корень уравнения.\n$$\\sqrt{3x + 49} = 10$$",
+        "answer": "17",
+        "source": "сборник Остромогильского, с. 48, задача 193; ЕГЭ №6. У1, 3 мин.",
+        "review_status": "verified_from_text",
+        "reserve": {
+          "text": "Найдите корень уравнения.\n$$\\sqrt{99 - 7x} = 6$$",
+          "answer": "9",
+          "source": "сборник Остромогильского, с. 49, задача 194; ЕГЭ №6. У1, 3 мин.",
+          "review_status": "verified_from_text"
+        }
+      },
+      {
+        "text": "Найдите корень уравнения.\n$$\\log_{5}(8 - x) = \\log_{5}2$$",
+        "answer": "6",
+        "source": "сборник Остромогильского, с. 50, задача 206; ЕГЭ №6. У1, 3 мин.",
+        "review_status": "verified_from_text",
+        "reserve": {
+          "text": "Найдите корень уравнения.\n$$\\log_{7}(1 - x) = \\log_{7}5$$",
+          "answer": "-4",
+          "source": "сборник Остромогильского, с. 50, задача 207; ЕГЭ №6. У1, 3 мин.",
+          "review_status": "verified_from_text"
+        }
+      },
+      {
+        "text": "Найдите корень уравнения.\n$$\\frac{1}{3x - 4} = 5$$",
+        "answer": "1.4",
+        "source": "сборник Остромогильского, с. 51, задача 214; ЕГЭ №6. У1, 3 мин.",
+        "review_status": "verified_from_text",
+        "reserve": {
+          "text": "Найдите корень уравнения.\n$$(x - 5)^{3} = 64$$",
+          "answer": "9",
+          "source": "сборник Остромогильского, с. 51, задача 212; ЕГЭ №6. У1, 3 мин.",
+          "review_status": "verified_from_text"
+        }
+      }
+    ]
+  }
+}
