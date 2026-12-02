@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>Хронбург — 27 декабря. Мастерская украшений</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <link rel="stylesheet" href="css/day27-workshop.css">
+  <script defer src="js/chronburg-collection.js?v=2"></script>
+  <script defer src="js/day27-workshop.js"></script>
+</head>
+<body>
+  <div class="chronburg-shell">
+    <header class="chronburg-page-head">
+      <div>
+        <small>Хронбург · 27 декабря</small>
+        <h1>Мастерская украшений</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="chronburg-page-grid workshop-layout">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">27 декабря</span>
+          <span class="pill">Праздничная неделя</span>
+        </div>
+        <div class="light-scene workshop-scene">
+          <img class="light-background" src="assets/locations/day27_ornament_workshop.webp"
+            alt="Деревянная мастерская с лентами, ёлочными игрушками и морозным окном" fetchpriority="high">
+          <div class="workshop-tree-zone chronburg-collect" id="treeZone" hidden>
+            <div class="workshop-tree" id="workshopTree">
+              <img src="assets/trees/christmas_tree_empty.png" alt="Ёлка Хронбурга" id="workshopArt" decoding="async">
+            </div>
+            <div class="workshop-branches" id="branches" role="group" aria-label="Места для игрушек" hidden></div>
+          </div>
+        </div>
+        <div class="workshop-turn chronburg-collect" id="turnControls" hidden></div>
+        <p class="chronburg-release" id="workshopStatus" role="status">Мастерская откроется 27 декабря по Москве.</p>
+        <div class="chronburg-story" id="workshopStory" hidden>
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>«Скоро на площади соберутся жители. Примерь игрушки на разных ветках и реши, какие будут встречать гостей», — говорит Тик.</p>
+        </div>
+      </main>
+      <aside class="chronburg-side workshop-side" id="workshopSide" aria-labelledby="trayTitle" hidden>
+        <section>
+          <h2 id="trayTitle">Твои игрушки</h2>
+          <p id="trayHelp">Выбери игрушку, затем коснись нужной ветки. Занятые игрушки поменяются местами.</p>
+          <div class="workshop-tray" id="toyTray" role="group" aria-label="Игрушки для ёлки"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

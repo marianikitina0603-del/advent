@@ -51,20 +51,23 @@ function drawOrnament(ctx, {image, x, y, size}) {
   ctx.drawImage(image, x - width / 2, y - height * .16, width, height);
 }
 
+function projectBranch([height, degrees, radius], angle) {
+  const direction = angle + degrees * Math.PI / 180;
+  const near = Math.cos(direction);
+  return {
+    depth: radius * near,
+    x: WIDTH / 2 + radius * Math.sin(direction),
+    y: height + radius * near * .15,
+    size: (49 - (HEIGHT - height) * .022) * (1 + near * .08)
+  };
+}
+
 function paint(ctx, artwork, angle, ornaments) {
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
   const arranged = [];
-  for (const {placement: [height, degrees, radius], image} of ornaments) {
+  for (const {placement, image} of ornaments) {
     if (!image.complete || !image.naturalWidth) continue;
-    const direction = angle + degrees * Math.PI / 180;
-    const near = Math.cos(direction);
-    arranged.push({
-      image,
-      depth: radius * near,
-      x: WIDTH / 2 + radius * Math.sin(direction),
-      y: height + radius * near * .15,
-      size: (49 - (HEIGHT - height) * .022) * (1 + near * .08)
-    });
+    arranged.push({image, ...projectBranch(placement, angle)});
   }
   arranged.sort((a, b) => a.depth - b.depth);
   for (const item of arranged) {
@@ -81,7 +84,7 @@ function paint(ctx, artwork, angle, ornaments) {
   ctx.restore();
 }
 
-export function mountTree(container, image) {
+export function mountTree(container, image, {controlsHost, onBranches} = {}) {
   const canvas = document.createElement("canvas");
   const pixelScale = window.devicePixelRatio > 1 ? 2 : 1;
   canvas.width = Math.round(WIDTH * pixelScale);
@@ -116,11 +119,21 @@ export function mountTree(container, image) {
   let activeDays = "";
   const cache = new Map();
 
+  function draw() {
+    paint(ctx, artwork, angle, ornaments);
+    if (onBranches) {
+      onBranches(PLACEMENTS.map((placement, index) => {
+        const {x, y, depth} = projectBranch(placement, angle);
+        return {slot: index + 1, x: x / WIDTH, y: y / HEIGHT, front: depth > 10};
+      }));
+    }
+  }
+
   function requestPaint() {
     if (frame !== null) return;
     frame = requestAnimationFrame(() => {
       frame = null;
-      paint(ctx, artwork, angle, ornaments);
+      draw();
     });
   }
 
@@ -130,19 +143,19 @@ export function mountTree(container, image) {
   }
 
   function setOrnaments(items) {
-    const days = items.map(({day}) => day).join(",");
+    const days = items.map(({day, slot = day}) => day + ":" + slot).join(",");
     if (days === activeDays) return;
     activeDays = days;
     ornaments = items
-      .filter(({day}) => PLACEMENTS[day - 1])
-      .map(({day, file}) => {
+      .filter(({day, slot = day}) => PLACEMENTS[slot - 1])
+      .map(({day, slot = day, file}) => {
         if (!cache.has(file)) {
           const image = new Image();
           image.addEventListener("load", requestPaint, {once: true});
           image.src = file;
           cache.set(file, image);
         }
-        return {image: cache.get(file), placement: PLACEMENTS[day - 1]};
+        return {image: cache.get(file), placement: PLACEMENTS[slot - 1]};
       });
     requestPaint();
   }
@@ -173,12 +186,13 @@ export function mountTree(container, image) {
     rotate(event.key === "ArrowLeft" ? -STEP : STEP);
   });
 
-  paint(ctx, artwork, angle, ornaments);
+  draw();
   container.classList.add("tree-is-interactive");
   container.tabIndex = 0;
   container.setAttribute("role", "img");
   container.setAttribute("aria-label", "Общая ёлка Хронбурга. Для поворота используй стрелки влево и вправо.");
   container.replaceChildren(canvas);
-  container.after(controls);
+  if (controlsHost) controlsHost.append(controls);
+  else container.after(controls);
   return {setOrnaments};
 }

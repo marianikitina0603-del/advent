@@ -35,6 +35,20 @@ function earned(exam){
    return read(dayKey)?.complete === true;
  }).map(({day}) => day));
 }
+function ornaments(days){
+ return known.filter(item=>days.has(item.day)).map(item=>({...item}));
+}
+function layoutKey(exam){return "chronburg:2026:tree:"+(exam==="ege"?"ege":"oge")+":v1"}
+function treeLayout(exam){
+ const saved=read(layoutKey(exam));
+ const valid=Array.isArray(saved)&&saved.length===known.length&&new Set(saved).size===known.length
+  &&saved.every(day=>Number.isInteger(day)&&day>=1&&day<=known.length);
+ return valid?saved:known.map(({day})=>day);
+}
+function saveTreeLayout(exam,layout){
+ try{localStorage.setItem(layoutKey(exam),JSON.stringify(layout));return true}
+ catch{return false}
+}
 function elt(type,classes,text){const el=document.createElement(type);if(classes)el.className=classes;if(text!==undefined)el.textContent=text;return el}
 function image(src,alt,classes){const img=document.createElement("img");img.src=src;img.alt=alt;if(classes)img.className=classes;return img}
 function mount(root,initialExam){
@@ -87,7 +101,8 @@ function mount(root,initialExam){
  function refresh(nextExam){
   exam=nextExam==="ege"?"ege":"oge";
   const have=earned(exam);
-  const decorations=known.filter(item=>have.has(item.day));
+  const layout=treeLayout(exam);
+  const decorations=ornaments(have).map(item=>({...item,slot:layout.indexOf(item.day)+1}));
   if(treeModel)treeModel.setOrnaments(decorations);
   else for(const {day,file} of known){
    const img=toys.get(day);
@@ -102,7 +117,9 @@ function mount(root,initialExam){
  overlay.addEventListener("click",e=>{if(e.target===overlay)dismiss()});
  overlay.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();dismiss()}else if(e.key==="Tab"){const nodes=[...overlay.querySelectorAll("button:not([disabled])")];if(nodes.length===1){e.preventDefault();close.focus()}}});
  refresh(exam);
- Promise.all([import("./chronburg-tree.js"),artwork.decode()]).then(([{mountTree}])=>{
+ window.addEventListener("pageshow",()=>refresh(exam));
+ window.addEventListener("storage",event=>{if(event.key===layoutKey(exam))refresh(exam)});
+ Promise.all([import("./chronburg-tree.js?v=2"),artwork.decode()]).then(([{mountTree}])=>{
   if(!tree.isConnected)return;
   treeModel=mountTree(tree,artwork);
   if(treeModel){
@@ -112,5 +129,5 @@ function mount(root,initialExam){
  }).catch(()=>{ /* The original picture and earned ornaments remain visible. */ });
  return {refresh};
 }
-return {mount,earned};
+return {mount,earned,ornaments,treeLayout,saveTreeLayout};
 })();

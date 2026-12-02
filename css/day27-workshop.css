@@ -1,0 +1,109 @@
+.workshop-scene {
+  background: #193733;
+}
+.workshop-tree-zone {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  width: auto;
+  height: 78%;
+  aspect-ratio: 320 / 432;
+  transform: translateX(-50%);
+}
+.workshop-tree,
+.workshop-branches {
+  position: absolute;
+  inset: 0;
+}
+.workshop-tree {
+  filter: drop-shadow(0 10px 12px #100f0dad);
+}
+.workshop-tree > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.workshop-branches {
+  pointer-events: none;
+}
+.workshop-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 3.8vw, 42px);
+  aspect-ratio: 1;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.workshop-pin::after {
+  content: "";
+  width: 34%;
+  aspect-ratio: 1;
+  border: 1px solid #fff4bf;
+  border-radius: 50%;
+  background: #a9884b;
+  box-shadow: 0 0 0 2px #1a2e33a6;
+}
+.workshop-pin.is-occupied::after {
+  background: #26423e;
+}
+.workshop-pin:is(:hover, :focus-visible, .is-drop-target)::after {
+  width: 55%;
+  background: #ffe294;
+  box-shadow: 0 0 9px #ffdb8d;
+}
+.workshop-turn {
+  padding: 8px;
+  background: #14283f;
+}
+.workshop-side p {
+  margin: 0 0 12px;
+  color: #d3deeb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.workshop-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.workshop-toy {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 78px;
+  padding: 6px;
+  border: 1px solid #748a9b;
+  border-radius: 9px;
+  background: #152b43;
+  color: #fff1d6;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: grab;
+}
+.workshop-toy[aria-pressed="true"] {
+  border-color: #efc579;
+  background: #51412f;
+}
+.workshop-toy > img {
+  width: 48px;
+  height: 46px;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (max-width: 1050px) {
+  .workshop-side > section { grid-column: 1 / -1; }
+  .workshop-tray { grid-template-columns: repeat(auto-fill, minmax(83px, 1fr)); }
+}
+@media (max-width: 600px) {
+  .workshop-scene { aspect-ratio: 4 / 3; }
+  .workshop-scene > .light-background { object-fit: cover; }
+}
