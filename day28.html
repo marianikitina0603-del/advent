@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>Хронбург — 28 декабря. Подарки и благодарности</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <link rel="stylesheet" href="css/day28-gifts.css">
+  <script defer src="js/chronburg-collection.js?v=2"></script>
+  <script defer src="js/day28-gifts.js"></script>
+</head>
+<body>
+  <div class="chronburg-shell">
+    <header class="chronburg-page-head">
+      <div>
+        <small>Хронбург · 28 декабря</small>
+        <h1>Подарки и благодарности</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">28 декабря</span>
+          <span class="pill">Праздничная неделя</span>
+        </div>
+        <div class="light-scene gifts-scene">
+          <img class="light-background" src="assets/locations/day28_gift_arcade.webp"
+            alt="Деревянный стол под праздничной аркой на городской площади" fetchpriority="high">
+          <div class="gift-display" id="gifts" role="group" aria-label="Подарки жителей Хронбурга" hidden>
+            <button type="button" class="gift-box" aria-controls="giftLetter" aria-pressed="false" data-gift="marta">
+              <img src="assets/locations/day28_marta_closed.webp" alt="" decoding="async">
+              <span class="gift-caption">От Марты<span class="gift-mark" aria-hidden="true">✓</span></span>
+            </button>
+            <button type="button" class="gift-box" aria-controls="giftLetter" aria-pressed="false" data-gift="finn">
+              <img src="assets/locations/day28_finn_closed.webp" alt="" decoding="async">
+              <span class="gift-caption">От Финна<span class="gift-mark" aria-hidden="true">✓</span></span>
+            </button>
+            <button type="button" class="gift-box" aria-controls="giftLetter" aria-pressed="false" data-gift="clockmaker">
+              <img src="assets/locations/day28_clockmaker_closed.webp" alt="" decoding="async">
+              <span class="gift-caption">От часовщика<span class="gift-mark" aria-hidden="true">✓</span></span>
+            </button>
+          </div>
+        </div>
+        <p class="chronburg-release" id="giftsStatus" role="status">Подарки появятся 28 декабря по Москве.</p>
+        <div class="chronburg-story" id="giftStory" hidden>
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>«Жители оставили для тебя подарки на площади. Открой любую коробку. Внутри найдёшь письмо», — говорит Тик.</p>
+        </div>
+        <article class="gift-letter" id="giftLetter" aria-labelledby="giftLetterTitle" hidden>
+          <figure class="gift-figure">
+            <img id="giftPortrait" alt="" decoding="async">
+          </figure>
+          <div class="gift-message">
+            <h2 id="giftLetterTitle" tabindex="-1"></h2>
+            <p id="giftLetterText"></p>
+            <p class="gift-signature" id="giftSignature"></p>
+            <p class="gift-inside"><strong>В коробке</strong> <span id="giftInside"></span></p>
+            <button type="button" class="btn secondary" id="backToGifts">К подаркам</button>
+          </div>
+        </article>
+      </main>
+      <aside class="chronburg-side" aria-label="Ёлка и коллекция">
+        <section id="chronburgCollection"></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

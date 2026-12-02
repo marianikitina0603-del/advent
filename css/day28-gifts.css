@@ -1,0 +1,153 @@
+.gifts-scene {
+  background: #243e5b;
+}
+.gift-display {
+  position: absolute;
+  inset: auto 21% 29.5%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: end;
+}
+.gift-box {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 66%;
+  min-width: 46px;
+  min-height: 48px;
+  aspect-ratio: 1;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: #fff3dc;
+}
+.gift-box > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(1px 4px 4px #21130ebe);
+  pointer-events: none;
+  transition: filter .2s ease;
+}
+.gift-box:is(:hover, :focus-visible, [aria-pressed="true"]) > img {
+  filter: drop-shadow(1px 4px 4px #21130ebe) drop-shadow(0 0 7px #fbc9819c);
+}
+.gift-box.is-opening > img {
+  animation: gift-open .38s ease-out;
+  transform-origin: center bottom;
+}
+@keyframes gift-open {
+  from { opacity: .55; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+.gift-caption {
+  position: absolute;
+  top: calc(100% + 7px);
+  width: max-content;
+  max-width: min(145px, 24vw);
+  padding: 4px 7px;
+  border: 1px solid #ad8c63;
+  border-radius: 7px;
+  background: #162a41f2;
+  color: #fff3dc;
+  font: 700 clamp(10px, 1.17vw, 14px)/1.2 system-ui, sans-serif;
+  text-align: center;
+}
+.gift-mark {
+  display: none;
+  margin-left: .35em;
+  color: #c3efd4;
+}
+.gift-box.is-open .gift-mark {
+  display: inline;
+}
+.gift-box[aria-pressed="true"] .gift-caption {
+  border-color: #f0c77b;
+  background: #4a3a2a;
+}
+.gift-letter {
+  display: grid;
+  grid-template-columns: minmax(105px, 25%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 25px);
+  margin: 13px;
+  padding: clamp(12px, 2vw, 23px);
+  border: 1px solid #d6ad75;
+  border-radius: 13px;
+  background: #f0e2c5;
+  color: #362d26;
+}
+.gift-figure {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  min-height: 135px;
+  height: 100%;
+  border: 1px solid #cfab7a;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 42% 34%, #b6754b, #5f3027);
+}
+.gift-letter[data-gift="finn"] .gift-figure {
+  background: radial-gradient(ellipse at 42% 34%, #6f8265, #27473f);
+}
+.gift-letter[data-gift="clockmaker"] .gift-figure {
+  background: radial-gradient(ellipse at 42% 34%, #657c98, #263a5b);
+}
+.gift-figure img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  padding: 8px;
+  object-fit: contain;
+  filter: drop-shadow(1px 4px 4px #23191399);
+}
+.gift-message h2 {
+  margin: 0;
+  color: #653d25;
+  font: 600 clamp(21px, 2.5vw, 29px)/1.2 Georgia, serif;
+  scroll-margin-top: 16px;
+}
+.gift-message h2:focus {
+  outline: none;
+}
+.gift-message p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.gift-message .gift-signature {
+  color: #653d25;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.gift-message .gift-inside {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #dec8a1;
+}
+.gift-inside strong {
+  margin-right: .25em;
+}
+.gift-message .btn {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .gifts-scene { aspect-ratio: 4 / 3; }
+  .gifts-scene > .light-background { object-fit: cover; }
+  .gift-display { inset-inline: 9%; }
+  .gift-caption { top: calc(100% + 5px); padding: 4px; }
+  .gift-letter { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .gift-figure { height: 126px; min-height: 0; }
+  .gift-figure img { height: 100%; max-height: 126px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-box > img { animation: none !important; transition: none; }
+}
