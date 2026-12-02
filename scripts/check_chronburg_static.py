@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Chronburg day 1–25 static smoke test; no secret key required."""
+"""Read-only Chronburg day 1–26 static smoke test; no secret key required."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -9,13 +9,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html"] + [f"day{n:02d}.html" for n in range(2, 26)]
+PAGES = ["index.html"] + [f"day{n:02d}.html" for n in range(2, 27)]
 EXTRA_JS = ["js/chronburg-release-client.js", "js/chronburg-collection.js",
             "js/chronburg-math.js"]
 PUBLIC_ASSET = re.compile(
-    r"assets/(?:locations|characters|ornaments|maps|trees|ui|pic/"
+    r"assets/(?:(?:locations|characters|ornaments|maps|trees|ui|pic/"
     r"(?:oge_osn|oge_reserve|ege_osn|ege_reserve))/"
-    r"[A-Za-z0-9._/-]+\.(?:png|webp|svg|jpe?g)"
+    r"[A-Za-z0-9._/-]+\.(?:png|webp|svg|jpe?g)|audio/[A-Za-z0-9._/-]+\.mp3)"
 )
 DOM_ID = re.compile(r"""(?:\$\(|getElementById\()\s*['"]([^'"]+)['"]\s*\)""")
 ISSUES: list[str] = []
@@ -60,7 +60,7 @@ def exists(path: str) -> bool:
 def scan_assets(label: str, content: str) -> None:
     for asset in sorted(set(PUBLIC_ASSET.findall(content))):
         if not exists(asset):
-            ISSUES.append(f"{label}: referenced image does not exist: {asset}")
+            ISSUES.append(f"{label}: referenced asset does not exist: {asset}")
 
 
 for page in PAGES:
@@ -112,7 +112,7 @@ if not exists("data/locked/days-2026.enc.json"):
 # Screen-filling 3D assets may load slowly on tablets; this is a warning, not a build failure.
 locations = ROOT / "assets/locations"
 if locations.is_dir():
-    for day in range(1, 26):
+    for day in range(1, 27):
         files = list(locations.glob(f"day{day:02d}_*"))
         total = sum(p.stat().st_size for p in files if p.is_file())
         if total > 12 * 1024 * 1024:
@@ -124,4 +124,4 @@ if ISSUES:
     for issue in ISSUES:
         print("FAIL:", issue)
     sys.exit(1)
-print(f"PASS: {len(PAGES)} scenes, links, DOM IDs, static images, release calendar and locked banks")
+print(f"PASS: {len(PAGES)} scenes, links, DOM IDs, static assets, release calendar and locked banks")

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>Хронбург — 26 декабря. Музыкальная шкатулка</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <link rel="stylesheet" href="css/day26-music.css">
+  <script defer src="js/chronburg-collection.js"></script>
+  <script defer src="js/day26-music.js"></script>
+</head>
+<body>
+  <div class="chronburg-shell">
+    <header class="chronburg-page-head">
+      <div>
+        <small>Хронбург · 26 декабря</small>
+        <h1>Музыкальная шкатулка</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">26 декабря</span>
+          <span class="pill">Праздничная неделя</span>
+        </div>
+        <div class="light-scene music-scene" id="musicScene">
+          <img class="light-background" src="assets/locations/day26_winter_stage.webp"
+            alt="Деревянная сцена на заснеженной площади, украшенная еловыми гирляндами" fetchpriority="high">
+          <div class="music-box" id="musicBox" hidden>
+            <img src="assets/locations/day26_music_box.webp"
+              alt="Синяя шкатулка с золотым механизмом и маленькой ёлочкой внутри" decoding="async">
+            <button type="button" class="music-wind" id="windKey" aria-label="Повернуть ключ" aria-describedby="windStatus">
+              <span class="music-key" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
+        </div>
+        <p class="chronburg-release" id="windStatus" role="status">Музыкальная шкатулка откроется 26 декабря по Москве.</p>
+        <div class="chronburg-story" id="musicStory" hidden>
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>«После репетиции оркестр оставил нам шкатулку. Заведи её и выбери, с какой мелодии начнётся праздник», — говорит Тик.</p>
+        </div>
+        <section class="music-player" id="musicPlayer" aria-labelledby="melodyLegend" hidden>
+          <fieldset class="music-options">
+            <legend id="melodyLegend">Какая мелодия прозвучит на празднике?</legend>
+            <label>
+              <input type="radio" name="melody" value="waltz" data-track="assets/audio/day26_waltz.mp3">
+              <img src="assets/locations/day26_bell.webp" alt="" decoding="async">
+              <span>Снежный вальс</span>
+            </label>
+            <label>
+              <input type="radio" name="melody" value="march" data-track="assets/audio/day26_march.mp3">
+              <img src="assets/locations/day26_drum.webp" alt="" decoding="async">
+              <span>Марш фонарей</span>
+            </label>
+            <label>
+              <input type="radio" name="melody" value="chimes" data-track="assets/audio/day26_chimes.mp3">
+              <img src="assets/locations/day26_triangle.webp" alt="" decoding="async">
+              <span>Звон над площадью</span>
+            </label>
+          </fieldset>
+          <audio id="musicAudio" preload="none"></audio>
+          <div class="music-actions">
+            <button class="btn secondary" type="button" id="listenMelody" disabled>Послушать</button>
+            <button class="btn" type="button" id="saveMelody" disabled>Выбрать для праздника</button>
+          </div>
+          <p class="music-feedback" id="audioStatus" role="status"></p>
+          <p class="music-result" id="musicResult" role="status"></p>
+        </section>
+      </main>
+      <aside class="chronburg-side" aria-label="Ёлка и коллекция">
+        <section id="chronburgCollection"></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

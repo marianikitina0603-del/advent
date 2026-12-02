@@ -50,6 +50,10 @@
     <div><small>25 декабря</small><h3>Праздничная почта</h3></div>
     <button class="btn secondary" id="post25Btn" type="button" disabled>Откроется 25 декабря</button>
   </div>
+  <div class="holiday-event">
+    <div><small>26 декабря</small><h3>Музыкальная шкатулка</h3></div>
+    <button class="btn secondary" id="music26Btn" type="button" disabled>Откроется 26 декабря</button>
+  </div>
 </div>
 </section>
 <section id="sceneScreen" class="scene hidden">
@@ -120,14 +124,20 @@ function available(day) {
   return day >= 1 && day <= latestScene && (preview || unlocked >= day);
 }
 function renderDates(){$("todayPill").textContent=preview?"🔧 Предпросмотр":"📅 "+new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",day:"numeric",month:"long"}).format(new Date());$("releaseNotice").textContent=preview?"🔧 Дни 1–24 доступны для проверки сцен. Преподаватель может загрузить будущие задания локально.":"🔐 Готовые игровые сцены открываются по датам Москвы. Задания публикуются автоматически."}
-function post25Available(){
+const holidayEvents=[
+  { button: $("post25Btn"), date: 25, page: "day25.html", label: "Открыть почту" },
+  { button: $("music26Btn"), date: 26, page: "day26.html", label: "Открыть шкатулку" }
+];
+function holidayAvailable(date){
   const {year,month,day}=dateNow();
-  return preview || year*10000+month*100+day>=20261225;
+  return preview || year*10000+month*100+day>=20261200+date;
 }
-function renderPost25(){
-  const available=post25Available();
-  $("post25Btn").disabled=!available;
-  $("post25Btn").textContent=available?"Открыть почту":"Откроется 25 декабря";
+function renderHolidayEvents(){
+  for(const {button,date,label} of holidayEvents){
+    const available=holidayAvailable(date);
+    button.disabled=!available;
+    button.textContent=available?label:"Откроется "+date+" декабря";
+  }
 }
 function renderMap(){
 const map=$("mapMarkers"),grid=$("dayGrid");map.replaceChildren();grid.replaceChildren();
@@ -149,7 +159,7 @@ function refreshSide(){
  collectionView.refresh(exam);
  $("tikLine").textContent=dayDone(24)?"«Сердце Хронбурга бьётся! Башенные часы снова идут, и Новый год возвращается в город»." :dayDone(23)?"«Двадцать третья Искра времени спасена! Чертежи готовы к запуску Сердца Нового года»." :dayDone(22)?"«Двадцать вторая Искра времени спасена! Новогодний оркестр готов к выступлению»." :dayDone(21)?"«Двадцать первая Искра времени спасена! Хранитель зажёг огни ворот»." :dayDone(20)?"«Двадцатая Искра времени спасена! Сейф часовщика открыт»." :dayDone(19)?"«Девятнадцатая Искра времени спасена! Новогодние зеркала снова сияют»." :dayDone(18)?"«Восемнадцатая Искра времени спасена! Огонёк нашёл выход из лабиринта»." :dayDone(17)?"«Семнадцатая Искра времени спасена! Ёлочные игрушки починены»." :dayDone(16)?"«Шестнадцатая Искра времени спасена! В архиве снова порядок»." :dayDone(15)?"«Пятнадцатая Искра времени спасена! В библиотеке найдены нужные книги»." :dayDone(14)?"«Четырнадцатая Искра времени спасена! Праздничная звезда снова сияет»." :dayDone(13)?"«Тринадцатая Искра времени спасена! Праздничные арки зажглись»." :dayDone(12)?"«Двенадцатая Искра времени спасена! В обсерватории найден чертёж».":dayDone(11)?"«Одиннадцатая Искра времени спасена! Пульт оранжереи настроен».":dayDone(10)?"«Десятая Искра времени спасена! Небесная звезда сияет»." :dayDone(9)?"«Девятая Искра времени спасена! Мост восстановлен»." :dayDone(8)?"«Восьмая Искра времени спасена! Питомник ожил»." :dayDone(7)?"«Седьмая Искра времени спасена! Гирлянды засияли над Хронбургом».":dayDone(6)?"«Шестая Искра времени спасена! Финн добрался до вершины и сохранил подарки».":dayDone(5)?"«Главная ёлка спасена! Уже пять Искр времени вернулись в Хронбург».":dayDone(4)?"«Мастерская игрушек ожила! Четыре Искры времени спасены».":dayDone(3)?"«Письма отправлены! Три Искры времени спасены».":dayDone(2)?"«Пекарня спасена! Следующее испытание — новогодняя почта».":isDone()?"«Первый свет возвращён! Теперь пекарне Марты нужна наша помощь».":"«Хронбургу нужны искры времени! Начни с фонарей на городской улице».";
  renderMap();
- renderPost25();
+ renderHolidayEvents();
 }
 function setExam(e){closeTask();exam=e;progress=load();index=0;review=false;history.replaceState({},'',location.pathname+"?exam="+exam+(preview?"&preview=1":""));refreshSide();if(scene)openDay(1)}
 function showScene(v){if(!v)closeTask();scene=v;$("mapScreen").classList.toggle("hidden",v);$("sceneScreen").classList.toggle("hidden",!v);$("homeBtn").classList.toggle("hidden",!v);window.scrollTo({top:0,behavior:"smooth"})}
@@ -215,11 +225,13 @@ $("exportBtn").onclick=()=>{const payload={app:"chronburg",version:1,exam:exam,p
 $("importBtn").onclick=()=>$("importInput").click();$("importInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const p=JSON.parse(await file.text());if(p.app!=="chronburg"||p.version!==1||p.exam!==exam||!p.progress||!Array.isArray(p.progress.completed)||!Array.isArray(p.progress.solved))throw Error();progress={...initial(),...p.progress,completed:p.progress.completed.filter(n=>n===1),solved:p.progress.solved.filter(n=>Number.isInteger(n)&&n>=0&&n<=3)};save();refreshSide();alert("Сохранение загружено для "+exams[exam].name)}catch(err){alert("Не удалось прочитать сохранение. Проверь файл и выбранный экзамен.")}e.target.value=""};
 $("resetBtn").onclick=()=>{if(confirm("Сбросить результаты "+exams[exam].name+" на этом устройстве?")){progress=initial();save();goMap();refreshSide()}};
 // KaTeX is loaded once as a static script before the game to ensure the first question renders correctly.
-$("post25Btn").onclick=()=>{
-  if(post25Available())location.href="day25.html?exam="+exam+(preview?"&preview=1":"");
-};
+for(const {button,date,page} of holidayEvents){
+  button.onclick=()=>{
+    if(holidayAvailable(date))location.href=page+"?exam="+exam+(preview?"&preview=1":"");
+  };
+}
 renderDates();refreshSide();window.addEventListener("pageshow",()=>{progress=load();refreshSide()});
-setInterval(renderPost25,30000);
+setInterval(renderHolidayEvents,30000);
 })();
 </script>
 </body></html>
