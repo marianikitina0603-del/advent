@@ -62,6 +62,10 @@
     <div><small>28 декабря</small><h3>Подарки и благодарности</h3></div>
     <button class="btn secondary" id="gifts28Btn" type="button" disabled>Откроется 28 декабря</button>
   </div>
+  <div class="holiday-event">
+    <div><small>29 декабря</small><h3>Фотоальбом приключения</h3></div>
+    <button class="btn secondary" id="album29Btn" type="button" disabled>Откроется 29 декабря</button>
+  </div>
 </div>
 </section>
 <section id="sceneScreen" class="scene hidden">
@@ -136,7 +140,8 @@ const holidayEvents=[
   { button: $("post25Btn"), date: 25, page: "day25.html", label: "Открыть почту" },
   { button: $("music26Btn"), date: 26, page: "day26.html", label: "Открыть шкатулку" },
   { button: $("workshop27Btn"), date: 27, page: "day27.html", label: "Открыть мастерскую" },
-  { button: $("gifts28Btn"), date: 28, page: "day28.html", label: "Открыть подарки" }
+  { button: $("gifts28Btn"), date: 28, page: "day28.html", label: "Открыть подарки" },
+  { button: $("album29Btn"), date: 29, page: "day29.html", label: "Открыть фотоальбом" }
 ];
 function holidayAvailable(date){
   const {year,month,day}=dateNow();

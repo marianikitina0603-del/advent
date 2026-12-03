@@ -1,0 +1,188 @@
+.album-desk {
+  min-height: clamp(210px, 42vw, 440px);
+  padding: clamp(24px, 4vw, 58px) clamp(12px, 4.5vw, 68px);
+  background: #422817 url("../assets/locations/day29_album_desk.webp") center / cover no-repeat;
+}
+.album {
+  max-width: 930px;
+  margin: 0 auto;
+}
+.album-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  border: clamp(5px, .75vw, 11px) solid #553329;
+  border-radius: 17px 17px 20px 20px;
+  background: #efe0be;
+  box-shadow: inset 0 0 0 2px #c69a62, 0 5px 0 #b59975, 0 8px 0 #65442d, 0 16px 27px #170e0dc7;
+  color: #372b20;
+  overflow: hidden;
+}
+.album-left,
+.album-notes {
+  min-width: 0;
+  padding: clamp(13px, 2.45vw, 32px);
+}
+.album-left {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #f8edcf, #eddbb6 89%, #d2b88b);
+}
+.album-photo {
+  position: relative;
+  margin: 0;
+  padding: clamp(5px, .7vw, 10px);
+  transform: rotate(-1.3deg);
+  border: 1px solid #c1a477;
+  border-radius: 2px;
+  background: #f9f0d7;
+  box-shadow: 1px 5px 9px #5a392a5e;
+}
+.album-photo::before,
+.album-photo::after {
+  content: "";
+  position: absolute;
+  width: 15%;
+  height: 11%;
+  z-index: 1;
+  background: #ebd5a5d9;
+  box-shadow: 0 1px 2px #8f73445c;
+  pointer-events: none;
+}
+.album-photo::before {
+  top: -3%;
+  left: -3%;
+  transform: rotate(-31deg);
+}
+.album-photo::after {
+  right: -3%;
+  bottom: -3%;
+  transform: rotate(-31deg);
+}
+.album-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #243950;
+}
+.album-compare {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.album-choice {
+  min-width: 77px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1px solid #a68c65;
+  border-radius: 8px;
+  background: #fbefd1;
+  color: #543629;
+  font-weight: 700;
+  cursor: pointer;
+}
+.album-choice[aria-pressed="true"] {
+  border-color: #69422f;
+  background: #664431;
+  color: #fff3dc;
+}
+.album-notes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(90deg, #c7a97e, #f2e3bf 11%, #f8edcf 90%);
+}
+.album-date {
+  margin: 0 0 5px;
+  color: #73482e;
+  font: 800 13px/1.45 system-ui, sans-serif;
+}
+.album-notes h2 {
+  margin: 0;
+  color: #513822;
+  font: 600 clamp(21px, 2.7vw, 34px)/1.13 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.album-story {
+  margin: 11px 0 0;
+  color: #493529;
+  font: 400 clamp(15px, 1.4vw, 19px)/1.53 Georgia, serif;
+}
+.album-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0 0;
+  padding: 7px 8px;
+  border-top: 1px solid #bca378;
+  color: #523521;
+  font-size: 13px;
+}
+.album-find img {
+  width: 46px;
+  height: 48px;
+  object-fit: contain;
+}
+.album-find small,
+.album-find strong {
+  display: block;
+}
+.album-find small {
+  margin-bottom: 3px;
+  color: #68462e;
+}
+.album-nav {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 7px 10px;
+  align-items: end;
+  justify-items: stretch;
+  margin-top: 20px;
+}
+.album-nav label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: #fff0d6;
+  font: 700 12px/1.2 system-ui, sans-serif;
+}
+.album-nav select,
+.album-nav .btn {
+  min-height: 44px;
+}
+.album-nav select {
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #9a8570;
+  border-radius: 10px;
+  padding: 6px 9px;
+  background: #172e46;
+  color: #fff0d6;
+  font-size: 13px;
+}
+.album-status {
+  min-height: 1.5em;
+  margin: 9px auto 0;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #251816e8;
+  color: #fff0d6;
+  font-size: 12px;
+  text-align: center;
+}
+.album :is(button, select):focus-visible {
+  outline: 2px solid #d88d32;
+  outline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .album-desk { padding: 16px 10px; }
+  .album-spread { grid-template-columns: minmax(0, 1fr); }
+  .album-left { background: linear-gradient(#f8edcf, #efdfb9); }
+  .album-notes { background: linear-gradient(#e7d2a7, #f8edcf 24%); }
+  .album-nav { grid-template-columns: 1fr 1fr; }
+  .album-nav label { grid-column: 1 / -1; grid-row: 1; }
+  .album-nav .btn { padding-inline: 8px; }
+}

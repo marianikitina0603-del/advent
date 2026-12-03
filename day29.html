@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>Хронбург — 29 декабря. Фотоальбом приключения</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <link rel="stylesheet" href="css/day29-album.css">
+  <script defer src="js/chronburg-collection.js?v=2"></script>
+  <script defer src="js/day29-album.js"></script>
+</head>
+<body>
+  <div class="chronburg-shell">
+    <header class="chronburg-page-head">
+      <div>
+        <small>Хронбург · 29 декабря</small>
+        <h1>Фотоальбом приключения</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">29 декабря</span>
+          <span class="pill">Праздничная неделя</span>
+        </div>
+        <p class="chronburg-release" id="albumRelease" role="status">Фотоальбом откроется 29 декабря по Москве.</p>
+        <div class="album-desk">
+          <section class="album" id="album" aria-label="Фотоальбом Хронбурга" tabindex="0" hidden>
+            <div class="album-spread" id="albumSpread">
+              <div class="album-left">
+                <figure class="album-photo">
+                  <img id="albumPhoto" alt="" width="896" height="504" decoding="async">
+                </figure>
+                <div class="album-compare" id="albumCompare" role="group" aria-label="Сравнить два кадра" hidden>
+                  <button type="button" class="album-choice" id="beforePhoto" aria-controls="albumPhoto" aria-pressed="false">Было</button>
+                  <button type="button" class="album-choice" id="afterPhoto" aria-controls="albumPhoto" aria-pressed="true">Стало</button>
+                </div>
+              </div>
+              <div class="album-notes">
+                <p class="album-date" id="albumDate"></p>
+                <h2 id="albumTitle"></h2>
+                <p class="album-story" id="albumStory"></p>
+                <p class="album-find" id="albumFind" hidden>
+                  <img id="albumOrnament" alt="">
+                  <span><small>В твоей коллекции</small><strong id="albumOrnamentName"></strong></span>
+                </p>
+              </div>
+            </div>
+            <nav class="album-nav" aria-label="Листать фотоальбом">
+              <button type="button" class="btn secondary" id="previousPhoto">← Назад</button>
+              <label>
+                <span>Перейти к дате</span>
+                <select id="albumIndex" aria-label="Перейти к дате"></select>
+              </label>
+              <button type="button" class="btn secondary" id="nextPhoto">Дальше →</button>
+            </nav>
+            <p class="album-status" id="albumStatus" role="status"></p>
+          </section>
+        </div>
+      </main>
+      <aside class="chronburg-side" aria-label="Ёлка и коллекция">
+        <section id="chronburgCollection"></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
