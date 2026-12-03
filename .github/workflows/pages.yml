@@ -19,6 +19,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # A queued site update must include any completed task releases.
+          ref: main
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
