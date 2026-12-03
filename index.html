@@ -70,6 +70,10 @@
     <div><small>30 декабря</small><h3>Генеральная репетиция</h3></div>
     <button class="btn secondary" id="rehearsal30Btn" type="button" disabled>Откроется 30 декабря</button>
   </div>
+  <div class="holiday-event">
+    <div><small>31 декабря</small><h3>Праздничный эпилог</h3></div>
+    <button class="btn secondary" id="finale31Btn" type="button" disabled>Откроется 31 декабря</button>
+  </div>
 </div>
 </section>
 <section id="sceneScreen" class="scene hidden">
@@ -146,7 +150,8 @@ const holidayEvents=[
   { button: $("workshop27Btn"), date: 27, page: "day27.html", label: "Открыть мастерскую" },
   { button: $("gifts28Btn"), date: 28, page: "day28.html", label: "Открыть подарки" },
   { button: $("album29Btn"), date: 29, page: "day29.html", label: "Открыть фотоальбом" },
-  { button: $("rehearsal30Btn"), date: 30, page: "day30.html", label: "Открыть репетицию" }
+  { button: $("rehearsal30Btn"), date: 30, page: "day30.html", label: "Открыть репетицию" },
+  { button: $("finale31Btn"), date: 31, page: "day31.html", label: "Открыть эпилог" }
 ];
 function holidayAvailable(date){
   const {year,month,day}=dateNow();

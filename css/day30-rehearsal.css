@@ -146,6 +146,11 @@
   flex: 1 1 230px;
   color: #e1f3e7;
 }
+.rehearsal-finish a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 @media (max-width: 600px) {
   .rehearsal-cues { grid-template-columns: minmax(0, 1fr); }
   .rehearsal-point { font-size: 19px; }

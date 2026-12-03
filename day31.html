@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>Хронбург — 31 декабря. Праздничный эпилог</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <link rel="stylesheet" href="css/day31-finale.css">
+  <script defer src="js/chronburg-collection.js?v=2"></script>
+  <script defer src="js/day31-finale.js"></script>
+</head>
+<body>
+  <div class="chronburg-shell">
+    <header class="chronburg-page-head">
+      <div>
+        <small>Хронбург · 31 декабря</small>
+        <h1>Праздничный эпилог</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">31 декабря</span>
+          <span class="pill">Финал</span>
+        </div>
+        <div class="light-scene final-scene" id="finalScene" data-phase="locked">
+          <img class="light-background" id="finalBefore" src="assets/locations/day30_rehearsal_square.webp"
+            alt="Заснеженная площадь Хронбурга перед полуночью" fetchpriority="high">
+          <img class="light-background final-night" id="finalPicture" alt="Над освещённой площадью вспыхнули фейерверки и засияла Полярная звезда" decoding="async" aria-hidden="true">
+          <div class="final-clock-light" aria-hidden="true"></div>
+          <div class="final-sparks" aria-hidden="true"></div>
+          <button type="button" class="final-heart" id="sceneHeart" aria-label="Запустить Сердце времени" hidden>
+            <img src="assets/locations/day24_heart_core.webp" alt="">
+          </button>
+        </div>
+        <p class="chronburg-release" id="finalStatus" role="status">Эпилог откроется 31 декабря по Москве.</p>
+        <div class="final-controls" id="finalControls" hidden>
+          <div class="final-countdown" id="countdownPanel" hidden>
+            <span>До полуночи по Москве</span>
+            <strong id="finalCountdown" aria-live="off"></strong>
+          </div>
+          <p class="final-strike" id="strikeCount" aria-live="off" hidden></p>
+          <div class="final-actions">
+            <button type="button" class="btn" id="finalStart">Запустить Сердце времени</button>
+            <button type="button" class="btn secondary" id="finalSound" aria-pressed="false">Включить звук</button>
+          </div>
+        </div>
+        <div class="chronburg-story" id="finalStory" hidden>
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>«Помнишь первый фонарь? Теперь огни видны на другом конце города. Скоро башенные часы пробьют полночь», — говорит Тик.</p>
+        </div>
+        <section class="final-greeting" id="finalGreeting" aria-labelledby="greetingTitle" hidden>
+          <div>
+            <h2 id="greetingTitle">С Новым 2027 годом!</h2>
+            <p>Над Хронбургом зажглась Полярная звезда. Спасибо, что прошли этот зимний путь вместе. Пусть в новом году будет больше открытий и людей, с которыми хочется ими делиться.</p>
+          </div>
+          <form class="final-certificate" id="certificateForm">
+            <h3>Сертификат «Хранитель Нового года»</h3>
+            <label for="certificateName">Имя на сертификате</label>
+            <input id="certificateName" type="text" maxlength="60" placeholder="По желанию">
+            <button type="submit" class="btn" id="saveCertificate">Скачать сертификат</button>
+            <p id="certificateStatus" role="status"></p>
+          </form>
+        </section>
+      </main>
+      <aside class="chronburg-side" aria-label="Ёлка и коллекция">
+        <section id="chronburgCollection"></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

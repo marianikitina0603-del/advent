@@ -37,6 +37,7 @@
   let available = null;
 
   $("mapLink").href = "index.html?exam=" + exam + (preview ? "&preview=1" : "");
+  $("finaleLink").href = "day31.html?exam=" + exam + (preview ? "&preview=1" : "");
   window.ChronburgCollection.mount($("chronburgCollection"), exam);
   for (const [left, top] of bulbs) {
     const bulb = document.createElement("span");
@@ -71,7 +72,9 @@
 
   function refreshDate() {
     const parts = Object.fromEntries(moscowDate.formatToParts(new Date()).map(({type, value}) => [type, value]));
-    const released = preview || [parts.year, parts.month, parts.day].join("-") >= "2026-12-30";
+    const today = [parts.year, parts.month, parts.day].join("-");
+    const released = preview || today >= "2026-12-30";
+    $("finaleLink").hidden = !preview && today < "2026-12-31";
     if (available === released) return;
     available = released;
     if (!available) stopAudio();
