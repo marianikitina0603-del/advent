@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>Хронбург — 30 декабря. Генеральная репетиция</title>
+  <link rel="stylesheet" href="css/chronburg-shared.css">
+  <link rel="stylesheet" href="css/chronburg-collection.css">
+  <link rel="stylesheet" href="css/day7-lights.css">
+  <link rel="stylesheet" href="css/chronburg-interface.css">
+  <link rel="stylesheet" href="css/day30-rehearsal.css">
+  <script defer src="js/chronburg-collection.js?v=2"></script>
+  <script defer src="js/day30-rehearsal.js"></script>
+</head>
+<body>
+  <div class="chronburg-shell">
+    <header class="chronburg-page-head">
+      <div>
+        <small>Хронбург · 30 декабря</small>
+        <h1>Генеральная репетиция</h1>
+      </div>
+      <nav aria-label="Навигация">
+        <a class="btn secondary" id="mapLink" href="index.html">← Карта Хронбурга</a>
+      </nav>
+    </header>
+    <div class="chronburg-page-grid">
+      <main class="light-main chronburg-main">
+        <div class="chronburg-date-tabs" aria-label="Дата и событие">
+          <span class="pill chronburg-day-date">30 декабря</span>
+          <span class="pill">Праздничная неделя</span>
+        </div>
+        <div class="light-scene rehearsal-scene" id="rehearsalScene" data-step="0">
+          <img class="light-background" src="assets/locations/day30_rehearsal_square.webp"
+            alt="Заснеженная площадь с нарядной ёлкой, башенными часами и павильоном оркестра" fetchpriority="high">
+          <div class="rehearsal-lights" id="rehearsalLights" aria-hidden="true"></div>
+          <div class="rehearsal-stage-glow" aria-hidden="true"></div>
+          <div class="rehearsal-bell-glow" aria-hidden="true"></div>
+          <div class="rehearsal-points" id="cuePoints" role="group" aria-label="Сигналы на площади" hidden>
+            <button type="button" class="rehearsal-point point-lights" data-cue="0" aria-label="Зажечь огни"><span aria-hidden="true">✦</span></button>
+            <button type="button" class="rehearsal-point point-music" data-cue="1" aria-label="Дать сигнал оркестру"><span aria-hidden="true">♪</span></button>
+            <button type="button" class="rehearsal-point point-clock" data-cue="2" aria-label="Проверить башенные часы"><span aria-hidden="true">◷</span></button>
+          </div>
+        </div>
+        <p class="chronburg-release" id="rehearsalStatus" role="status">Генеральная репетиция откроется 30 декабря по Москве.</p>
+        <div class="chronburg-story" id="rehearsalStory" hidden>
+          <img src="assets/characters/character_tik.png" alt="">
+          <p>«Завтра здесь соберётся весь Хронбург. Давай проверим, как зажигаются огни, звучит оркестр и слышен бой часов», — говорит Тик.</p>
+        </div>
+        <section class="rehearsal-panel" id="cuePanel" aria-labelledby="cueHeading" hidden>
+          <h2 id="cueHeading">Порядок репетиции</h2>
+          <div class="rehearsal-cues" id="cueButtons">
+            <button type="button" class="btn secondary" data-cue="0">Зажечь огни</button>
+            <button type="button" class="btn secondary" data-cue="1">Дать сигнал оркестру</button>
+            <button type="button" class="btn secondary" data-cue="2">Проверить башенные часы</button>
+          </div>
+          <div class="rehearsal-audio">
+            <p id="rehearsalMelody"></p>
+            <button type="button" class="btn secondary" id="listenRehearsal" hidden>Послушать мелодию</button>
+          </div>
+          <p class="rehearsal-feedback" id="audioStatus" role="status" hidden></p>
+          <div class="rehearsal-finish" id="rehearsalFinish" hidden>
+            <p>«Свет, оркестр и часы готовы. Возвращайся 31 декабря на праздничный эпилог!» — говорит Тик.</p>
+            <button type="button" class="btn secondary" id="replayRehearsal">Повторить репетицию</button>
+          </div>
+          <audio id="rehearsalMusic" preload="none"></audio>
+          <audio id="rehearsalBell" preload="none" src="assets/audio/day30_test_chime.mp3"></audio>
+        </section>
+      </main>
+      <aside class="chronburg-side" aria-label="Ёлка и коллекция">
+        <section id="chronburgCollection"></section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
