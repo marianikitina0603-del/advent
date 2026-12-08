@@ -1,0 +1,92 @@
+{
+  "kind": "chronburg-private-day9",
+  "day": 9,
+  "exams": {
+    "oge": [
+      {
+        "text": "В треугольнике ABC проведена биссектриса AK. Найдите градусную меру угла B, если ∠C = 25° и AK = CK.",
+        "answer": 105,
+        "source": "ОГЭ ФИПИ, ID 15.7, с. 63",
+        "image": "assets/pic/oge_osn/oge_09_01.png",
+        "reserve": {
+          "text": "В треугольнике ABC проведена биссектриса AK. Найдите градусную меру угла B, если ∠C = 11° и AK = CK.",
+          "answer": 147,
+          "source": "ОГЭ ФИПИ, ID 15.7.1, с. 641",
+          "image": "assets/pic/oge_reserve/oge_r_09_01.png"
+        }
+      },
+      {
+        "text": "В треугольнике ABC проведена медиана BM. Найдите градусную меру угла A, если ∠C = 57° и BM = AM = MC.",
+        "answer": 33,
+        "source": "ОГЭ ФИПИ, ID 15.9, с. 63",
+        "image": "assets/pic/oge_osn/oge_09_02.png",
+        "reserve": {
+          "text": "В треугольнике ABC проведена медиана BM. Найдите градусную меру угла A, если ∠C = 50° и BM = AM = MC.",
+          "answer": 40,
+          "source": "ОГЭ ФИПИ, ID 15.9.1, с. 646",
+          "image": "assets/pic/oge_reserve/oge_r_09_02.png"
+        }
+      },
+      {
+        "text": "В треугольнике ABC угол C равен 90°, $\\tan B=\\frac34$, BC = 12. Найдите AC.",
+        "answer": 9,
+        "source": "ОГЭ ФИПИ, ID 15.27, с. 69",
+        "image": "assets/pic/oge_osn/oge_09_03.png",
+        "reserve": {
+          "text": "В треугольнике ABC угол C равен 90°, $\\tan B=\\frac35$, BC = 30. Найдите AC.",
+          "answer": 18,
+          "source": "ОГЭ ФИПИ, ID 15.27.1, с. 688",
+          "image": "assets/pic/oge_reserve/oge_r_09_03.png"
+        }
+      }
+    ],
+    "ege": [
+      {
+        "text": "В треугольнике ABC угол C равен 90°, AB = 10, $BC=\\sqrt{19}$. Найдите $\\cos A$.",
+        "answer": 0.9,
+        "source": "Остромогильский, с. 5, задача 1",
+        "image": "assets/pic/ege_osn/ege_9_1.png",
+        "reserve": {
+          "text": "В треугольнике ABC угол C равен 90°, AB = 10, $AC=\\sqrt{51}$. Найдите $\\sin A$.",
+          "answer": 0.7,
+          "source": "Остромогильский, с. 5, задача 3",
+          "image": "assets/pic/ege_reserve/ege_r_9_1.png"
+        }
+      },
+      {
+        "text": "Площадь треугольника ABC равна 24. DE — средняя линия, параллельная стороне AB. Найдите площадь трапеции ABED.",
+        "answer": 18,
+        "source": "Остромогильский, с. 6, задача 5",
+        "image": "assets/pic/ege_osn/ege_9_2.png",
+        "reserve": {
+          "text": "Площадь треугольника ABC равна 60. DE — средняя линия, параллельная стороне AB. Найдите площадь трапеции ABED.",
+          "answer": 45,
+          "source": "Остромогильский, с. 6, задача 6",
+          "image": "assets/pic/ege_reserve/ege_r_9_2.png"
+        }
+      },
+      {
+        "text": "В треугольнике ABC сторона $AB=3\\sqrt2$, угол C равен 135°. Найдите радиус описанной около этого треугольника окружности.",
+        "answer": 3,
+        "source": "Остромогильский, с. 8, задача 12",
+        "image": "assets/pic/ege_osn/ege_9_3.png",
+        "reserve": {
+          "text": "В треугольнике ABC сторона $AB=2\\sqrt3$, угол C равен 120°. Найдите радиус описанной около этого треугольника окружности.",
+          "answer": 2,
+          "source": "Остромогильский, с. 8, задача 13",
+          "image": "assets/pic/ege_reserve/ege_r_9_3.png"
+        }
+      },
+      {
+        "text": "Даны векторы $\\vec a(25;0)$ и $\\vec b(1;-5)$. Найдите длину вектора $\\vec a-4\\vec b$.",
+        "answer": 29,
+        "source": "Остромогильский, с. 19, задача 44",
+        "reserve": {
+          "text": "Даны векторы $\\vec a(1;1)$ и $\\vec b(0;7)$. Найдите длину вектора $8\\vec a+\\vec b$.",
+          "answer": 17,
+          "source": "Остромогильский, с. 19, задача 45"
+        }
+      }
+    ]
+  }
+}
