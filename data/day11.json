@@ -1,0 +1,122 @@
+{
+  "kind": "chronburg-private-day11",
+  "day": 11,
+  "exams": {
+    "oge": [
+      {
+        "text": "На рисунках изображены графики функций вида y = ax² + bx + c. Установите соответствие между графиками функций и знаками коэффициентов a и c.\nКОЭФФИЦИЕНТЫ: 1) a > 0, c > 0; 2) a > 0, c < 0; 3) a < 0, c > 0.\nПод буквами А, Б, В укажите соответствующие номера.\nЗапишите номера для А, Б и В подряд.",
+        "answer": "132",
+        "answer_type": "digits",
+        "source": "ФИПИ 11.6, с. 48",
+        "estimated_minutes": 4,
+        "image": "assets/pic/oge_osn/oge_11_01.png",
+        "reserve": {
+          "text": "На рисунках изображены графики функций вида y = ax² + bx + c. Установите соответствие между графиками функций и знаками коэффициентов a и c.\nКОЭФФИЦИЕНТЫ: 1) a > 0, c < 0; 2) a < 0, c > 0; 3) a > 0, c > 0.\nПод буквами А, Б, В укажите соответствующие номера.\nЗапишите номера для А, Б и В подряд.",
+          "answer": "312",
+          "answer_type": "digits",
+          "source": "ФИПИ 11.6.1, с. 490",
+          "estimated_minutes": 4,
+          "image": "assets/pic/oge_reserve/oge_r_11_01.png"
+        }
+      },
+      {
+        "text": "Установите соответствие между формулами и графиками.\nА) $y=2x^2+16x+29$; Б) $y=\\frac53x+3$; В) $y=-\\frac4x$.\nЗапишите номера для А, Б и В подряд.",
+        "answer": "132",
+        "answer_type": "digits",
+        "source": "ФИПИ 11.9, с. 50",
+        "estimated_minutes": 4,
+        "image": "assets/pic/oge_osn/oge_11_02.png",
+        "reserve": {
+          "text": "Установите соответствие между формулами и графиками.\nА) $y=-x^2-5x-2$; Б) $y=-\\frac1{3x}$; В) $y=-\\frac16x-4$.\nЗапишите номера для А, Б и В подряд.",
+          "answer": "312",
+          "answer_type": "digits",
+          "source": "ФИПИ 11.9.1, с. 498",
+          "estimated_minutes": 4,
+          "image": "assets/pic/oge_reserve/oge_r_11_02.png"
+        }
+      },
+      {
+        "text": "Установите соответствие между графиками и формулами.\n1) $y=-x^2-3$; 2) $y=-2x-4$; 3) $y=\\sqrt x$.\nЗапишите номера для А, Б и В подряд.",
+        "answer": "132",
+        "answer_type": "digits",
+        "source": "ФИПИ 11.10, с. 50",
+        "estimated_minutes": 4,
+        "image": "assets/pic/oge_osn/oge_11_03.png",
+        "reserve": {
+          "text": "Установите соответствие между графиками и формулами.\n1) $y=\\frac12x$; 2) $y=2-x^2$; 3) $y=\\sqrt x$.\nЗапишите номера для А, Б и В подряд.",
+          "answer": "132",
+          "answer_type": "digits",
+          "source": "ФИПИ 11.10.1, с. 505",
+          "estimated_minutes": 4,
+          "image": "assets/pic/oge_reserve/oge_r_11_03.png"
+        }
+      }
+    ],
+    "ege": [
+      {
+        "text": "На рисунке изображён график функции вида f(x) = kx+ b. Найдите значение f(7).",
+        "answer": "13",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 97, задача 389; ЕГЭ №11. У1, 3 мин.",
+        "estimated_minutes": 3,
+        "image": "assets/pic/ege_osn/ege_11_1.png",
+        "reserve": {
+          "text": "На рисунке изображён график функции вида f(x) = kx+ b. Найдите значение f(6).",
+          "answer": "11",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 97, задача 390; ЕГЭ №11. У1, 3 мин.",
+          "estimated_minutes": 3,
+          "image": "assets/pic/ege_reserve/ege_r_11_1.png"
+        }
+      },
+      {
+        "text": "На рисунке изображён график функции вида $f(x)=a{x}^{2}+bx+c$. Найдите значение f(−3).",
+        "answer": "20",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 100, задача 395; ЕГЭ №11. У2, 4 мин.",
+        "estimated_minutes": 4,
+        "image": "assets/pic/ege_osn/ege_11_2.png",
+        "reserve": {
+          "text": "На рисунке изображён график функции вида $f(x)=a{x}^{2}+bx+c$. Найдите значение f(−2).",
+          "answer": "12",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 100, задача 396; ЕГЭ №11. У2, 4 мин.",
+          "estimated_minutes": 4,
+          "image": "assets/pic/ege_reserve/ege_r_11_2.png"
+        }
+      },
+      {
+        "text": "На рисунке изображён график функции вида $f(x)=\\frac{k}{x}$. Найдите значение f(10).",
+        "answer": "-0.4",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 103, задача 401; ЕГЭ №11. У2, 4 мин.",
+        "estimated_minutes": 4,
+        "image": "assets/pic/ege_osn/ege_11_3.png",
+        "reserve": {
+          "text": "На рисунке изображён график функции вида $f(x)=\\frac{k}{x}$. Найдите значение f(10).",
+          "answer": "0.2",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 103, задача 402; ЕГЭ №11. У2, 4 мин.",
+          "estimated_minutes": 4,
+          "image": "assets/pic/ege_reserve/ege_r_11_3.png"
+        }
+      },
+      {
+        "text": "На рисунке изображены графики двух линейных функций, пересекающиеся в точке A. Найдите абсциссу точки A.",
+        "answer": "4",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 99, задача 393; ЕГЭ №11. У3, 5 мин.",
+        "estimated_minutes": 4,
+        "image": "assets/pic/ege_osn/ege_11_4.png",
+        "reserve": {
+          "text": "На рисунке изображены графики двух линейных функций, пересекающиеся в точке A. Найдите абсциссу точки A.",
+          "answer": "3",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 99, задача 394; ЕГЭ №11. У3, 5 мин.",
+          "estimated_minutes": 4,
+          "image": "assets/pic/ege_reserve/ege_r_11_4.png"
+        }
+      }
+    ]
+  }
+}
