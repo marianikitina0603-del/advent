@@ -1,0 +1,145 @@
+{
+  "kind": "chronburg-private-day21",
+  "day": 21,
+  "exams": {
+    "oge": [
+      {
+        "text": "Найдите значение $\\sqrt{\\frac{4x^2}{y^6}}$ при $x=8$ и $y=2$.",
+        "answer": "2",
+        "answer_type": "number",
+        "source": "ФИПИ 8.33, с. 36",
+        "estimated_minutes": 2,
+        "reserve": {
+          "text": "Найдите значение $\\sqrt{\\frac{9x^2}{y^4}}$ при $x=6$ и $y=3$.",
+          "answer": "2",
+          "answer_type": "number",
+          "source": "ФИПИ 8.33.1, с. 380",
+          "estimated_minutes": 2
+        }
+      },
+      {
+        "text": "Решите уравнение x² − 6x + 5 = 0. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.",
+        "answer": "1",
+        "answer_type": "number",
+        "source": "ФИПИ 9.11, с. 39",
+        "estimated_minutes": 3,
+        "reserve": {
+          "text": "Решите уравнение x² − 7x + 10 = 0. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.",
+          "answer": "2",
+          "answer_type": "number",
+          "source": "ФИПИ 9.11.1, с. 401",
+          "estimated_minutes": 3
+        }
+      },
+      {
+        "text": "В треугольнике ABC угол C равен 90°, sin B = 3/7, AB = 21. Найдите AC.",
+        "answer": "9",
+        "answer_type": "number",
+        "source": "ФИПИ 15.24, с. 68",
+        "estimated_minutes": 3,
+        "image": "assets/pic/oge_osn/oge_21_03.png",
+        "reserve": {
+          "text": "В треугольнике ABC угол C равен 90°, sin B = 3/5, AB = 10. Найдите AC.",
+          "answer": "6",
+          "answer_type": "number",
+          "source": "ФИПИ 15.24.1, с. 679",
+          "estimated_minutes": 3,
+          "image": "assets/pic/oge_reserve/oge_r_21_03.png"
+        }
+      },
+      {
+        "text": "В равнобедренной трапеции ABCD угол D равен 52°. Найдите градусную меру угла ACD, если луч AC является биссектрисой угла BAD.",
+        "answer": "102",
+        "answer_type": "number",
+        "source": "ФИПИ 17.28, с. 93",
+        "estimated_minutes": 4,
+        "image": "assets/pic/oge_osn/oge_21_04.png",
+        "reserve": {
+          "text": "В равнобедренной трапеции ABCD угол D равен 48°. Найдите градусную меру угла ACD, если луч AC является биссектрисой угла BAD.",
+          "answer": "108",
+          "answer_type": "number",
+          "source": "ФИПИ 17.28.1, с. 842",
+          "estimated_minutes": 4,
+          "image": "assets/pic/oge_reserve/oge_r_21_04.png"
+        }
+      }
+    ],
+    "ege": [
+      {
+        "text": "Четырёхугольник ABCD вписан в окружность. Угол ABD равен 61°, угол CAD равен 37°. Найдите угол ABC. Ответ дайте в градусах.",
+        "answer": "98",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 14, задача 32; ЕГЭ №1. У1, 3 мин.",
+        "estimated_minutes": 3,
+        "image": "assets/pic/ege_osn/ege_21_1.png",
+        "reserve": {
+          "text": "Четырёхугольник ABCD вписан в окружность. Угол ABD равен 62°, угол CAD равен 41°. Найдите угол ABC. Ответ дайте в градусах.",
+          "answer": "103",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 15, задача 33; ЕГЭ №1. У1, 3 мин.",
+          "estimated_minutes": 3,
+          "image": "assets/pic/ege_reserve/ege_r_21_1.png"
+        }
+      },
+      {
+        "text": "На координатной плоскости изображены векторы ⃗a и ⃗b, координатами которых являются целые числа. Найдите длину вектора ⃗a+ 4⃗b.",
+        "answer": "11",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 19, задача 48; ЕГЭ №2. У1, 3 мин.",
+        "estimated_minutes": 3,
+        "image": "assets/pic/ege_osn/ege_21_2.png",
+        "reserve": {
+          "text": "Даны векторы ⃗a(31; 0) и ⃗b(1; −1). Найдите длину вектора ⃗a−24⃗b.",
+          "answer": "25",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 19, задача 46; ЕГЭ №2. У1, 3 мин.",
+          "estimated_minutes": 3
+        }
+      },
+      {
+        "text": "Найдите объём многогранника, вершинами которого являются вершины A, B, C, C1 правильной треугольной призмы ABCA1B1C1, площадь основания которой равна 6, а боковое ребро равно 9.",
+        "answer": "18",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 25, задача 70; ЕГЭ №3. У1, 3 мин.",
+        "estimated_minutes": 3,
+        "image": "assets/pic/ege_osn/ege_21_3.png",
+        "reserve": {
+          "text": "Найдите объём многогранника, вершинами которого являются вершины A, B, C, C1 правильной треугольной призмы ABCA1B1C1, площадь основания которой равна 7, а боковое ребро равно 9.",
+          "answer": "21",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 26, задача 71; ЕГЭ №3. У1, 3 мин.",
+          "estimated_minutes": 3,
+          "image": "assets/pic/ege_reserve/ege_r_21_3.png"
+        }
+      },
+      {
+        "text": "Игральную кость бросили два раза. Известно, что шесть очков не выпало ни разу. Найдите при этом условии вероятность события “сумма очков равна 10”.",
+        "answer": "0.04",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 44, задача 160; ЕГЭ №5. У2, 4 мин.",
+        "estimated_minutes": 4,
+        "reserve": {
+          "text": "Игральную кость бросили два раза. Известно, что шесть очков не выпало ни разу. Найдите при этом условии вероятность события “сумма очков равна 9”.",
+          "answer": "0.08",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 44, задача 161; ЕГЭ №5. У2, 4 мин.",
+          "estimated_minutes": 4
+        }
+      },
+      {
+        "text": "Найдите точку минимума функции y= x³ −300x+ 14.",
+        "answer": "10",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 119, задача 432; ЕГЭ №12. У2, 4 мин.",
+        "estimated_minutes": 4,
+        "reserve": {
+          "text": "Найдите точку максимума функции y= x³ −300x+ 5.",
+          "answer": "-10",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 119, задача 434; ЕГЭ №12. У2, 4 мин.",
+          "estimated_minutes": 4
+        }
+      }
+    ]
+  }
+}
