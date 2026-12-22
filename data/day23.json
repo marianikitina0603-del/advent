@@ -1,0 +1,128 @@
+{
+  "kind": "chronburg-private-day23",
+  "day": 23,
+  "exams": {
+    "oge": [
+      {
+        "text": "Найдите значение $\\sqrt{\\frac{x^2y^8}{4}}$ при $x=5$ и $y=2$.",
+        "answer": "40",
+        "answer_type": "number",
+        "source": "ФИПИ 8.31, с. 35",
+        "estimated_minutes": 2,
+        "reserve": {
+          "text": "Найдите значение $\\sqrt{\\frac{x^4y^6}{4}}$ при $x=2$ и $y=3$.",
+          "answer": "54",
+          "answer_type": "number",
+          "source": "ФИПИ 8.31.1, с. 376",
+          "estimated_minutes": 2
+        }
+      },
+      {
+        "text": "Решите уравнение x² − 8x + 12 = 0. Если уравнение имеет более одного корня, в ответ запишите больший из корней.",
+        "answer": "6",
+        "answer_type": "number",
+        "source": "ФИПИ 9.12, с. 39",
+        "estimated_minutes": 3,
+        "reserve": {
+          "text": "Решите уравнение x² − 9x + 8 = 0. Если уравнение имеет более одного корня, в ответ запишите больший из корней.",
+          "answer": "8",
+          "answer_type": "number",
+          "source": "ФИПИ 9.12.1, с. 402",
+          "estimated_minutes": 3
+        }
+      },
+      {
+        "text": "В треугольнике ABC угол C равен 90°, BC = 5, AC = 3. Найдите tg B.",
+        "answer": "0.6",
+        "answer_type": "number",
+        "source": "ФИПИ 15.28, с. 70",
+        "estimated_minutes": 3,
+        "image": "assets/pic/oge_osn/oge_23_03.png",
+        "reserve": {
+          "text": "В треугольнике ABC угол C равен 90°, BC = 3, AC = 18. Найдите tg B.",
+          "answer": "6",
+          "answer_type": "number",
+          "source": "ФИПИ 15.28.1, с. 691",
+          "estimated_minutes": 3,
+          "image": "assets/pic/oge_reserve/oge_r_23_03.png"
+        }
+      },
+      {
+        "text": "Диагональ равнобедренной трапеции образует с боковыми сторонами углы 28° и 82°. Сколько градусов составляет угол при большем основании трапеции?",
+        "answer": "63",
+        "answer_type": "number",
+        "source": "ФИПИ 17.39, с. 96",
+        "estimated_minutes": 5,
+        "image": "assets/pic/oge_osn/oge_23_04.png",
+        "reserve": {
+          "text": "Диагональ равнобедренной трапеции образует с боковыми сторонами углы 18° и 58°. Сколько градусов составляет угол при большем основании трапеции?",
+          "answer": "70",
+          "answer_type": "number",
+          "source": "ФИПИ 17.39.1, с. 869",
+          "estimated_minutes": 5,
+          "image": "assets/pic/oge_reserve/oge_r_23_04.png"
+        }
+      }
+    ],
+    "ege": [
+      {
+        "text": "В четырехугольник ABCD вписана окружность, AB= 10, CD= 17. Найдите периметр четырехугольника ABCD.",
+        "answer": "54",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 18, задача 43; ЕГЭ №1. У2, 4 мин.",
+        "estimated_minutes": 4,
+        "image": "assets/pic/ege_osn/ege_23_1.png",
+        "reserve": {
+          "text": "Четырёхугольник ABCD вписан в окружность. Угол BAD равен 136°. Найдите угол BCD. Ответ дайте в градусах.",
+          "answer": "44",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 16, задача 38; ЕГЭ №1. У2, 4 мин.",
+          "estimated_minutes": 4,
+          "image": "assets/pic/ege_reserve/ege_r_23_1.png"
+        }
+      },
+      {
+        "text": "Найдите значение выражения.\n$\\frac{8\\sin{64}^{∘}\\cos{64}^{∘}}{\\sin{128}^{∘}}$",
+        "answer": "4",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 55, задача 250; ЕГЭ №7. У1, 3 мин.",
+        "estimated_minutes": 3,
+        "reserve": {
+          "text": "Найдите значение выражения.\n$\\sqrt{2}\\sin \\frac{7\\pi }{8}\\cos \\frac{7\\pi }{8}$",
+          "answer": "-0.5",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 55, задача 249; ЕГЭ №7. У1, 3 мин.",
+          "estimated_minutes": 3
+        }
+      },
+      {
+        "text": "Найдите корень уравнения.\n$\\sqrt[3]{x+3}=3$",
+        "answer": "24",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 50, задача 204; ЕГЭ №6. У2, 4 мин.",
+        "estimated_minutes": 4,
+        "reserve": {
+          "text": "Найдите корень уравнения.\n$\\sqrt[3]{x+6}=4$",
+          "answer": "58",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 50, задача 205; ЕГЭ №6. У2, 4 мин.",
+          "estimated_minutes": 4
+        }
+      },
+      {
+        "text": "Кредит в размере 7 млн руб. взят на 10 лет. Основной долг ежегодно уменьшается на одну и ту же сумму. На сколько миллионов рублей он уменьшается за год?",
+        "answer": "0.7",
+        "answer_type": "number",
+        "source": "сборник Остромогильского, с. 151, задача 640; ЕГЭ №16. Б2, 6 мин. Адаптация.",
+        "estimated_minutes": 4,
+        "reserve": {
+          "text": "Кредит в размере 8 млн руб. взят на 10 лет. Основной долг ежегодно уменьшается на одну и ту же сумму. На сколько миллионов рублей он уменьшается за год?",
+          "answer": "0.8",
+          "answer_type": "number",
+          "source": "сборник Остромогильского, с. 151, задача 641; ЕГЭ №16. Б2, 6 мин. Адаптация.",
+          "estimated_minutes": 4
+        }
+      }
+    ]
+  }
+}
